@@ -1,0 +1,7 @@
+name: Solidcore Nightly
+on: [schedule]
+jobs:
+  nightly:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4

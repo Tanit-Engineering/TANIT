@@ -1585,7 +1585,7 @@ pub(crate) fn tabs_only(app: &SolveApp) -> bool {
     app.preferences.ribbon_tabs_only && !crate::render_workspace::active(app)
 }
 
-pub const ROW2_HEIGHT: f32 = 44.0;
+pub const ROW2_HEIGHT: f32 = 45.0;
 
 /// The height the ribbon keeps from the view: Row 2 (44px) plus ribbon height.
 pub(crate) fn reserved_height(app: &SolveApp) -> f32 {
@@ -1699,7 +1699,10 @@ pub fn toolbar(app: &mut SolveApp, ui: &mut egui::Ui) {
         let ws = if use_card_bounds {
             cards.workspace
         } else {
-            Rect::from_min_size(pos2(r.left() + 10.0, r.top()), vec2(WORKSPACE_WIDTH, TAB_ROW_HEIGHT))
+            let name = current_workspace_label(app);
+            let font = crate::ui_kit::type_face::semibold(14.0);
+            let name_w = ui.painter().layout_no_wrap(format!("{name}  \u{2304}"), font, t.text).size().x;
+            Rect::from_min_size(pos2(r.left() + 10.0, r.top()), vec2((name_w + 32.0).max(96.0), ROW2_HEIGHT))
         };
         tab_click = ribbon_contents(app, ui, RibbonShape { floating, cards, r, ws, folded });
     });
@@ -1717,6 +1720,18 @@ pub fn toolbar(app: &mut SolveApp, ui: &mut egui::Ui) {
     }
 }
 
+pub(crate) fn current_workspace_label(app: &SolveApp) -> String {
+    if let Some((name, _)) = app.plugin_workspaces.active_label() {
+        name
+    } else if crate::render_workspace::active(app) {
+        tr!(app, "ui.render").to_string()
+    } else if crate::drawing_workspace::active(app) || crate::workspace::sheet_scope(app) {
+        app.tr_label("Drawing").to_string()
+    } else {
+        tr!(app, "ui.design").to_string()
+    }
+}
+
 /// The folded ribbon's tab, clicked: its panels open over the view, as the whole ribbon would
 /// show them, until a command starts (`SolveApp::start` closes it), the pointer leaves them,
 /// Escape is pressed or the open tab is clicked again (#10112).
@@ -1731,7 +1746,14 @@ fn open_ribbon(app: &mut SolveApp, ui: &mut egui::Ui, available: Rect, folded: R
     } else {
         Rect::from_min_size(folded.min, vec2(folded.width(), full))
     };
-    let ws = if floating { cards.workspace } else { Rect::from_min_size(pos2(r.left() + 10.0, r.top()), vec2(WORKSPACE_WIDTH, TAB_ROW_HEIGHT)) };
+    let ws = if floating {
+        cards.workspace
+    } else {
+        let name = current_workspace_label(app);
+        let font = crate::ui_kit::type_face::semibold(14.0);
+        let name_w = ui.painter().layout_no_wrap(format!("{name}  \u{2304}"), font, t.text).size().x;
+        Rect::from_min_size(pos2(r.left() + 10.0, r.top()), vec2((name_w + 32.0).max(96.0), ROW2_HEIGHT))
+    };
     let host = Container::for_layout(layout, Surface::Chrome);
     let mut tab_click = None;
     host.area(egui::Id::unique("sc_ribbon_open")).fixed_pos(r.min).show(ui.ctx(), |ui| {
@@ -5058,14 +5080,14 @@ mod header_report_tests {
         let [report, _] = h.widget("Report a bug").unwrap();
         let file = h.widget("File").expect("the File menu has a label");
         assert_eq!(file[0] as f32, at("appbar:file"));
-        assert_eq!(APP_BAR_HEIGHT, 34.0);
+        assert_eq!(APP_BAR_HEIGHT, 44.0);
         let rect = |name: &str| crate::scenario::rect_of(name).unwrap();
         let first = rect("titlebar:separator:brand");
         let second = rect("titlebar:separator:documents");
         assert_eq!(first.size(), vec2(1.0, 16.0));
         assert_eq!(second.size(), vec2(1.0, 16.0));
-        assert_eq!(first.center().y, 17.0);
-        assert_eq!(second.center().y, 17.0);
+        assert_eq!(first.center().y, 22.0);
+        assert_eq!(second.center().y, 22.0);
         assert!(rect("titlebar:home").right() < first.left());
         assert!(first.right() < rect("appbar:file").left());
         assert!(at("appbar:file") < at("titlebar:save") && at("titlebar:save") < at("appbar:undo") && at("appbar:undo") < at("appbar:redo"));

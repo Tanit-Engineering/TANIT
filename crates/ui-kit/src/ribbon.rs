@@ -457,6 +457,11 @@ pub fn show(ui: &mut egui::Ui, row: &Row, rect: Rect, _more_items: &mut dyn FnMu
                         let (group_rect, _) = ui.allocate_exact_size(vec2(group_width, GROUP_HEIGHT), Sense::hover());
                         let painter = ui.painter_at(group_rect);
 
+                        solidcraft_ui_registry::publish_handle(&format!("{}{}", h.group, group.key), group_rect.center());
+                        solidcraft_ui_registry::publish_handle(&format!("{}{}", h.group, group.name), group_rect.center());
+                        solidcraft_ui_registry::publish_target(&format!("{}{}", h.group, group.key), group_rect);
+                        solidcraft_ui_registry::publish_target(&format!("{}{}", h.group, group.name), group_rect);
+
                         let items_rect = Rect::from_min_size(group_rect.left_top() + vec2(8.0, 3.0), vec2(group_width - 16.0, 70.0));
                         let title_rect = Rect::from_min_size(pos2(group_rect.left(), group_rect.top() + 74.0), vec2(group_width, 12.0));
 
@@ -776,7 +781,11 @@ pub fn tab_style(t: &Tokens, accent: TabAccent, contextual: bool, active: bool, 
     let (fill, ink, outline) = match (contextual, active) {
         (_, true) => (accent.color, Color32::WHITE, accent.color),
         (true, false) => (t.field, accent.color, accent.color),
-        (false, false) => (Color32::TRANSPARENT, if hovered { t.text } else { t.text_dim }, Color32::TRANSPARENT),
+        (false, false) => (
+            if hovered { t.field } else { Color32::TRANSPARENT },
+            if hovered { t.text } else { t.text_dim },
+            if hovered { t.border } else { Color32::TRANSPARENT },
+        ),
     };
     TabStyle { fill, ink, outline }
 }
@@ -841,8 +850,8 @@ pub fn tabs(ui: &mut egui::Ui, row_data: &Tabs, row: Rect) -> TabsOut {
                     if tab.contextual {
                         x += 6.0;
                     }
-                    let tr = Rect::from_min_max(pos2(x, all.bottom() - 30.0), pos2(x + width, all.bottom()));
                     let active = row_data.active == tab.id;
+                    let tr = Rect::from_min_max(pos2(x, all.bottom() - 30.0), pos2(x + width, all.bottom() + if active { 1.0 } else { 0.0 }));
                     if active && changed {
                         ui.scroll_to_rect(tr, Some(egui::Align::Center));
                     }

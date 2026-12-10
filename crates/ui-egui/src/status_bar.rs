@@ -272,7 +272,12 @@ fn show_expanded(app: &mut SolveApp, ui: &mut egui::Ui) {
 
     // Shading mode buttons
     let current_style = app.ui.visual_style; // 0: shaded_with_edges, 1: shaded, 2: wireframe, 3: hidden_edges
-    let shading_modes = [("wireframe", "Wireframe", current_style == 2, false), ("solid", "Solid", current_style == 1, false), ("material", "Material Preview", current_style == 0, false), ("rendered", "Rendered", false, true)];
+    let shading_modes = [
+        ("wireframe", "Wireframe", current_style == 2, false),
+        ("solid", "Solid", current_style == 1, false),
+        ("material", "Material Preview", current_style == 0, false),
+        ("rendered", "Rendered", false, true),
+    ];
 
     for (mode, label, active, disabled) in shading_modes {
         let btn_rect = Rect::from_min_size(pos2(x_cursor, bar_rect.center().y - 10.0), vec2(24.0, 20.0));
@@ -356,7 +361,11 @@ fn show_expanded(app: &mut SolveApp, ui: &mut egui::Ui) {
             ui.painter().rect_filled(units_rect, f32::from(t.control_radius), t.hover);
         }
         ui.painter().galley(pos2(units_left, bar_rect.center().y - prefix_galley.size().y / 2.0), prefix_galley, t.text_dim);
-        ui.painter().galley(pos2(units_left + units_total_w - units_val_galley.size().x, bar_rect.center().y - units_val_galley.size().y / 2.0), units_val_galley, t.text);
+        ui.painter().galley(
+            pos2(units_left + units_total_w - units_val_galley.size().x, bar_rect.center().y - units_val_galley.size().y / 2.0),
+            units_val_galley,
+            t.text,
+        );
 
         if units_resp.clicked() {
             toggle_menu(app, Target::Units);
@@ -421,7 +430,11 @@ fn show_expanded(app: &mut SolveApp, ui: &mut egui::Ui) {
     crate::icons::paint_ink(ui.painter(), ai_icon_rect, "assistant", if ai_active { t.accent } else { t.text });
     if !hide_labels {
         let galley = ui.painter().layout_no_wrap(ai_label.into(), FontId::proportional(t.font_small), if ai_active { t.accent } else { t.text });
-        ui.painter().galley(pos2(ai_icon_rect.right() + 4.0, ai_rect.center().y - galley.size().y / 2.0), galley, if ai_active { t.accent } else { t.text });
+        ui.painter().galley(
+            pos2(ai_icon_rect.right() + 4.0, ai_rect.center().y - galley.size().y / 2.0),
+            galley,
+            if ai_active { t.accent } else { t.text },
+        );
     }
     if ai_resp.clicked() {
         app.preferences.agent_chat_popped = !app.preferences.agent_chat_popped;
@@ -456,7 +469,11 @@ fn show_expanded(app: &mut SolveApp, ui: &mut egui::Ui) {
 
         if !hide_labels {
             let lbl_galley = ui.painter().layout_no_wrap(lbl.into(), FontId::proportional(8.0), color.linear_multiply(0.8));
-            ui.painter().galley(pos2(meter_rect.left() + ring_w + 3.0, meter_rect.center().y - lbl_galley.size().y / 2.0), lbl_galley, color.linear_multiply(0.8));
+            ui.painter().galley(
+                pos2(meter_rect.left() + ring_w + 3.0, meter_rect.center().y - lbl_galley.size().y / 2.0),
+                lbl_galley,
+                color.linear_multiply(0.8),
+            );
         }
 
         ui.interact(meter_rect, egui::Id::unique(&format!("sb_meter_{lbl}")), Sense::hover()).backing_on_hover_text(tip);
@@ -475,7 +492,9 @@ fn paint_shading_icon(painter: &egui::Painter, rect: Rect, mode: &str, color: Co
         "wireframe" => {
             painter.circle_stroke(c, r, stroke);
             painter.line_segment([pos2(c.x - r, c.y), pos2(c.x + r, c.y)], stroke);
-            let points: Vec<Pos2> = (0..=16).map(|i| c + vec2(2.5 * ((i as f32 / 16.0) * std::f32::consts::TAU).cos(), r * ((i as f32 / 16.0) * std::f32::consts::TAU).sin())).collect();
+            let points: Vec<Pos2> = (0..=16)
+                .map(|i| c + vec2(2.5 * ((i as f32 / 16.0) * std::f32::consts::TAU).cos(), r * ((i as f32 / 16.0) * std::f32::consts::TAU).sin()))
+                .collect();
             painter.add(egui::Shape::line(points, stroke));
         }
         "solid" => {
@@ -519,7 +538,16 @@ fn paint_shading_icon(painter: &egui::Painter, rect: Rect, mode: &str, color: Co
     }
 }
 
-fn show_status_icon_button(ui: &mut egui::Ui, rect: Rect, id: &str, mode: &str, active: bool, disabled: bool, tooltip: &str, t: &Tokens) -> egui::Response {
+fn show_status_icon_button(
+    ui: &mut egui::Ui,
+    rect: Rect,
+    id: &str,
+    mode: &str,
+    active: bool,
+    disabled: bool,
+    tooltip: &str,
+    t: &Tokens,
+) -> egui::Response {
     let response = ui.interact(rect, egui::Id::unique(id), if disabled { Sense::hover() } else { Sense::click() });
 
     let bg_color = if active {
@@ -546,11 +574,8 @@ fn show_status_icon_button(ui: &mut egui::Ui, rect: Rect, id: &str, mode: &str, 
 
     paint_shading_icon(ui.painter(), rect, mode, icon_color, 1.8);
 
-    let response = if disabled {
-        response.backing_on_hover_text(format!("{tooltip} (Unsupported)"))
-    } else {
-        response.backing_on_hover_text(tooltip)
-    };
+    let response =
+        if disabled { response.backing_on_hover_text(format!("{tooltip} (Unsupported)")) } else { response.backing_on_hover_text(tooltip) };
 
     response
 }
