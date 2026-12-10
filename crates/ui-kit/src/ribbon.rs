@@ -31,12 +31,7 @@ pub const BUTTON_LABEL_BOTTOM: f32 = 2.0;
 pub const SECTION_HEIGHT: f32 = 20.0;
 pub const MORE_ROOM: f32 = 40.0;
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Fit {
-    Buttons,
-    Collapsed,
-    More,
-}
+
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct ButtonSize {
@@ -48,47 +43,6 @@ pub struct ButtonSize {
 pub struct PanelSize {
     pub buttons: Vec<ButtonSize>,
     pub gallery: bool,
-}
-
-#[derive(Clone, Debug, PartialEq)]
-pub struct Plan {
-    pub fit: Fit,
-    pub shown: usize,
-    pub widths: Vec<f32>,
-    pub gallery: bool,
-}
-
-impl Plan {
-    pub fn full(panel: &PanelSize) -> Self {
-        Self { fit: Fit::Buttons, shown: panel.buttons.len(), widths: panel.buttons.iter().map(|b| b.width).collect(), gallery: panel.gallery }
-    }
-
-    pub fn gallery_shown(&self) -> bool {
-        self.gallery && self.fit == Fit::Buttons && self.shown >= 1
-    }
-
-    pub fn visible(&self) -> Vec<f32> {
-        if self.fit != Fit::Buttons {
-            return Vec::new();
-        }
-        self.widths.iter().copied().take(self.shown).collect()
-    }
-
-    pub fn width(&self) -> f32 {
-        match self.fit {
-            Fit::More => 0.0,
-            Fit::Collapsed => COLLAPSED_WIDTH,
-            Fit::Buttons => panel_width(&self.visible()),
-        }
-    }
-}
-
-pub fn panel_width(buttons: &[f32]) -> f32 {
-    (buttons.iter().sum::<f32>() + buttons.len().saturating_sub(1) as f32 * BUTTON_GAP + 8.0).max(COLLAPSED_WIDTH)
-}
-
-pub fn fit(panels: &[PanelSize], _room: f32) -> Vec<Plan> {
-    panels.iter().map(Plan::full).collect()
 }
 
 pub const GALLERY_WIDTH: f32 = 82.0;
