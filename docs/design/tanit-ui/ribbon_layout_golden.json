@@ -1,0 +1,3320 @@
+{
+  "Model": [
+    {
+      "group": "Sketch",
+      "columns": [
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Create Sketch",
+              "label": "New Sketch",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "s",
+          "key": false,
+          "span": 2,
+          "tiles": [
+            {
+              "name": "3D Sketch",
+              "label": "3D Sketch",
+              "mode": "D",
+              "shortcut": null
+            },
+            {
+              "name": "Edit Sketch",
+              "label": "Edit Sketch",
+              "mode": "D",
+              "shortcut": null
+            },
+            {
+              "name": "3D Line",
+              "label": "3D Line",
+              "mode": "D",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "3D Brush",
+              "label": "3D Brush",
+              "mode": "R",
+              "shortcut": "W"
+            }
+          ]
+        }
+      ],
+      "hidden": [
+        "3D Arc",
+        "3D Spline",
+        "3D Control Point Spline",
+        "3D Blend Curve",
+        "3D Point"
+      ]
+    },
+    {
+      "group": "Create",
+      "columns": [
+        {
+          "kind": "s",
+          "key": false,
+          "span": 3,
+          "tiles": [
+            {
+              "name": "Sweep",
+              "label": "Sweep",
+              "mode": "D",
+              "shortcut": null
+            },
+            {
+              "name": "Loft",
+              "label": "Loft",
+              "mode": "D",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Extrude",
+              "label": "Extrude",
+              "mode": "R",
+              "shortcut": "E"
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Revolve",
+              "label": "Revolve",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Hole",
+              "label": "Hole",
+              "mode": "R",
+              "shortcut": "H"
+            }
+          ]
+        },
+        {
+          "kind": "s",
+          "key": false,
+          "span": 3,
+          "tiles": [
+            {
+              "name": "Box",
+              "label": "Box",
+              "mode": "D",
+              "shortcut": null
+            },
+            {
+              "name": "Cylinder",
+              "label": "Cylinder",
+              "mode": "D",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": [
+        "Cell Grid",
+        "Sphere",
+        "Torus",
+        "Cone",
+        "Pipe",
+        "Bounding Solid",
+        "Thread",
+        "Boundary Fill",
+        "Coil",
+        "Rib",
+        "Web",
+        "Emboss",
+        "Dome",
+        "Boss",
+        "Lip",
+        "Snap Fit",
+        "Rest",
+        "Shaft Spline"
+      ]
+    },
+    {
+      "group": "Modify",
+      "columns": [
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Fillet",
+              "label": "Fillet",
+              "mode": "R",
+              "shortcut": "F"
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Chamfer",
+              "label": "Chamfer",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Press Pull",
+              "label": "Press Pull",
+              "mode": "R",
+              "shortcut": "Q"
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Shell",
+              "label": "Shell",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": [
+        "Vertex Chamfer",
+        "Draft",
+        "Offset Face",
+        "Transform Face",
+        "Replace Face",
+        "Split Face",
+        "Delete Face",
+        "Combine",
+        "Finger Joint",
+        "Split Body",
+        "Scale",
+        "Remove",
+        "Convert to Sheet Metal",
+        "Dogbone",
+        "Tab and Slot",
+        "Delete"
+      ]
+    },
+    {
+      "group": "Arrange",
+      "columns": [
+        {
+          "kind": "s",
+          "key": false,
+          "span": 3,
+          "tiles": [
+            {
+              "name": "Align",
+              "label": "Align",
+              "mode": "D",
+              "shortcut": null
+            },
+            {
+              "name": "Align Scan",
+              "label": "Align Scan",
+              "mode": "D",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Move / Copy",
+              "label": "Move / Copy",
+              "mode": "R",
+              "shortcut": "M"
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Mirror",
+              "label": "Mirror",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Rectangular Pattern",
+              "label": "Pattern",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "s",
+          "key": false,
+          "span": 3,
+          "tiles": [
+            {
+              "name": "Circular Pattern",
+              "label": "Circular Pattern",
+              "mode": "D",
+              "shortcut": null
+            },
+            {
+              "name": "Pattern on Path",
+              "label": "Pattern on Path",
+              "mode": "D",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": []
+    },
+    {
+      "group": "Configure",
+      "columns": [
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Change Parameters",
+              "label": "Parameters",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Display Configuration Table",
+              "label": "Config Table",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": [
+        "Configure"
+      ]
+    },
+    {
+      "group": "Construct",
+      "columns": [
+        {
+          "kind": "s",
+          "key": false,
+          "span": 3,
+          "tiles": [
+            {
+              "name": "Offset Plane",
+              "label": "Offset Plane",
+              "mode": "D",
+              "shortcut": null
+            },
+            {
+              "name": "Plane at Angle",
+              "label": "Plane at Angle",
+              "mode": "D",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Plane",
+              "label": "Plane",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Axis",
+              "label": "Axis",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Point",
+              "label": "Point",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "s",
+          "key": false,
+          "span": 3,
+          "tiles": [
+            {
+              "name": "Midplane",
+              "label": "Midplane",
+              "mode": "D",
+              "shortcut": null
+            },
+            {
+              "name": "Plane Through Two Edges",
+              "label": "Plane Through Two Edges",
+              "mode": "D",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": [
+        "Plane Through Axis And Point",
+        "Plane Through Three Points",
+        "Tangent Plane",
+        "Plane Along Path",
+        "Perpendicular Plane",
+        "Plane Through Point, Square To Line",
+        "Axis Through Cylinder/Cone/Torus",
+        "Axis Perpendicular To Face or Plane",
+        "Axis Through Two Planes",
+        "Axis Through Two Points",
+        "Axis Through Edge",
+        "Point At Vertex",
+        "Point Through Two Edges",
+        "Point Through Three Planes",
+        "Point At Center Of Circle/Sphere/Torus",
+        "Point At Edge And Plane",
+        "Point Along Path",
+        "Point at Average of Points"
+      ]
+    }
+  ],
+  "Sketch": [
+    {
+      "group": "Create",
+      "columns": [
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Line",
+              "label": "Line",
+              "mode": "R",
+              "shortcut": "L",
+              "vars": [
+                "Line",
+                "Midpoint Line"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Rectangle",
+              "label": "Rectangle",
+              "mode": "R",
+              "shortcut": null,
+              "vars": [
+                "2-Point Rectangle",
+                "3-Point Rectangle",
+                "Center Rectangle",
+                "Edge Center Rectangle",
+                "Rounded Rectangle"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Circle",
+              "label": "Circle",
+              "mode": "R",
+              "shortcut": null,
+              "vars": [
+                "Center Diameter Circle",
+                "2-Point Circle",
+                "3-Point Circle",
+                "2-Tangent Circle",
+                "3-Tangent Circle"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Arc",
+              "label": "Arc",
+              "mode": "R",
+              "shortcut": null,
+              "vars": [
+                "3-Point Arc",
+                "Center Point Arc",
+                "Tangent Arc"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "X-Line",
+              "label": "X-Line",
+              "mode": "R",
+              "shortcut": null,
+              "vars": [
+                "Construction Line",
+                "Horizontal Construction Line",
+                "Vertical Construction Line",
+                "Construction Line at Angle",
+                "Parallel Construction Line",
+                "Perpendicular Construction Line",
+                "Tangent through External Point",
+                "Tangent at Curve Point",
+                "Common Tangent",
+                "Angle Bisector"
+              ]
+            }
+          ]
+        }
+      ],
+      "hidden": [
+        "Slot",
+        "Polygon",
+        "Spline",
+        "Infinite Line",
+        "3D Sketch",
+        "Point",
+        "Ellipse",
+        "Fit Spline Within Tolerance",
+        "Control Point Spline with Knots",
+        "Conic Curve",
+        "Centerline",
+        "Text",
+        "Coordinate Crosshairs",
+        "Divide Curve",
+        "Equation Curve"
+      ]
+    },
+    {
+      "group": "Modify",
+      "columns": [
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Trim",
+              "label": "Trim",
+              "mode": "R",
+              "shortcut": "T"
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Offset",
+              "label": "Offset",
+              "mode": "R",
+              "shortcut": "O"
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Fillet",
+              "label": "Fillet",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Chamfer",
+              "label": "Chamfer",
+              "mode": "D",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": [
+        "Transform",
+        "Copy Sketch Entities",
+        "Cut Sketch Entities",
+        "Paste Sketch Entities",
+        "Make Group",
+        "Blend Curve",
+        "Merge Lines",
+        "Extend",
+        "Break",
+        "Sketch Scale",
+        "Move/Copy Sketch Entities"
+      ]
+    },
+    {
+      "group": "Pattern",
+      "columns": [
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Mirror",
+              "label": "Mirror",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "s",
+          "key": false,
+          "span": 3,
+          "tiles": [
+            {
+              "name": "Circular Pattern",
+              "label": "Circular Pattern",
+              "mode": "R",
+              "shortcut": null
+            },
+            {
+              "name": "Rectangular Pattern",
+              "label": "Rectangular Pattern",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": []
+    },
+    {
+      "group": "Constrain",
+      "columns": [
+        {
+          "kind": "s",
+          "key": false,
+          "span": 2,
+          "tiles": [
+            {
+              "name": "Horizontal/Vertical",
+              "label": "Horizontal/Vertical",
+              "mode": "R",
+              "shortcut": null
+            },
+            {
+              "name": "Parallel",
+              "label": "Parallel",
+              "mode": "D",
+              "shortcut": null
+            },
+            {
+              "name": "Perpendicular",
+              "label": "Perpendicular",
+              "mode": "D",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "s",
+          "key": false,
+          "span": 3,
+          "tiles": [
+            {
+              "name": "Tangent",
+              "label": "Tangent",
+              "mode": "R",
+              "shortcut": null
+            },
+            {
+              "name": "Concentric",
+              "label": "Concentric",
+              "mode": "D",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Coincident",
+              "label": "Coincident",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": true,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Sketch Dimension",
+              "label": "Dimension",
+              "mode": "R",
+              "shortcut": "D"
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Equal",
+              "label": "Equal",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "s",
+          "key": false,
+          "span": 3,
+          "tiles": [
+            {
+              "name": "Fix/Unfix",
+              "label": "Fix/Unfix",
+              "mode": "D",
+              "shortcut": null
+            },
+            {
+              "name": "Normal/Construction",
+              "label": "Normal/Construction",
+              "mode": "D",
+              "shortcut": "X"
+            }
+          ]
+        },
+        {
+          "kind": "s",
+          "key": false,
+          "span": 2,
+          "tiles": [
+            {
+              "name": "Collinear",
+              "label": "Collinear",
+              "mode": "D",
+              "shortcut": null
+            },
+            {
+              "name": "Symmetry",
+              "label": "Symmetry",
+              "mode": "D",
+              "shortcut": null
+            },
+            {
+              "name": "MidPoint",
+              "label": "MidPoint",
+              "mode": "D",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": [
+        "Horizontal",
+        "Vertical",
+        "Sketch Constrainer",
+        "Make Group",
+        "Curvature",
+        "Polygon",
+        "AutoConstrain",
+        "AutoConstrain from Datum"
+      ]
+    },
+    {
+      "group": "Reference",
+      "columns": [
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Project",
+              "label": "Project",
+              "mode": "O",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": []
+    },
+    {
+      "group": "Inspect",
+      "columns": [
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Sketch Report",
+              "label": "Sketch Report",
+              "mode": "O",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": []
+    },
+    {
+      "group": "Configure",
+      "columns": [
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Parameters",
+              "label": "Parameters",
+              "mode": "O",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Config Table",
+              "label": "Config Table",
+              "mode": "O",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": []
+    },
+    {
+      "group": "Exit",
+      "columns": [
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Finish Sketch",
+              "label": "Finish Sketch",
+              "mode": "O",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Cancel",
+              "label": "Cancel",
+              "mode": "O",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": []
+    }
+  ],
+  "Surface": [
+    {
+      "group": "Sketch",
+      "columns": [
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "New Sketch",
+              "label": "New Sketch",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": []
+    },
+    {
+      "group": "Forms",
+      "columns": [
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Create Form",
+              "label": "Create Form",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Form Pipe",
+              "label": "Form Pipe",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Form Surface",
+              "label": "Form Surface",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "s",
+          "key": false,
+          "span": 2,
+          "tiles": [
+            {
+              "name": "Weld Refined Forms",
+              "label": "Weld Refined Forms",
+              "mode": "D",
+              "shortcut": null
+            },
+            {
+              "name": "Import Blender Forms",
+              "label": "Import Blender Forms",
+              "mode": "D",
+              "shortcut": null
+            },
+            {
+              "name": "Export Blender Forms",
+              "label": "Export Blender Forms",
+              "mode": "D",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": []
+    },
+    {
+      "group": "Create",
+      "columns": [
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Surface Extrude",
+              "label": "Extrude",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Surface Revolve",
+              "label": "Revolve",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Surface Sweep",
+              "label": "Sweep",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Surface Loft",
+              "label": "Surface Loft",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": [
+        "Thicken",
+        "Boundary Surface",
+        "Patch",
+        "Offset Surface",
+        "Midsurface",
+        "Ruled Surface",
+        "Blend Surface"
+      ]
+    },
+    {
+      "group": "Edit",
+      "columns": [
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Trim",
+              "label": "Trim",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Untrim",
+              "label": "Untrim",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Extend",
+              "label": "Extend",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Stitch",
+              "label": "Stitch",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": [
+        "Split Body",
+        "Unstitch",
+        "Reverse Normal",
+        "Fair Surface",
+        "Surface Fillet",
+        "Surface Chamfer",
+        "Match Surface",
+        "Morph"
+      ]
+    },
+    {
+      "group": "Mesh",
+      "columns": [
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Reduce Mesh",
+              "label": "Reduce Mesh",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "s",
+          "key": false,
+          "span": 2,
+          "tiles": [
+            {
+              "name": "Section Stack",
+              "label": "Section Stack",
+              "mode": "D",
+              "shortcut": null
+            },
+            {
+              "name": "Insert Mesh",
+              "label": "Insert Mesh",
+              "mode": "D",
+              "shortcut": null
+            },
+            {
+              "name": "Save As Mesh",
+              "label": "Save As Mesh",
+              "mode": "D",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Convert Mesh",
+              "label": "Convert Mesh",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": []
+    }
+  ],
+  "Assemble": [
+    {
+      "group": "Components",
+      "columns": [
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "New Component",
+              "label": "New Comp.",
+              "mode": "R",
+              "shortcut": "N"
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Create Components from Bodies",
+              "label": "From Bodies",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Insert Design",
+              "label": "Insert",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Standard Parts",
+              "label": "Parts",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": []
+    },
+    {
+      "group": "Joints",
+      "columns": [
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Joint",
+              "label": "Joint",
+              "mode": "R",
+              "shortcut": "J"
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "As-Built Joint",
+              "label": "As-Built",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Joint Origin",
+              "label": "Joint Origin",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Rigid Group",
+              "label": "Rigid Group",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": [
+        "Constrain",
+        "Joint Limits",
+        "Gear",
+        "Rack and Pinion",
+        "Screw",
+        "Cam",
+        "Reach Point"
+      ]
+    },
+    {
+      "group": "Position",
+      "columns": [
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Move Occurrence",
+              "label": "Move",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Ground",
+              "label": "Ground",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Capture Position",
+              "label": "Capture Pos.",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Revert Position",
+              "label": "Revert Pos.",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": []
+    },
+    {
+      "group": "Motion",
+      "columns": [
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Drive Joints",
+              "label": "Drive Joints",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Motion Link",
+              "label": "Motion Link",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Motion Study",
+              "label": "Motion Study",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Motion Trace",
+              "label": "Motion Trace",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": [
+        "Exploded View"
+      ]
+    },
+    {
+      "group": "Contact",
+      "columns": [
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Contact Sets",
+              "label": "Contact Sets",
+              "mode": "O",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Contact",
+              "label": "Contact",
+              "mode": "O",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": []
+    }
+  ],
+  "Insert": [
+    {
+      "group": "Files",
+      "columns": [
+        {
+          "kind": "s",
+          "key": false,
+          "span": 3,
+          "tiles": [
+            {
+              "name": "Insert Design",
+              "label": "Insert Design",
+              "mode": "D",
+              "shortcut": null
+            },
+            {
+              "name": "Save As Mesh",
+              "label": "Save As Mesh",
+              "mode": "D",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Insert STEP",
+              "label": "Insert STEP",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Insert Mesh",
+              "label": "Insert Mesh",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Insert Point Cloud",
+              "label": "Insert Point Cloud",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "s",
+          "key": false,
+          "span": 3,
+          "tiles": [
+            {
+              "name": "Send to Slicer",
+              "label": "Send to Slicer",
+              "mode": "D",
+              "shortcut": null
+            },
+            {
+              "name": "Insert PCB",
+              "label": "Insert PCB",
+              "mode": "D",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": []
+    },
+    {
+      "group": "Images",
+      "columns": [
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Canvas",
+              "label": "Canvas",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Decal",
+              "label": "Decal",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Edit Canvas",
+              "label": "Edit Canvas",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": []
+    },
+    {
+      "group": "3D",
+      "columns": [
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Insert DXF",
+              "label": "Insert DXF",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Insert SVG",
+              "label": "Insert SVG",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": [
+        "Insert Airfoil"
+      ]
+    },
+    {
+      "group": "Library",
+      "columns": [
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Insert Fastener",
+              "label": "Insert Fastener",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "s",
+          "key": false,
+          "span": 2,
+          "tiles": [
+            {
+              "name": "Change Part Size",
+              "label": "Change Part Size",
+              "mode": "D",
+              "shortcut": null
+            },
+            {
+              "name": "Insert Gear",
+              "label": "Insert Gear",
+              "mode": "D",
+              "shortcut": null
+            },
+            {
+              "name": "Insert Part",
+              "label": "Insert Part",
+              "mode": "D",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Standard Parts",
+              "label": "Standard Parts",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": [
+        "Edit Gear",
+        "Insert Pulley",
+        "Insert Part From Ordering Code"
+      ]
+    },
+    {
+      "group": "Links",
+      "columns": [
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Update Links",
+              "label": "Update Links",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Break Link",
+              "label": "Break Link",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": []
+    }
+  ],
+  "Inspect": [
+    {
+      "group": "Measure",
+      "columns": [
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Measure",
+              "label": "Measure",
+              "mode": "R",
+              "shortcut": "I"
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Add Note",
+              "label": "Add Note",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Center of Mass",
+              "label": "Mass Center",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Component Physical Properties",
+              "label": "Properties",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": []
+    },
+    {
+      "group": "Section",
+      "columns": [
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Section Analysis",
+              "label": "Section",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": []
+    },
+    {
+      "group": "Check",
+      "columns": [
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Interference",
+              "label": "Interference",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Draft Analysis",
+              "label": "Draft",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Accessibility Analysis",
+              "label": "Access",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Check Contact",
+              "label": "Contact",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": [
+        "Overhang Analysis",
+        "Compare Bodies",
+        "Socket Reach",
+        "Thickness Analysis",
+        "Bill of Materials",
+        "Component Colors"
+      ]
+    },
+    {
+      "group": "Surface Quality",
+      "columns": [
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Zebra Analysis",
+              "label": "Zebra",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Curvature Map Analysis",
+              "label": "Curvature",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Curvature Comb Analysis",
+              "label": "Curv. Comb",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Isocurve Analysis",
+              "label": "Isocurve",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": [
+        "Control Net Analysis",
+        "Minimum Radius Analysis",
+        "Environment Map Analysis",
+        "Continuity Analysis"
+      ]
+    },
+    {
+      "group": "History",
+      "columns": [
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Play History",
+              "label": "Play History",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Feature Dependents",
+              "label": "Dependents",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Inspect Design",
+              "label": "Inspect",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": []
+    }
+  ],
+  "Manage": [
+    {
+      "group": "Parameters",
+      "columns": [
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Change Parameters",
+              "label": "Parameters",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "s",
+          "key": false,
+          "span": 2,
+          "tiles": [
+            {
+              "name": "Move Parameter",
+              "label": "Move Parameter",
+              "mode": "D",
+              "shortcut": null
+            },
+            {
+              "name": "Import Parameters",
+              "label": "Import Parameters",
+              "mode": "D",
+              "shortcut": null
+            },
+            {
+              "name": "Export Parameters",
+              "label": "Export Parameters",
+              "mode": "D",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Parameter Graph",
+              "label": "Param. Graph",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": []
+    },
+    {
+      "group": "Configurations",
+      "columns": [
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Display Configuration Table",
+              "label": "Config Table",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "s",
+          "key": false,
+          "span": 3,
+          "tiles": [
+            {
+              "name": "Configuration Rules",
+              "label": "Configuration Rules",
+              "mode": "D",
+              "shortcut": null
+            },
+            {
+              "name": "Preview Configuration",
+              "label": "Preview Configuration",
+              "mode": "D",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Configure",
+              "label": "Configure",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": []
+    },
+    {
+      "group": "Materials",
+      "columns": [
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Physical Material",
+              "label": "Material",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "s",
+          "key": false,
+          "span": 2,
+          "tiles": [
+            {
+              "name": "Validate Physical Material Data",
+              "label": "Validate Physical Material Data",
+              "mode": "D",
+              "shortcut": null
+            },
+            {
+              "name": "Inspect Local Library",
+              "label": "Inspect Local Library",
+              "mode": "D",
+              "shortcut": null
+            },
+            {
+              "name": "Export Design Library",
+              "label": "Export Design Library",
+              "mode": "D",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Appearance",
+              "label": "Appearance",
+              "mode": "R",
+              "shortcut": "A"
+            }
+          ]
+        }
+      ],
+      "hidden": [
+        "Apply Local Library Entry"
+      ]
+    },
+    {
+      "group": "Rules",
+      "columns": [
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Sheet Metal Rules",
+              "label": "Sheet Rules",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Manage Plastic Rules",
+              "label": "Plastic Rules",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Assign Plastic Rule",
+              "label": "Assign Rule",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": []
+    },
+    {
+      "group": "Design",
+      "columns": [
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Change Design Units",
+              "label": "Units",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "s",
+          "key": false,
+          "span": 3,
+          "tiles": [
+            {
+              "name": "Checkpoint",
+              "label": "Checkpoint",
+              "mode": "D",
+              "shortcut": null
+            },
+            {
+              "name": "Restore Checkpoint",
+              "label": "Restore Checkpoint",
+              "mode": "D",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Compute All",
+              "label": "Compute All",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": []
+    }
+  ],
+  "View": [
+    {
+      "group": "Views",
+      "columns": [
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Restore Named View",
+              "label": "Restore View",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "s",
+          "key": false,
+          "span": 2,
+          "tiles": [
+            {
+              "name": "Rename Named View",
+              "label": "Rename Named View",
+              "mode": "D",
+              "shortcut": null
+            },
+            {
+              "name": "Delete Named View",
+              "label": "Delete Named View",
+              "mode": "D",
+              "shortcut": null
+            },
+            {
+              "name": "List Named Views",
+              "label": "List Named Views",
+              "mode": "D",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "New Named View",
+              "label": "Save View",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": [
+        "Navigate View",
+        "Fit",
+        "Home View",
+        "Navigation Tool",
+        "Continuous Orbit",
+        "Visual Style",
+        "Grid",
+        "Ground Shadow",
+        "Navigation Bar",
+        "Browser Tree",
+        "History Timeline",
+        "Ribbon Tabs Only"
+      ]
+    },
+    {
+      "group": "Select",
+      "columns": [
+        {
+          "kind": "S",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Select",
+              "label": "Select",
+              "mode": "S",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": [
+        "Select bodies (a face picks its body)",
+        "Select components (a face picks its component)",
+        "Faces",
+        "Edges",
+        "Vertices",
+        "Sketch geometry and profiles",
+        "Sketch curves",
+        "Sketch points",
+        "Sketch dimensions",
+        "Sketch constraints",
+        "Lasso (drag a freehand loop: takes what is wholly inside)"
+      ]
+    }
+  ],
+  "Sheet Metal": [
+    {
+      "group": "Sketch",
+      "columns": [
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "New Sketch",
+              "label": "New Sketch",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": []
+    },
+    {
+      "group": "Create",
+      "columns": [
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Flange",
+              "label": "Flange",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Path Flange",
+              "label": "Path",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Hem",
+              "label": "Hem",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Fold",
+              "label": "Fold",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": [
+        "Tab",
+        "Perforate",
+        "Press-in Hardware",
+        "Jog",
+        "Convert to Sheet Metal",
+        "Recognize Sheet Metal"
+      ]
+    },
+    {
+      "group": "Flat",
+      "columns": [
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Unfold",
+              "label": "Unfold",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Refold",
+              "label": "Refold",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Create Flat Pattern",
+              "label": "Flat Pattern",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": [
+        "Corner Join"
+      ]
+    },
+    {
+      "group": "Output",
+      "columns": [
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Export Flat Pattern as DXF",
+              "label": "Export DXF",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Export Bend Table",
+              "label": "Bend Table",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": []
+    },
+    {
+      "group": "Rules",
+      "columns": [
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Sheet Metal Rules",
+              "label": "Sheet Rules",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": []
+    },
+    {
+      "group": "Configure",
+      "columns": [
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Change Parameters",
+              "label": "Parameters",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Display Configuration Table",
+              "label": "Config Table",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": [
+        "Configure"
+      ]
+    }
+  ],
+  "Weldments": [
+    {
+      "group": "Sketch",
+      "columns": [
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "New Sketch",
+              "label": "New Sketch",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": []
+    },
+    {
+      "group": "Create",
+      "columns": [
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Frame Member",
+              "label": "Frame Member",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Weld",
+              "label": "Weld",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "End Cap",
+              "label": "End Cap",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Mounting Plate",
+              "label": "Plate",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": [
+        "Endplate Connector",
+        "Gusset"
+      ]
+    },
+    {
+      "group": "Modify",
+      "columns": [
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Rotate Member",
+              "label": "Rotate",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": [
+        "Trim/Extend"
+      ]
+    },
+    {
+      "group": "Configure",
+      "columns": [
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Change Parameters",
+              "label": "Parameters",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Display Configuration Table",
+              "label": "Config Table",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": [
+        "Configure"
+      ]
+    }
+  ],
+  "Layout": [
+    {
+      "group": "Views",
+      "columns": [
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Base View",
+              "label": "Base View",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Section View",
+              "label": "Section View",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Detail View",
+              "label": "Detail View",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Break View",
+              "label": "Break View",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": [
+        "Auxiliary View",
+        "Pictorial View",
+        "Draft View",
+        "Flat Pattern View"
+      ]
+    },
+    {
+      "group": "Arrange",
+      "columns": [
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Align Views",
+              "label": "Align Views",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "s",
+          "key": false,
+          "span": 3,
+          "tiles": [
+            {
+              "name": "Move to sheet",
+              "label": "Move to sheet",
+              "mode": "D",
+              "shortcut": null
+            },
+            {
+              "name": "Copy to sheet",
+              "label": "Copy to sheet",
+              "mode": "D",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": []
+    },
+    {
+      "group": "Insert",
+      "columns": [
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Insert Image",
+              "label": "Image",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Sheet Sketch",
+              "label": "Sheet Sketch",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Hatch",
+              "label": "Hatch",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": []
+    }
+  ],
+  "Annotate": [
+    {
+      "group": "Measure",
+      "columns": [
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Drawing Dimension",
+              "label": "Dimension",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Model Dimensions",
+              "label": "Model Dims.",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Hole Callout",
+              "label": "Hole Callout",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "s",
+          "key": false,
+          "span": 3,
+          "tiles": [
+            {
+              "name": "Chain",
+              "label": "Chain",
+              "mode": "D",
+              "shortcut": null
+            },
+            {
+              "name": "Suggest",
+              "label": "Suggest",
+              "mode": "D",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": []
+    },
+    {
+      "group": "GD&T",
+      "columns": [
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Feature Control Frame",
+              "label": "GD&T",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Datum Feature",
+              "label": "Datum",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": []
+    },
+    {
+      "group": "Notes",
+      "columns": [
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Drawing Note",
+              "label": "Note",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Leader Note",
+              "label": "Leader Note",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": [
+        "Chamfer Note"
+      ]
+    },
+    {
+      "group": "Symbols",
+      "columns": [
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Center Mark",
+              "label": "Center Mark",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Surface Texture",
+              "label": "Surface Text.",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Weld",
+              "label": "Weld",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": []
+    },
+    {
+      "group": "Arrange",
+      "columns": [
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Tidy",
+              "label": "Tidy",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Align Annotations",
+              "label": "Align",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Space Annotations",
+              "label": "Space",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": []
+    }
+  ],
+  "Parts & Tables": [
+    {
+      "group": "Assembly",
+      "columns": [
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Parts List",
+              "label": "Parts List",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Balloon",
+              "label": "Balloon",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Auto Balloon",
+              "label": "Auto Balloon",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "s",
+          "key": false,
+          "span": 3,
+          "tiles": [
+            {
+              "name": "Bill of Materials",
+              "label": "Bill of Materials",
+              "mode": "D",
+              "shortcut": null
+            },
+            {
+              "name": "Renumber",
+              "label": "Renumber",
+              "mode": "D",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": []
+    },
+    {
+      "group": "Tables",
+      "columns": [
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Revision Table",
+              "label": "Revision Tbl.",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Edit Table",
+              "label": "Edit Table",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": []
+    }
+  ],
+  "Review": [
+    {
+      "group": "Changes",
+      "columns": [
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Update Drawing",
+              "label": "Update",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Check Drawing",
+              "label": "Check Drawing",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Replace Model",
+              "label": "Replace",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": []
+    },
+    {
+      "group": "Revision",
+      "columns": [
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Add Drawing Revision",
+              "label": "Add Revision",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Issue Revision",
+              "label": "Issue Rev.",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Revision Tag",
+              "label": "Revision Tag",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        }
+      ],
+      "hidden": []
+    },
+    {
+      "group": "Output",
+      "columns": [
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Export Sheet",
+              "label": "Export",
+              "mode": "R",
+              "shortcut": null
+            }
+          ]
+        },
+        {
+          "kind": "xl",
+          "key": false,
+          "span": 6,
+          "tiles": [
+            {
+              "name": "Print Drawing",
+              "label": "Print",
+              "mode": "R",
+              "shortcut": "Ctrl+P"
+            }
+          ]
+        }
+      ],
+      "hidden": []
+    }
+  ]
+}

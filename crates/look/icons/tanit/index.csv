@@ -1,0 +1,531 @@
+file,function,old_key
+cad/design/model/sketch/create-sketch.svg,Create Sketch,sketch
+cad/design/model/sketch/3d-brush.svg,3D Brush,brush
+cad/design/model/sketch/3d-sketch.svg,3D Sketch,sk3d
+cad/design/model/sketch/edit-sketch.svg,Edit Sketch,editsk
+cad/design/model/sketch/3d-line.svg,3D Line,line3d
+cad/design/model/sketch/3d-arc.svg,3D Arc,arc3d
+cad/design/model/sketch/3d-spline.svg,3D Spline,spl3d
+cad/design/model/sketch/3d-control-point-spline.svg,3D Control Point Spline,cps3d
+cad/design/model/sketch/3d-blend-curve.svg,3D Blend Curve,blend
+cad/design/model/sketch/3d-point.svg,3D Point,pt
+cad/design/model/create/extrude.svg,Extrude,extrude
+cad/design/model/create/revolve.svg,Revolve,revolve
+cad/design/model/create/hole.svg,Hole,hole
+cad/design/model/create/cell-grid.svg,Cell Grid,cell
+cad/design/model/create/sweep.svg,Sweep,sweep
+cad/design/model/create/loft.svg,Loft,loft
+cad/design/model/create/box.svg,Box,box
+cad/design/model/create/cylinder.svg,Cylinder,cyl
+cad/design/model/create/sphere.svg,Sphere,sphere
+cad/design/model/create/torus.svg,Torus,torus
+cad/design/model/create/cone.svg,Cone,cone
+cad/design/model/create/pipe.svg,Pipe,pipe
+cad/design/model/create/bounding-solid.svg,Bounding Solid,bound
+cad/design/model/create/thread.svg,Thread,thread
+cad/design/model/create/boundary-fill.svg,Boundary Fill,bfill
+cad/design/model/create/coil.svg,Coil,coil
+cad/design/model/create/rib.svg,Rib,rib
+cad/design/model/create/web.svg,Web,web
+cad/design/model/create/emboss.svg,Emboss,emboss
+cad/design/model/create/dome.svg,Dome,dome
+cad/design/model/create/boss.svg,Boss,boss
+cad/design/model/create/lip.svg,Lip,lip
+cad/design/model/create/snap-fit.svg,Snap Fit,snap
+cad/design/model/create/rest.svg,Rest,rest
+cad/design/model/create/shaft-spline.svg,Shaft Spline,gear
+cad/design/model/modify/edges/fillet.svg,Fillet,fillet
+cad/design/model/modify/edges/chamfer.svg,Chamfer,chamfer
+cad/design/model/modify/edges/vertex-chamfer.svg,Vertex Chamfer,vcham
+cad/design/model/modify/faces/press-pull.svg,Press Pull,pp
+cad/design/model/modify/faces/draft.svg,Draft,draft
+cad/design/model/modify/faces/offset-face.svg,Offset Face,offface
+cad/design/model/modify/faces/transform-face.svg,Transform Face,xface
+cad/design/model/modify/faces/replace-face.svg,Replace Face,rface
+cad/design/model/modify/faces/split-face.svg,Split Face,splitface
+cad/design/model/modify/faces/delete-face.svg,Delete Face,delface
+cad/design/model/modify/bodies/shell.svg,Shell,shell
+cad/design/model/modify/bodies/combine.svg,Combine,combine
+cad/design/model/modify/bodies/finger-joint.svg,Finger Joint,finger
+cad/design/model/modify/bodies/split-body.svg,Split Body,splitbody
+cad/design/model/modify/bodies/scale.svg,Scale,scale
+cad/design/model/modify/bodies/remove.svg,Remove,trash
+cad/design/model/modify/specialize/convert-to-sheet-metal.svg,Convert to Sheet Metal,sheetc
+cad/design/model/modify/specialize/dogbone.svg,Dogbone,dogbone
+cad/design/model/modify/specialize/tab-and-slot.svg,Tab and Slot,tabslot
+cad/design/model/modify/specialize/delete.svg,Delete,trash
+cad/design/model/arrange/move-copy.svg,Move / Copy,move
+cad/design/model/arrange/mirror.svg,Mirror,mirror
+cad/design/model/arrange/rectangular-pattern.svg,Rectangular Pattern,pat
+cad/design/model/arrange/align.svg,Align,align
+cad/design/model/arrange/align-scan.svg,Align Scan,alignscan
+cad/design/model/arrange/circular-pattern.svg,Circular Pattern,circ
+cad/design/model/arrange/pattern-on-path.svg,Pattern on Path,pathp
+cad/design/model/configure/change-parameters.svg,Change Parameters,fx
+cad/design/model/configure/display-configuration-table.svg,Display Configuration Table,table
+cad/design/model/configure/configure.svg,Configure,fx
+cad/design/model/construct/planes/plane.svg,Plane,plane
+cad/design/model/construct/planes/offset-plane.svg,Offset Plane,pOff
+cad/design/model/construct/planes/plane-at-angle.svg,Plane at Angle,pAng
+cad/design/model/construct/planes/midplane.svg,Midplane,pMid
+cad/design/model/construct/planes/plane-through-two-edges.svg,Plane Through Two Edges,p2e
+cad/design/model/construct/planes/plane-through-axis-and-point.svg,Plane Through Axis And Point,pAxPt
+cad/design/model/construct/planes/plane-through-three-points.svg,Plane Through Three Points,p3pt
+cad/design/model/construct/planes/tangent-plane.svg,Tangent Plane,pTan
+cad/design/model/construct/planes/plane-along-path.svg,Plane Along Path,pPath
+cad/design/model/construct/planes/perpendicular-plane.svg,Perpendicular Plane,pPerp
+cad/design/model/construct/planes/plane-through-point-square-to-line.svg,"Plane Through Point, Square To Line",pPtSq
+cad/design/model/construct/axes/axis.svg,Axis,axis
+cad/design/model/construct/axes/axis-through-cylinder-cone-torus.svg,Axis Through Cylinder/Cone/Torus,axCyl
+cad/design/model/construct/axes/axis-perpendicular-to-face-or-plane.svg,Axis Perpendicular To Face or Plane,axPerp
+cad/design/model/construct/axes/axis-through-two-planes.svg,Axis Through Two Planes,ax2pl
+cad/design/model/construct/axes/axis-through-two-points.svg,Axis Through Two Points,ax2pt
+cad/design/model/construct/axes/axis-through-edge.svg,Axis Through Edge,axEdge
+cad/design/model/construct/points/point.svg,Point,pt
+cad/design/model/construct/points/point-at-vertex.svg,Point At Vertex,ptV
+cad/design/model/construct/points/point-through-two-edges.svg,Point Through Two Edges,pt2e
+cad/design/model/construct/points/point-through-three-planes.svg,Point Through Three Planes,pt3p
+cad/design/model/construct/points/point-at-center-of-circle-sphere-torus.svg,Point At Center Of Circle/Sphere/Torus,ptC
+cad/design/model/construct/points/point-at-edge-and-plane.svg,Point At Edge And Plane,ptEP
+cad/design/model/construct/points/point-along-path.svg,Point Along Path,ptPath
+cad/design/model/construct/points/point-at-average-of-points.svg,Point at Average of Points,ptAvg
+cad/design/sketch/create/line.svg,Line,line
+cad/design/sketch/create/midpoint-line.svg,Midpoint Line,midline
+cad/design/sketch/create/rectangle.svg,Rectangle,rect
+cad/design/sketch/create/2-point-rectangle.svg,2-Point Rectangle,rect
+cad/design/sketch/create/3-point-rectangle.svg,3-Point Rectangle,rect3
+cad/design/sketch/create/center-rectangle.svg,Center Rectangle,rectc
+cad/design/sketch/create/edge-center-rectangle.svg,Edge Center Rectangle,rectec
+cad/design/sketch/create/rounded-rectangle.svg,Rounded Rectangle,rectr
+cad/design/sketch/create/circle.svg,Circle,circle
+cad/design/sketch/create/center-diameter-circle.svg,Center Diameter Circle,circle
+cad/design/sketch/create/2-point-circle.svg,2-Point Circle,c2p
+cad/design/sketch/create/3-point-circle.svg,3-Point Circle,c3p
+cad/design/sketch/create/2-tangent-circle.svg,2-Tangent Circle,c2t
+cad/design/sketch/create/3-tangent-circle.svg,3-Tangent Circle,c3t
+cad/design/sketch/create/arc.svg,Arc,arc
+cad/design/sketch/create/3-point-arc.svg,3-Point Arc,arc
+cad/design/sketch/create/center-point-arc.svg,Center Point Arc,arcc
+cad/design/sketch/create/tangent-arc.svg,Tangent Arc,arct
+cad/design/sketch/create/x-line.svg,X-Line,xl
+cad/design/sketch/create/construction-line.svg,Construction Line,xl
+cad/design/sketch/create/horizontal-construction-line.svg,Horizontal Construction Line,xh
+cad/design/sketch/create/vertical-construction-line.svg,Vertical Construction Line,xv
+cad/design/sketch/create/construction-line-at-angle.svg,Construction Line at Angle,xang
+cad/design/sketch/create/parallel-construction-line.svg,Parallel Construction Line,xpar
+cad/design/sketch/create/perpendicular-construction-line.svg,Perpendicular Construction Line,xperp
+cad/design/sketch/create/tangent-through-external-point.svg,Tangent through External Point,xtext
+cad/design/sketch/create/tangent-at-curve-point.svg,Tangent at Curve Point,xtcur
+cad/design/sketch/create/common-tangent.svg,Common Tangent,xtcom
+cad/design/sketch/create/angle-bisector.svg,Angle Bisector,xbis
+cad/design/sketch/create/more/slot.svg,Slot,slot
+cad/design/sketch/create/more/polygon.svg,Polygon,poly
+cad/design/sketch/create/more/spline.svg,Spline,spline
+cad/design/sketch/create/more/infinite-line.svg,Infinite Line,inf
+cad/design/sketch/create/more/3d-sketch.svg,3D Sketch,brush
+cad/design/sketch/create/more/point.svg,Point,pt
+cad/design/sketch/create/more/ellipse.svg,Ellipse,ell
+cad/design/sketch/create/more/fit-spline-within-tolerance.svg,Fit Spline Within Tolerance,fitspl
+cad/design/sketch/create/more/control-point-spline-with-knots.svg,Control Point Spline with Knots,cpk
+cad/design/sketch/create/more/conic-curve.svg,Conic Curve,conic
+cad/design/sketch/create/more/centerline.svg,Centerline,cenl
+cad/design/sketch/create/more/text.svg,Text,text
+cad/design/sketch/create/more/coordinate-crosshairs.svg,Coordinate Crosshairs,cross
+cad/design/sketch/create/more/divide-curve.svg,Divide Curve,divide
+cad/design/sketch/create/more/equation-curve.svg,Equation Curve,eqc
+cad/design/sketch/modify/trim.svg,Trim,trim
+cad/design/sketch/modify/offset.svg,Offset,offs
+cad/design/sketch/modify/fillet.svg,Fillet,sfil
+cad/design/sketch/modify/transform.svg,Transform,move
+cad/design/sketch/modify/copy-sketch-entities.svg,Copy Sketch Entities,cpy
+cad/design/sketch/modify/cut-sketch-entities.svg,Cut Sketch Entities,cut
+cad/design/sketch/modify/paste-sketch-entities.svg,Paste Sketch Entities,paste
+cad/design/sketch/modify/make-group.svg,Make Group,grp
+cad/design/sketch/modify/blend-curve.svg,Blend Curve,blend
+cad/design/sketch/modify/merge-lines.svg,Merge Lines,merge
+cad/design/sketch/modify/chamfer.svg,Chamfer,sch
+cad/design/sketch/modify/extend.svg,Extend,ext
+cad/design/sketch/modify/break.svg,Break,brk
+cad/design/sketch/modify/sketch-scale.svg,Sketch Scale,sscl
+cad/design/sketch/modify/move-copy-sketch-entities.svg,Move/Copy Sketch Entities,move
+cad/design/sketch/pattern/mirror.svg,Mirror,mirror
+cad/design/sketch/pattern/circular-pattern.svg,Circular Pattern,circ
+cad/design/sketch/pattern/rectangular-pattern.svg,Rectangular Pattern,pat
+cad/design/sketch/constrain/sketch-dimension.svg,Sketch Dimension,dim
+cad/design/sketch/constrain/horizontal-vertical.svg,Horizontal/Vertical,hv
+cad/design/sketch/constrain/coincident.svg,Coincident,coin
+cad/design/sketch/constrain/tangent.svg,Tangent,tang
+cad/design/sketch/constrain/equal.svg,Equal,eq
+cad/design/sketch/constrain/parallel.svg,Parallel,par
+cad/design/sketch/constrain/perpendicular.svg,Perpendicular,perp
+cad/design/sketch/constrain/horizontal.svg,Horizontal,horiz
+cad/design/sketch/constrain/vertical.svg,Vertical,vert
+cad/design/sketch/constrain/normal-construction.svg,Normal/Construction,normc
+cad/design/sketch/constrain/sketch-constrainer.svg,Sketch Constrainer,cons
+cad/design/sketch/constrain/make-group.svg,Make Group,grp
+cad/design/sketch/constrain/fix-unfix.svg,Fix/Unfix,fix
+cad/design/sketch/constrain/midpoint.svg,MidPoint,midp
+cad/design/sketch/constrain/concentric.svg,Concentric,conc
+cad/design/sketch/constrain/collinear.svg,Collinear,coll
+cad/design/sketch/constrain/symmetry.svg,Symmetry,sym
+cad/design/sketch/constrain/curvature.svg,Curvature,curv
+cad/design/sketch/constrain/polygon.svg,Polygon,polyc
+cad/design/sketch/constrain/autoconstrain.svg,AutoConstrain,auto
+cad/design/sketch/constrain/autoconstrain-from-datum.svg,AutoConstrain from Datum,autod
+cad/design/sketch/reference/project.svg,Project,proj
+cad/design/sketch/inspect/sketch-report.svg,Sketch Report,sreport
+cad/design/sketch/configure/parameters.svg,Parameters,fx
+cad/design/sketch/configure/config-table.svg,Config Table,table
+cad/design/sketch/exit/finish-sketch.svg,Finish Sketch,ok
+cad/design/sketch/exit/cancel.svg,Cancel,x
+cad/design/surface/sketch/new-sketch.svg,New Sketch,sketch
+cad/design/surface/forms/create-form.svg,Create Form,form
+cad/design/surface/forms/form-pipe.svg,Form Pipe,fpipe
+cad/design/surface/forms/form-surface.svg,Form Surface,fsurf
+cad/design/surface/forms/weld-refined-forms.svg,Weld Refined Forms,fweld
+cad/design/surface/forms/import-blender-forms.svg,Import Blender Forms,fimp
+cad/design/surface/forms/export-blender-forms.svg,Export Blender Forms,fexp
+cad/design/surface/create/surface-extrude.svg,Surface Extrude,sext
+cad/design/surface/create/surface-revolve.svg,Surface Revolve,srev
+cad/design/surface/create/surface-sweep.svg,Surface Sweep,ssweep
+cad/design/surface/create/surface-loft.svg,Surface Loft,sloft
+cad/design/surface/create/thicken.svg,Thicken,thicken
+cad/design/surface/create/boundary-surface.svg,Boundary Surface,bsurf
+cad/design/surface/create/patch.svg,Patch,patch
+cad/design/surface/create/offset-surface.svg,Offset Surface,pOff
+cad/design/surface/create/midsurface.svg,Midsurface,midsurf
+cad/design/surface/create/ruled-surface.svg,Ruled Surface,ruled
+cad/design/surface/create/blend-surface.svg,Blend Surface,blends
+cad/design/surface/edit/trim.svg,Trim,trim
+cad/design/surface/edit/untrim.svg,Untrim,untrim
+cad/design/surface/edit/extend.svg,Extend,ext
+cad/design/surface/edit/stitch.svg,Stitch,stitch
+cad/design/surface/edit/split-body.svg,Split Body,splitbody
+cad/design/surface/edit/unstitch.svg,Unstitch,unstitch
+cad/design/surface/edit/reverse-normal.svg,Reverse Normal,revn
+cad/design/surface/edit/fair-surface.svg,Fair Surface,cpk
+cad/design/surface/edit/surface-fillet.svg,Surface Fillet,fillet
+cad/design/surface/edit/surface-chamfer.svg,Surface Chamfer,chamfer
+cad/design/surface/edit/match-surface.svg,Match Surface,match
+cad/design/surface/edit/morph.svg,Morph,morph
+cad/design/surface/mesh/reduce-mesh.svg,Reduce Mesh,reduce
+cad/design/surface/mesh/convert-mesh.svg,Convert Mesh,convm
+cad/design/surface/mesh/section-stack.svg,Section Stack,sstack
+cad/design/surface/mesh/insert-mesh.svg,Insert Mesh,insm
+cad/design/surface/mesh/save-as-mesh.svg,Save As Mesh,savem
+cad/design/assemble/components/new-component.svg,New Component,newcomp
+cad/design/assemble/components/create-components-from-bodies.svg,Create Components from Bodies,frombod
+cad/design/assemble/components/insert-design.svg,Insert Design,insdes
+cad/design/assemble/components/standard-parts.svg,Standard Parts,stdparts
+cad/design/assemble/joints/joint.svg,Joint,joint
+cad/design/assemble/joints/as-built-joint.svg,As-Built Joint,asbuilt
+cad/design/assemble/joints/joint-origin.svg,Joint Origin,jorigin
+cad/design/assemble/joints/rigid-group.svg,Rigid Group,rigid
+cad/design/assemble/joints/constrain.svg,Constrain,constr
+cad/design/assemble/joints/joint-limits.svg,Joint Limits,jlim
+cad/design/assemble/joints/gear.svg,Gear,gears
+cad/design/assemble/joints/rack-and-pinion.svg,Rack and Pinion,rack
+cad/design/assemble/joints/screw.svg,Screw,screw
+cad/design/assemble/joints/cam.svg,Cam,cam
+cad/design/assemble/joints/reach-point.svg,Reach Point,reach
+cad/design/assemble/position/move-occurrence.svg,Move Occurrence,move
+cad/design/assemble/position/ground.svg,Ground,ground
+cad/design/assemble/position/capture-position.svg,Capture Position,capture
+cad/design/assemble/position/revert-position.svg,Revert Position,revert
+cad/design/assemble/motion/drive-joints.svg,Drive Joints,drive
+cad/design/assemble/motion/motion-link.svg,Motion Link,mlink
+cad/design/assemble/motion/motion-study.svg,Motion Study,mstudy
+cad/design/assemble/motion/motion-trace.svg,Motion Trace,mtrace
+cad/design/assemble/motion/exploded-view.svg,Exploded View,explode
+cad/design/assemble/contact/contact-sets.svg,Contact Sets,cset
+cad/design/assemble/contact/contact.svg,Contact,contact
+cad/design/insert/files/insert-step.svg,Insert STEP,step
+cad/design/insert/files/insert-mesh.svg,Insert Mesh,insm
+cad/design/insert/files/insert-point-cloud.svg,Insert Point Cloud,pcloud
+cad/design/insert/files/insert-design.svg,Insert Design,insdes
+cad/design/insert/files/save-as-mesh.svg,Save As Mesh,savem
+cad/design/insert/files/send-to-slicer.svg,Send to Slicer,slicer
+cad/design/insert/files/insert-pcb.svg,Insert PCB,pcb
+cad/design/insert/images/canvas.svg,Canvas,canvas
+cad/design/insert/images/decal.svg,Decal,decal
+cad/design/insert/images/edit-canvas.svg,Edit Canvas,ecanvas
+cad/design/insert/3d/insert-dxf.svg,Insert DXF,dxf
+cad/design/insert/3d/insert-svg.svg,Insert SVG,svgi
+cad/design/insert/3d/insert-airfoil.svg,Insert Airfoil,airfoil
+cad/design/insert/library/insert-fastener.svg,Insert Fastener,bolt
+cad/design/insert/library/standard-parts.svg,Standard Parts,stdparts
+cad/design/insert/library/change-part-size.svg,Change Part Size,chsize
+cad/design/insert/library/insert-gear.svg,Insert Gear,gears
+cad/design/insert/library/insert-part.svg,Insert Part,part
+cad/design/insert/library/edit-gear.svg,Edit Gear,egear
+cad/design/insert/library/insert-pulley.svg,Insert Pulley,pulley
+cad/design/insert/library/insert-part-from-ordering-code.svg,Insert Part From Ordering Code,ocode
+cad/design/insert/links/update-links.svg,Update Links,upl
+cad/design/insert/links/break-link.svg,Break Link,brl
+cad/design/inspect/measure/measure.svg,Measure,measure
+cad/design/inspect/measure/add-note.svg,Add Note,note
+cad/design/inspect/measure/center-of-mass.svg,Center of Mass,mass
+cad/design/inspect/measure/component-physical-properties.svg,Component Physical Properties,measure
+cad/design/inspect/section/section-analysis.svg,Section Analysis,section
+cad/design/inspect/check/interference.svg,Interference,interf
+cad/design/inspect/check/draft-analysis.svg,Draft Analysis,draftan
+cad/design/inspect/check/accessibility-analysis.svg,Accessibility Analysis,access
+cad/design/inspect/check/check-contact.svg,Check Contact,contact
+cad/design/inspect/check/overhang-analysis.svg,Overhang Analysis,overh
+cad/design/inspect/check/compare-bodies.svg,Compare Bodies,compare
+cad/design/inspect/check/socket-reach.svg,Socket Reach,socket
+cad/design/inspect/check/thickness-analysis.svg,Thickness Analysis,thick
+cad/design/inspect/check/bill-of-materials.svg,Bill of Materials,bom
+cad/design/inspect/check/component-colors.svg,Component Colors,ccolors
+cad/design/inspect/surface-quality/zebra-analysis.svg,Zebra Analysis,zebra
+cad/design/inspect/surface-quality/curvature-map-analysis.svg,Curvature Map Analysis,cmap
+cad/design/inspect/surface-quality/curvature-comb-analysis.svg,Curvature Comb Analysis,comb
+cad/design/inspect/surface-quality/isocurve-analysis.svg,Isocurve Analysis,iso
+cad/design/inspect/surface-quality/control-net-analysis.svg,Control Net Analysis,cps3d
+cad/design/inspect/surface-quality/minimum-radius-analysis.svg,Minimum Radius Analysis,minr
+cad/design/inspect/surface-quality/environment-map-analysis.svg,Environment Map Analysis,env
+cad/design/inspect/surface-quality/continuity-analysis.svg,Continuity Analysis,match
+cad/design/inspect/history/play-history.svg,Play History,play
+cad/design/inspect/history/feature-dependents.svg,Feature Dependents,deps
+cad/design/inspect/history/inspect-design.svg,Inspect Design,mag
+cad/design/manage/parameters/change-parameters.svg,Change Parameters,fx
+cad/design/manage/parameters/parameter-graph.svg,Parameter Graph,pgraph
+cad/design/manage/parameters/move-parameter.svg,Move Parameter,mvp
+cad/design/manage/parameters/import-parameters.svg,Import Parameters,impp
+cad/design/manage/parameters/export-parameters.svg,Export Parameters,expp
+cad/design/manage/configurations/display-configuration-table.svg,Display Configuration Table,table
+cad/design/manage/configurations/configure.svg,Configure,fx
+cad/design/manage/configurations/configuration-rules.svg,Configuration Rules,rules
+cad/design/manage/configurations/preview-configuration.svg,Preview Configuration,eye
+cad/design/manage/materials/physical-material.svg,Physical Material,mat
+cad/design/manage/materials/appearance.svg,Appearance,appear
+cad/design/manage/materials/validate-physical-material-data.svg,Validate Physical Material Data,matok
+cad/design/manage/materials/inspect-local-library.svg,Inspect Local Library,lsrch
+cad/design/manage/materials/export-design-library.svg,Export Design Library,libup
+cad/design/manage/materials/apply-local-library-entry.svg,Apply Local Library Entry,libdn
+cad/design/manage/rules/sheet-metal-rules.svg,Sheet Metal Rules,srules
+cad/design/manage/rules/manage-plastic-rules.svg,Manage Plastic Rules,prules
+cad/design/manage/rules/assign-plastic-rule.svg,Assign Plastic Rule,arule
+cad/design/manage/design/change-design-units.svg,Change Design Units,gear
+cad/design/manage/design/compute-all.svg,Compute All,refresh
+cad/design/manage/design/checkpoint.svg,Checkpoint,flag
+cad/design/manage/design/restore-checkpoint.svg,Restore Checkpoint,rcp
+cad/design/view/views/restore-named-view.svg,Restore Named View,camera
+cad/design/view/views/new-named-view.svg,New Named View,newview
+cad/design/view/views/rename-named-view.svg,Rename Named View,rename
+cad/design/view/views/delete-named-view.svg,Delete Named View,trash
+cad/design/view/views/list-named-views.svg,List Named Views,list
+cad/design/view/views/navigate-view.svg,Navigate View,orbit
+cad/design/view/views/fit.svg,Fit,fit
+cad/design/view/views/home-view.svg,Home View,home
+cad/design/view/views/navigation-tool.svg,Navigation Tool,orbit
+cad/design/view/views/continuous-orbit.svg,Continuous Orbit,corbit
+cad/design/view/views/visual-style.svg,Visual Style,vstyle
+cad/design/view/views/grid.svg,Grid,vgrid
+cad/design/view/views/ground-shadow.svg,Ground Shadow,shadow
+cad/design/view/views/navigation-bar.svg,Navigation Bar,move
+cad/design/view/views/browser-tree.svg,Browser Tree,tree
+cad/design/view/views/history-timeline.svg,History Timeline,tline
+cad/design/view/views/ribbon-tabs-only.svg,Ribbon Tabs Only,chev
+cad/design/view/select/selection-filter/select-bodies-a-face-picks-its-body.svg,Select bodies (a face picks its body),box
+cad/design/view/select/selection-filter/select-components-a-face-picks-its-component.svg,Select components (a face picks its component),newcomp
+cad/design/view/select/selection-filter/faces.svg,Faces,fFace
+cad/design/view/select/selection-filter/edges.svg,Edges,fEdge
+cad/design/view/select/selection-filter/vertices.svg,Vertices,fVert
+cad/design/view/select/selection-filter/sketch-geometry-and-profiles.svg,Sketch geometry and profiles,fSkG
+cad/design/view/select/selection-filter/sketch-curves.svg,Sketch curves,fSkC
+cad/design/view/select/selection-filter/sketch-points.svg,Sketch points,pt
+cad/design/view/select/selection-filter/sketch-dimensions.svg,Sketch dimensions,dim
+cad/design/view/select/selection-filter/sketch-constraints.svg,Sketch constraints,coin
+cad/design/view/select/selection-filter/lasso-drag-a-freehand-loop-takes-what-is-wholly-inside.svg,Lasso (drag a freehand loop: takes what is wholly inside),lasso
+cad/design/sheet-metal/sketch/new-sketch.svg,New Sketch,sketch
+cad/design/sheet-metal/create/flange.svg,Flange,flange
+cad/design/sheet-metal/create/path-flange.svg,Path Flange,ssweep
+cad/design/sheet-metal/create/hem.svg,Hem,hem
+cad/design/sheet-metal/create/fold.svg,Fold,fold
+cad/design/sheet-metal/create/tab.svg,Tab,smtab
+cad/design/sheet-metal/create/perforate.svg,Perforate,perf
+cad/design/sheet-metal/create/press-in-hardware.svg,Press-in Hardware,pressin
+cad/design/sheet-metal/create/jog.svg,Jog,jog
+cad/design/sheet-metal/create/convert-to-sheet-metal.svg,Convert to Sheet Metal,sheetc
+cad/design/sheet-metal/create/recognize-sheet-metal.svg,Recognize Sheet Metal,recog
+cad/design/sheet-metal/flat/unfold.svg,Unfold,unfold
+cad/design/sheet-metal/flat/refold.svg,Refold,refold
+cad/design/sheet-metal/flat/create-flat-pattern.svg,Create Flat Pattern,flat
+cad/design/sheet-metal/flat/corner-join.svg,Corner Join,cjoin
+cad/design/sheet-metal/output/export-flat-pattern-as-dxf.svg,Export Flat Pattern as DXF,dxfx
+cad/design/sheet-metal/output/export-bend-table.svg,Export Bend Table,table
+cad/design/sheet-metal/rules/sheet-metal-rules.svg,Sheet Metal Rules,srules
+cad/design/sheet-metal/configure/change-parameters.svg,Change Parameters,fx
+cad/design/sheet-metal/configure/display-configuration-table.svg,Display Configuration Table,table
+cad/design/sheet-metal/configure/configure.svg,Configure,fx
+cad/design/weldments/sketch/new-sketch.svg,New Sketch,sketch
+cad/design/weldments/create/frame-member.svg,Frame Member,tube
+cad/design/weldments/create/weld.svg,Weld,weldb
+cad/design/weldments/create/end-cap.svg,End Cap,endcap
+cad/design/weldments/create/mounting-plate.svg,Mounting Plate,plate
+cad/design/weldments/create/endplate-connector.svg,Endplate Connector,endpl
+cad/design/weldments/create/gusset.svg,Gusset,rib
+cad/design/weldments/modify/rotate-member.svg,Rotate Member,rotm
+cad/design/weldments/modify/trim-extend.svg,Trim/Extend,trimx
+cad/design/weldments/configure/change-parameters.svg,Change Parameters,fx
+cad/design/weldments/configure/display-configuration-table.svg,Display Configuration Table,table
+cad/design/weldments/configure/configure.svg,Configure,fx
+cad/drawing/layout/views/base-view.svg,Base View,d_base
+cad/drawing/layout/views/section-view.svg,Section View,d_sect
+cad/drawing/layout/views/detail-view.svg,Detail View,d_detail
+cad/drawing/layout/views/break-view.svg,Break View,d_break
+cad/drawing/layout/views/auxiliary-view.svg,Auxiliary View,d_aux
+cad/drawing/layout/views/pictorial-view.svg,Pictorial View,d_pict
+cad/drawing/layout/views/draft-view.svg,Draft View,d_draft
+cad/drawing/layout/views/flat-pattern-view.svg,Flat Pattern View,d_flat
+cad/drawing/layout/arrange/align-views.svg,Align Views,d_align
+cad/drawing/layout/arrange/move-to-sheet.svg,Move to sheet,d_tosheet
+cad/drawing/layout/arrange/copy-to-sheet.svg,Copy to sheet,d_cpsheet
+cad/drawing/layout/insert/insert-image.svg,Insert Image,d_image
+cad/drawing/layout/insert/sheet-sketch.svg,Sheet Sketch,d_shsk
+cad/drawing/layout/insert/hatch.svg,Hatch,d_hatch
+cad/drawing/annotate/measure/drawing-dimension.svg,Drawing Dimension,d_dim
+cad/drawing/annotate/measure/model-dimensions.svg,Model Dimensions,d_mdim
+cad/drawing/annotate/measure/hole-callout.svg,Hole Callout,d_hcall
+cad/drawing/annotate/measure/chain.svg,Chain,d_chain
+cad/drawing/annotate/measure/suggest.svg,Suggest,d_suggest
+cad/drawing/annotate/gd-and-t/feature-control-frame.svg,Feature Control Frame,d_fcf
+cad/drawing/annotate/gd-and-t/datum-feature.svg,Datum Feature,d_datum
+cad/drawing/annotate/notes/drawing-note.svg,Drawing Note,d_note
+cad/drawing/annotate/notes/leader-note.svg,Leader Note,d_lnote
+cad/drawing/annotate/notes/chamfer-note.svg,Chamfer Note,d_cnote
+cad/drawing/annotate/symbols/center-mark.svg,Center Mark,d_cmark
+cad/drawing/annotate/symbols/surface-texture.svg,Surface Texture,d_stex
+cad/drawing/annotate/symbols/weld.svg,Weld,d_wsym
+cad/drawing/annotate/arrange/tidy.svg,Tidy,d_tidy
+cad/drawing/annotate/arrange/align-annotations.svg,Align Annotations,d_aalign
+cad/drawing/annotate/arrange/space-annotations.svg,Space Annotations,d_aspace
+cad/drawing/parts-and-tables/assembly/parts-list.svg,Parts List,d_plist
+cad/drawing/parts-and-tables/assembly/balloon.svg,Balloon,d_balloon
+cad/drawing/parts-and-tables/assembly/auto-balloon.svg,Auto Balloon,d_abal
+cad/drawing/parts-and-tables/assembly/bill-of-materials.svg,Bill of Materials,d_bom
+cad/drawing/parts-and-tables/assembly/renumber.svg,Renumber,d_renum
+cad/drawing/parts-and-tables/tables/revision-table.svg,Revision Table,d_rtable
+cad/drawing/parts-and-tables/tables/edit-table.svg,Edit Table,d_etable
+cad/drawing/review/changes/update-drawing.svg,Update Drawing,d_upd
+cad/drawing/review/changes/check-drawing.svg,Check Drawing,d_chk
+cad/drawing/review/changes/replace-model.svg,Replace Model,d_repl
+cad/drawing/review/revision/add-drawing-revision.svg,Add Drawing Revision,d_addrev
+cad/drawing/review/revision/issue-revision.svg,Issue Revision,d_issue
+cad/drawing/review/revision/revision-tag.svg,Revision Tag,d_rtag
+cad/drawing/review/output/export-sheet.svg,Export Sheet,d_expsh
+cad/drawing/review/output/print-drawing.svg,Print Drawing,d_print
+panels/browser-tree/sample-plate.svg,Sample Plate,rootc
+panels/browser-tree/sketch-badge.svg,Sketch badge,sketch
+panels/browser-tree/show.svg,Show,eye
+panels/browser-tree/hide.svg,Hide,eyeoff
+panels/browser-tree/document-settings/document-settings.svg,Document Settings,docset
+panels/browser-tree/document-settings/units.svg,Units,gear
+panels/browser-tree/document-settings/precision.svg,Precision,dim
+panels/browser-tree/document-settings/certify-geometry.svg,Certify Geometry,ok
+panels/browser-tree/document-settings/parameters.svg,Parameters,fx
+panels/browser-tree/document-settings/design-properties.svg,Design Properties,note
+panels/browser-tree/named-views/named-views.svg,Named Views,folder
+panels/browser-tree/named-views/top.svg,Top,home
+panels/browser-tree/named-views/front.svg,Front,home
+panels/browser-tree/named-views/right.svg,Right,home
+panels/browser-tree/named-views/home.svg,Home,home
+panels/browser-tree/origin/origin.svg,Origin,axis
+panels/browser-tree/origin/origin-point.svg,Origin point,pt
+panels/browser-tree/origin/x-axis.svg,X axis,xh
+panels/browser-tree/origin/y-axis.svg,Y axis,xv
+panels/browser-tree/origin/z-axis.svg,Z axis,axis
+panels/browser-tree/origin/xy-plane.svg,XY plane,plane
+panels/browser-tree/origin/xz-plane.svg,XZ plane,plane
+panels/browser-tree/origin/yz-plane.svg,YZ plane,plane
+panels/browser-tree/bodies/bodies.svg,Bodies,folder
+panels/browser-tree/bodies/plate-body.svg,Plate body,box
+panels/browser-tree/sketches/sketches.svg,Sketches,folder
+panels/browser-tree/sketches/sketch.svg,Sketch,sketch
+panels/browser-tree/features/features.svg,Features,folder
+panels/browser-tree/features/extrude.svg,Extrude,extrude
+panels/browser-tree/features/fillet.svg,Fillet,fillet
+panels/browser-tree/features/holes.svg,Holes,hole
+panels/browser-tree/features/boss.svg,Boss,boss
+panels/browser-tree/features/bore.svg,Bore,revolve
+panels/history/timeline/components.svg,Components,part
+panels/history/timeline/sketch-feature.svg,Sketch feature,sketch
+panels/history/timeline/extrude-feature.svg,Extrude feature,extrude
+panels/history/timeline/box-feature.svg,Box feature,box
+panels/history/timeline/cut-feature.svg,Cut feature,cutx
+panels/history/timeline/cylinder-feature.svg,Cylinder feature,cyl
+panels/history/timeline/revolute-joint.svg,Revolute joint,joint
+panels/history/timeline/show.svg,Show,eye
+panels/history/timeline/hide.svg,Hide,eyeoff
+panels/history/panel-options-menu/focus-panel.svg,Focus panel,fit
+panels/history/panel-options-menu/dock-bottom.svg,Dock bottom,dockB
+panels/history/panel-options-menu/dock-left.svg,Dock left,dockL
+panels/history/panel-options-menu/dock-right.svg,Dock right,dockR
+panels/history/panel-options-menu/dock-floating.svg,Dock floating,dockF
+panels/history/panel-options-menu/join-tabs-with-browser.svg,Join tabs with Browser,tree
+panels/history/panel-options-menu/pop-out-to-window.svg,Pop out to window,popout
+panels/history/panel-options-menu/close-panel.svg,Close panel,x
+panels/history/panel-options-menu/show-1d-timeline.svg,Show 1D Timeline,tline
+panels/history/panel-options-menu/show-2d-timeline.svg,Show 2D Timeline,table
+top-bar/app-logo.svg,app-logo,-
+top-bar/menu.svg,menu,-
+top-bar/save.svg,save,-
+top-bar/undo.svg,undo,-
+top-bar/redo.svg,redo,-
+top-bar/support-tanit.svg,support-tanit,-
+top-bar/github.svg,github,-
+top-bar/discord-community.svg,discord-community,-
+top-bar/hide-these-icons.svg,hide-these-icons,-
+top-bar/report-a-bug.svg,report-a-bug,-
+top-bar/settings.svg,settings,-
+top-bar/theme-moon.svg,theme-moon,-
+top-bar/theme-sun.svg,theme-sun,-
+ribbon/group-expand-chevron.svg,group-expand-chevron,-
+panels/browser/browser.svg,browser,-
+panels/browser/search.svg,search,-
+panels/browser/opaque-translucent-background.svg,opaque-translucent-background,-
+panels/browser/more-options.svg,more-options,-
+panels/browser/collapse-expand.svg,collapse-expand,-
+panels/browser/tree-view.svg,tree-view,-
+viewport/document-info.svg,document-info,-
+viewport/home-view.svg,home-view,-
+viewport/turn-around-180-deg.svg,turn-around-180-deg,-
+viewport/view-options.svg,view-options,-
+panels/ai-assistant/mcp-servers.svg,mcp-servers,-
+panels/ai-assistant/close.svg,close,-
+panels/ai-assistant/send.svg,send,-
+panels/history/controls/expand-history.svg,expand-history,-
+panels/history/controls/beginning.svg,beginning,-
+panels/history/controls/back.svg,back,-
+panels/history/controls/play.svg,play,-
+panels/history/controls/next.svg,next,-
+panels/history/controls/end.svg,end,-
+panels/history/controls/panel-options.svg,panel-options,-
+panels/history/controls/collapse-history.svg,collapse-history,-
+viewport/wireframe.svg,wireframe,-
+viewport/solid.svg,solid,-
+viewport/material-preview.svg,material-preview,-
+viewport/rendered.svg,rendered,-
+status-bar/memory.svg,memory,-
+status-bar/cpu.svg,cpu,-
+status-bar/gpu.svg,gpu,-
+status-bar/ai-assistant.svg,ai-assistant,-
+status-bar/report-log.svg,report-log,-
+status-bar/collapse-status-bar.svg,collapse-status-bar,-
+panels/report-log/copy.svg,copy,-
+panels/report-log/clear.svg,clear,-
+document-tabs/cad.svg,cad,-
+document-tabs/sim.svg,sim,-
+document-tabs/pcb.svg,pcb,-
+document-tabs/new-window.svg,new-window,-
+document-tabs/rename.svg,rename,-
+document-tabs/duplicate.svg,duplicate,-
+panels/ai-assistant/close-2.svg,close,-
+document-tabs/close-others.svg,close-others,-
+module-switcher/cad.svg,CAD,-
+module-switcher/sim.svg,SIM,-
+module-switcher/pcb.svg,PCB,-
+unused/cline.svg,cline,cline
+unused/pencil.svg,pencil,pencil
+unused/mesh.svg,mesh,mesh

@@ -1,0 +1,6 @@
+- `[x]` 1. Implement system load sampler (RAM, CPU, GPU with smoothing and mockable trait)
+- `[x]` 2. Implement status bar 3-column layout, shading buttons, and background picker
+- `[x]` 3. Implement ring meters, AI button, Report button, units, workspace name, and collapse controls
+- `[x]` 4. Implement collapsed bottom-right button stacked with history FAB
+- `[x]` 5. Add unit and scenario tests for ring math, thresholds, smoothing, and status bar interactions
+- `[x]` 6. Verify builds, tests, and web offline test (`cargo xtask wasm`)
