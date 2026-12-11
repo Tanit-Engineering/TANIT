@@ -31,6 +31,13 @@ pub const BUTTON_LABEL_BOTTOM: f32 = 2.0;
 pub const SECTION_HEIGHT: f32 = 20.0;
 pub const MORE_ROOM: f32 = 40.0;
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Fit {
+    Buttons,
+    Collapsed,
+    More,
+}
+
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct ButtonSize {
     pub width: f32,
@@ -41,6 +48,47 @@ pub struct ButtonSize {
 pub struct PanelSize {
     pub buttons: Vec<ButtonSize>,
     pub gallery: bool,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct Plan {
+    pub fit: Fit,
+    pub shown: usize,
+    pub widths: Vec<f32>,
+    pub gallery: bool,
+}
+
+impl Plan {
+    pub fn full(panel: &PanelSize) -> Self {
+        Self { fit: Fit::Buttons, shown: panel.buttons.len(), widths: panel.buttons.iter().map(|b| b.width).collect(), gallery: panel.gallery }
+    }
+
+    pub fn gallery_shown(&self) -> bool {
+        self.gallery && self.fit == Fit::Buttons && self.shown >= 1
+    }
+
+    pub fn visible(&self) -> Vec<f32> {
+        if self.fit != Fit::Buttons {
+            return Vec::new();
+        }
+        self.widths.iter().copied().take(self.shown).collect()
+    }
+
+    pub fn width(&self) -> f32 {
+        match self.fit {
+            Fit::More => 0.0,
+            Fit::Collapsed => COLLAPSED_WIDTH,
+            Fit::Buttons => panel_width(&self.visible()),
+        }
+    }
+}
+
+pub fn panel_width(buttons: &[f32]) -> f32 {
+    (buttons.iter().sum::<f32>() + buttons.len().saturating_sub(1) as f32 * BUTTON_GAP + 8.0).max(COLLAPSED_WIDTH)
+}
+
+pub fn fit(panels: &[PanelSize], _room: f32) -> Vec<Plan> {
+    panels.iter().map(Plan::full).collect()
 }
 
 pub const GALLERY_WIDTH: f32 = 82.0;
@@ -409,11 +457,6 @@ pub fn show(ui: &mut egui::Ui, row: &Row, rect: Rect, _more_items: &mut dyn FnMu
                         let (group_rect, _) = ui.allocate_exact_size(vec2(group_width, GROUP_HEIGHT), Sense::hover());
                         let painter = ui.painter_at(group_rect);
 
-                        solidcraft_ui_registry::publish_handle(&format!("{}{}", h.group, group.key), group_rect.center());
-                        solidcraft_ui_registry::publish_handle(&format!("{}{}", h.group, group.name), group_rect.center());
-                        solidcraft_ui_registry::publish_target(&format!("{}{}", h.group, group.key), group_rect);
-                        solidcraft_ui_registry::publish_target(&format!("{}{}", h.group, group.name), group_rect);
-
                         let items_rect = Rect::from_min_size(group_rect.left_top() + vec2(8.0, 3.0), vec2(group_width - 16.0, 70.0));
                         let title_rect = Rect::from_min_size(pos2(group_rect.left(), group_rect.top() + 74.0), vec2(group_width, 12.0));
 
@@ -733,11 +776,7 @@ pub fn tab_style(t: &Tokens, accent: TabAccent, contextual: bool, active: bool, 
     let (fill, ink, outline) = match (contextual, active) {
         (_, true) => (accent.color, Color32::WHITE, accent.color),
         (true, false) => (t.field, accent.color, accent.color),
-        (false, false) => (
-            if hovered { t.field } else { Color32::TRANSPARENT },
-            if hovered { t.text } else { t.text_dim },
-            if hovered { t.border } else { Color32::TRANSPARENT },
-        ),
+        (false, false) => (Color32::TRANSPARENT, if hovered { t.text } else { t.text_dim }, Color32::TRANSPARENT),
     };
     TabStyle { fill, ink, outline }
 }
@@ -802,8 +841,8 @@ pub fn tabs(ui: &mut egui::Ui, row_data: &Tabs, row: Rect) -> TabsOut {
                     if tab.contextual {
                         x += 6.0;
                     }
+                    let tr = Rect::from_min_max(pos2(x, all.bottom() - 30.0), pos2(x + width, all.bottom()));
                     let active = row_data.active == tab.id;
-                    let tr = Rect::from_min_max(pos2(x, all.bottom() - 30.0), pos2(x + width, all.bottom() + if active { 1.0 } else { 0.0 }));
                     if active && changed {
                         ui.scroll_to_rect(tr, Some(egui::Align::Center));
                     }

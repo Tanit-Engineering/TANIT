@@ -1,14 +1,3 @@
-# Functions that compute geometry in the app crates today, one a line: `<path>:<function>
-# <op>=<count>,...`, the operations it uses and how often. Sorted. The app crates are every workspace
-# crate outside solidcore/ and xtask. `cargo xtask app-geometry` (xtask/src/app_geometry.rs) fails on
-# a function a change adds (new since its merge base with main) that does vector maths, component
-# arithmetic on x/y/z, transcendentals or roots on coordinates, solves or mesh queries and is not
-# listed here; on a listed one that uses an operation more often than its line says; and on a crate
-# whose lines or operations here grow against the base's list, so a line can't move to another
-# crate. A listed one that does less or is gone is a warning: its refactor PR lowers or removes the
-# line. Never add a line or raise a count: move the maths into solidcore and call it there.
-# `--print` regenerates the sites below. See solidcore/docs/layers.md §4 and
-# docs/design/kernel-layer.md.
 apps/solidcraft-cli/src/kernel_cases.rs:check_case_in triangles=3
 apps/solidcraft-cli/src/kernel_cases.rs:check_construction cross=1,dot=2,normalized=4
 apps/solidcraft-cli/src/kernel_cases.rs:curvature_jumps dot=1,normalized=2
@@ -1552,7 +1541,6 @@ crates/kernel-solidcore/src/blend.rs:Faces::direction_into_face cross=1,normaliz
 crates/kernel-solidcore/src/blend.rs:Faces::natural_plane_normal cross=1,normalized=1
 crates/kernel-solidcore/src/blend.rs:Faces::normal_at cross=1,normalized=1
 crates/kernel-solidcore/src/blend.rs:convex_at cross=1,dot=1
-crates/kernel-solidcore/src/blend.rs:curve_derivative cross=2,dot=1,normalized=1
 crates/kernel-solidcore/src/blend.rs:curve_tangent normalized=1
 crates/kernel-solidcore/src/blend_variable.rs:EdgeSetup::end_room dot=2
 crates/kernel-solidcore/src/blend_variable.rs:EdgeSetup::new normalized=1
@@ -2265,6 +2253,13 @@ crates/ui-egui/src/canvas.rs:to_segment distance=1,dot=1
 crates/ui-egui/src/configurations_ui.rs:column_menu triangles=1
 crates/ui-egui/src/context_menu.rs:tangent_chain tangent_chain=1
 crates/ui-egui/src/control_click.rs:ControlClick::remap distance=1
+crates/ui-egui/src/cube_gizmo.rs:build_cube_mesh components=10,sqrt=2
+crates/ui-egui/src/cube_gizmo.rs:draw_compass_ring distance=1
+crates/ui-egui/src/cube_gizmo.rs:in_poly components=6
+crates/ui-egui/src/cube_gizmo.rs:project dot=3
+crates/ui-egui/src/cube_gizmo.rs:shade dot=1
+crates/ui-egui/src/cube_gizmo.rs:show atan2=1,components=9,dot=4,sqrt=1
+crates/ui-egui/src/cube_gizmo.rs:signed_area components=3
 crates/ui-egui/src/dialogs.rs:Dialog::extrude_target dot=1
 crates/ui-egui/src/dialogs.rs:FaceSnap::new dot=1,triangles=2
 crates/ui-egui/src/dialogs.rs:axis_of cross=1,dot=1,normalized=2

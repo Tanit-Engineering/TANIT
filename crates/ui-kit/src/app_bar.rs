@@ -4021,7 +4021,7 @@ pub fn switcher(ui: &mut egui::Ui, data: &Switcher, ws: Rect) -> SwitcherClick {
     if wresp.hovered() || data.open {
         painter.rect_filled(ws, if data.floating { t.radius_lg } else { 0 }, t.hover);
     }
-    let tanit_bar = !data.floating && !data.stage && !data.folded;
+    let tanit_bar = !data.floating && !data.stage && !data.folded && ws.height() <= 48.0;
     if tanit_bar {
         let hot = wresp.hovered() || data.open;
         let fill = if hot { t.panel } else { t.field };
@@ -4029,14 +4029,16 @@ pub fn switcher(ui: &mut egui::Ui, data: &Switcher, ws: Rect) -> SwitcherClick {
         painter.rect_filled(ws, 0, fill);
         painter.vline(ws.left() + 0.5, ws.y_range(), Stroke::new(1.0, border_col));
         painter.vline(ws.right() - 0.5, ws.y_range(), Stroke::new(1.0, border_col));
-        let label = format!("{}  \u{2304}", data.name);
-        let font = crate::type_face::semibold(14.0);
-        let galley = ui.painter().layout_no_wrap(label, font, t.text);
-        let pos = pos2(ws.center().x - galley.size().x / 2.0, ws.center().y - galley.size().y / 2.0);
-        ui.painter().galley(pos, galley, t.text);
-        solidcraft_ui_registry::publish_handle("workspace_switcher", ws.center());
-        solidcraft_ui_registry::publish_target("ribbon:workspace", ws);
-        return SwitcherClick { picked: wresp.clicked(), options };
+        let caption_room = (ws.width() - 2.0 * t.space_8).max(0.0);
+        crate::ribbon::text(ui, pos2(ws.center().x, ws.center().y - 6.0), data.name, t.font_button, t.text, true);
+        let cap = format!("{} ⌄", data.caption.to_uppercase());
+        let galley = egui::WidgetText::from(egui::RichText::new(cap).size(9.0).color(t.text_dim)).into_galley(
+            ui,
+            Some(egui::TextWrapMode::Truncate),
+            caption_room,
+            egui::TextStyle::Button,
+        );
+        crate::ribbon::galley_at(ui, pos2(ws.center().x, ws.center().y + 8.0), galley, t.text_dim);
     } else {
         // Keep the accent straight while leaving the floating card's top corners round.
         let accent_inset = if data.stage {
