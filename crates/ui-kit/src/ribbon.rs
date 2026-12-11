@@ -31,8 +31,6 @@ pub const BUTTON_LABEL_BOTTOM: f32 = 2.0;
 pub const SECTION_HEIGHT: f32 = 20.0;
 pub const MORE_ROOM: f32 = 40.0;
 
-
-
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct ButtonSize {
     pub width: f32,

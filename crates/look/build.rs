@@ -137,7 +137,24 @@ fn icon_data() -> Result<(), String> {
 
     // The complete TANIT library is kept as trusted raw SVG. It has a deliberately separate
     // renderer from plugin artwork, whose smaller palette-role parser remains unchanged.
-    let repo = std::path::Path::new(&manifest).parent().and_then(std::path::Path::parent).ok_or("look crate has no workspace root")?;
+    let mut repo =
+        std::path::Path::new(&manifest).parent().and_then(std::path::Path::parent).unwrap_or(std::path::Path::new(&manifest)).to_path_buf();
+    let mut check = std::path::PathBuf::from(&manifest);
+    while let Some(parent) = check.parent().map(|p| p.to_path_buf()) {
+        if parent.components().any(|c| c.as_os_str() == "target") {
+            check = parent;
+            continue;
+        }
+        if parent.join("Cargo.toml").is_file() {
+            if let Ok(text) = std::fs::read_to_string(parent.join("Cargo.toml")) {
+                if text.contains("[workspace]") {
+                    repo = parent;
+                    break;
+                }
+            }
+        }
+        check = parent;
+    }
     let tanit_dir = std::path::Path::new(&manifest).join("icons/tanit");
     let inventory_path = tanit_dir.join("index.csv");
     let alias_path = tanit_dir.join("asset_aliases.toml");
@@ -174,7 +191,36 @@ fn icon_data() -> Result<(), String> {
             .and_then(toml::Value::as_str)
             .map(std::path::PathBuf::from)
             .unwrap_or_else(|| std::path::PathBuf::from("crates/look/icons/tanit").join(relative));
-        let source_path = repo.join(&source_relative);
+        let mut source_path = repo.join(&source_relative);
+        if !source_path.exists() {
+            let alt1 = std::path::Path::new(&manifest).join(&source_relative);
+            if alt1.exists() {
+                source_path = alt1;
+            } else if source_relative.starts_with("crates/look") {
+                if let Ok(stripped) = source_relative.strip_prefix("crates/look") {
+                    let alt2 = std::path::Path::new(&manifest).join(stripped);
+                    if alt2.exists() {
+                        source_path = alt2;
+                    }
+                }
+            } else {
+                let alt3 = tanit_dir.join(relative);
+                if alt3.exists() {
+                    source_path = alt3;
+                }
+            }
+        }
+        if !source_path.exists() {
+            let mut cur = std::path::PathBuf::from(&manifest);
+            while let Some(parent) = cur.parent() {
+                let test_path = parent.join(&source_relative);
+                if test_path.exists() {
+                    source_path = test_path;
+                    break;
+                }
+                cur = parent.to_path_buf();
+            }
+        }
         let source_path = source_path.canonicalize().map_err(|e| format!("TANIT source {id}: {e}"))?;
         let repo_canonical = repo.canonicalize().map_err(|e| e.to_string())?;
         if !source_path.starts_with(&repo_canonical) || !source_path.is_file() {

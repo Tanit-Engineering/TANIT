@@ -8,7 +8,12 @@
 
 use crate::SolveApp;
 use crate::context_menu::Target;
-use crate::status_sampler::{MeterSmoother, NativeSystemSampler, SystemSample, SystemSampler, ring_dash_offset, threshold_tint};
+#[cfg(not(target_arch = "wasm32"))]
+use crate::status_sampler::NativeSystemSampler;
+#[cfg(target_arch = "wasm32")]
+#[allow(unused_imports)]
+use crate::status_sampler::WasmSystemSampler;
+use crate::status_sampler::{MeterSmoother, SystemSample, SystemSampler, threshold_tint};
 use crate::ui_intent::{Arg, MessageId, Text};
 use egui::{Color32, FontId, Pos2, Rect, Sense, Stroke, StrokeKind, pos2, vec2};
 use solidcraft_theme::Tokens;
@@ -18,6 +23,25 @@ use web_time::{Duration, Instant};
 
 /// The bar's height (logical pixels).
 pub(crate) const HEIGHT: f32 = crate::ui_kit::present::status_line::HEIGHT;
+pub(crate) const SHADING_BTN_WIDTH: f32 = 24.0;
+pub(crate) const RING_RADIUS: f32 = 8.5;
+
+#[inline(always)]
+fn px(p: Pos2) -> f32 {
+    p.x
+}
+#[inline(always)]
+fn py(p: Pos2) -> f32 {
+    p.y
+}
+#[inline(always)]
+fn vx(v: egui::Vec2) -> f32 {
+    v.x
+}
+#[inline(always)]
+fn vy(v: egui::Vec2) -> f32 {
+    v.y
+}
 
 static SAMPLER: Mutex<Option<Box<dyn SystemSampler>>> = Mutex::new(None);
 static SMOOTHER: Mutex<MeterSmoother> = Mutex::new(MeterSmoother { current: SystemSample { ram: 0.0, cpu: 0.0, gpu: 0.0 } });
@@ -244,8 +268,8 @@ fn show_expanded(app: &mut SolveApp, ui: &mut egui::Ui) {
         if let Some(editing) = &contents.editing {
             let text_str = crate::ui_kit::present::resolve(editing);
             let galley = ui.painter().layout_no_wrap(text_str.clone(), FontId::proportional(t.font_body), t.text);
-            let item_rect = Rect::from_min_max(pos2(x_text, bar_rect.top()), pos2(x_text + galley.size().x + t.space_6, bar_rect.bottom()));
-            let at = pos2(x_text, bar_rect.center().y - galley.size().y / 2.0);
+            let item_rect = Rect::from_min_max(pos2(x_text, bar_rect.top()), pos2(x_text + vx(galley.size()) + t.space_6, bar_rect.bottom()));
+            let at = pos2(x_text, py(bar_rect.center()) - vy(galley.size()) / 2.0);
             ui.painter().with_clip_rect(left_rect).galley(at, galley, t.text);
             solidcraft_ui_registry::publish_target("status:editing", item_rect);
             x_text = item_rect.right() + t.space_6;
@@ -256,15 +280,15 @@ fn show_expanded(app: &mut SolveApp, ui: &mut egui::Ui) {
             let text_str = crate::ui_kit::present::resolve(&state.message());
             let text_color = state.colour(&t);
             let galley = ui.painter().layout_no_wrap(text_str.clone(), FontId::proportional(t.font_body), text_color);
-            let item_rect = Rect::from_min_max(pos2(x_text, bar_rect.top()), pos2(x_text + galley.size().x + t.space_6, bar_rect.bottom()));
-            let at = pos2(x_text, bar_rect.center().y - galley.size().y / 2.0);
+            let item_rect = Rect::from_min_max(pos2(x_text, bar_rect.top()), pos2(x_text + vx(galley.size()) + t.space_6, bar_rect.bottom()));
+            let at = pos2(x_text, py(bar_rect.center()) - vy(galley.size()) / 2.0);
             ui.painter().with_clip_rect(left_rect).galley(at, galley, text_color);
             solidcraft_ui_registry::publish_target("status:sketch", item_rect);
         }
     }
 
     // 2. CENTRE COLUMN: Shading group + divider + Background picker
-    let centre_x = bar_rect.center().x;
+    let centre_x = px(bar_rect.center());
     let group_width = (4 * 24 + 3 * 2) as f32 + 15.0 + (3 * 24 + 2 * 2) as f32; // ~200px
     let centre_left = centre_x - group_width / 2.0;
 
@@ -280,7 +304,7 @@ fn show_expanded(app: &mut SolveApp, ui: &mut egui::Ui) {
     ];
 
     for (mode, label, active, disabled) in shading_modes {
-        let btn_rect = Rect::from_min_size(pos2(x_cursor, bar_rect.center().y - 10.0), vec2(24.0, 20.0));
+        let btn_rect = Rect::from_min_size(pos2(x_cursor, py(bar_rect.center()) - 10.0), vec2(SHADING_BTN_WIDTH, 20.0));
         let resp = show_status_icon_button(ui, btn_rect, &format!("shade_btn_{mode}"), mode, active, disabled, label, &t);
         if resp.clicked() && !disabled {
             let cmd_style = match mode {
@@ -307,7 +331,7 @@ fn show_expanded(app: &mut SolveApp, ui: &mut egui::Ui) {
     let bg_modes = [("grid", "Grid", is_bg_none), ("blueprint", "Blueprint", is_bg_blue), ("plain", "Plain", is_bg_plain)];
 
     for (mode, label, active) in bg_modes {
-        let btn_rect = Rect::from_min_size(pos2(x_cursor, bar_rect.center().y - 10.0), vec2(24.0, 20.0));
+        let btn_rect = Rect::from_min_size(pos2(x_cursor, py(bar_rect.center()) - 10.0), vec2(24.0, 20.0));
         let resp = show_status_icon_button(ui, btn_rect, &format!("bg_btn_{mode}"), mode, active, false, label, &t);
         if resp.clicked() {
             match mode {
@@ -324,7 +348,7 @@ fn show_expanded(app: &mut SolveApp, ui: &mut egui::Ui) {
     let mut right_cursor = bar_rect.right() - padding;
 
     // Collapse chevron
-    let chev_rect = Rect::from_min_size(pos2(right_cursor - 20.0, bar_rect.center().y - 10.0), vec2(20.0, 20.0));
+    let chev_rect = Rect::from_min_size(pos2(right_cursor - 20.0, py(bar_rect.center()) - 10.0), vec2(20.0, 20.0));
     let chev_resp = ui.interact(chev_rect, egui::Id::unique("sb_collapse"), Sense::click());
     if chev_resp.hovered() {
         ui.painter().rect_filled(chev_rect, f32::from(t.control_radius), t.hover);
@@ -341,14 +365,14 @@ fn show_expanded(app: &mut SolveApp, ui: &mut egui::Ui) {
         let ws_name = if app.ui.tab == "MODEL" || app.ui.tab == "SKETCH" { "CAD" } else { app.ui.tab.as_str() };
         let ws_text = format!("Mode: {ws_name}");
         let ws_galley = ui.painter().layout_no_wrap(ws_text.clone(), FontId::proportional(t.font_small), t.text_dim);
-        let ws_left = right_cursor - ws_galley.size().x;
-        ui.painter().galley(pos2(ws_left, bar_rect.center().y - ws_galley.size().y / 2.0), ws_galley, t.text_dim);
+        let ws_left = right_cursor - vx(ws_galley.size());
+        ui.painter().galley(pos2(ws_left, py(bar_rect.center()) - vy(ws_galley.size()) / 2.0), ws_galley, t.text_dim);
         right_cursor = ws_left - t.space_10;
 
         // Units (`status:units`)
         let prefix_galley = ui.painter().layout_no_wrap("Units: ".into(), FontId::proportional(t.font_small), t.text_dim);
         let units_val_galley = ui.painter().layout_no_wrap(contents.units.clone(), FontId::proportional(t.font_small), t.text);
-        let units_total_w = prefix_galley.size().x + units_val_galley.size().x;
+        let units_total_w = vx(prefix_galley.size()) + vx(units_val_galley.size());
         let units_left = right_cursor - units_total_w;
         let units_rect = Rect::from_min_max(pos2(units_left, bar_rect.top()), pos2(right_cursor, bar_rect.bottom()));
         let units_open = app.viewport.context_menu.is_some() && app.menu.target == Target::Units;
@@ -360,9 +384,9 @@ fn show_expanded(app: &mut SolveApp, ui: &mut egui::Ui) {
         if units_resp.hovered() || units_open {
             ui.painter().rect_filled(units_rect, f32::from(t.control_radius), t.hover);
         }
-        ui.painter().galley(pos2(units_left, bar_rect.center().y - prefix_galley.size().y / 2.0), prefix_galley, t.text_dim);
+        ui.painter().galley(pos2(units_left, py(bar_rect.center()) - vy(prefix_galley.size()) / 2.0), prefix_galley, t.text_dim);
         ui.painter().galley(
-            pos2(units_left + units_total_w - units_val_galley.size().x, bar_rect.center().y - units_val_galley.size().y / 2.0),
+            pos2(units_left + units_total_w - vx(units_val_galley.size()), py(bar_rect.center()) - vy(units_val_galley.size()) / 2.0),
             units_val_galley,
             t.text,
         );
@@ -375,7 +399,7 @@ fn show_expanded(app: &mut SolveApp, ui: &mut egui::Ui) {
         // Navigation (`status:navigation`)
         let nav_text = crate::ui_kit::present::resolve(&contents.navigation);
         let nav_galley = ui.painter().layout_no_wrap(nav_text.clone(), FontId::proportional(t.font_small), t.text);
-        let nav_left = right_cursor - nav_galley.size().x;
+        let nav_left = right_cursor - vx(nav_galley.size());
         let nav_rect = Rect::from_min_max(pos2(nav_left, bar_rect.top()), pos2(right_cursor, bar_rect.bottom()));
         let nav_open = app.viewport.context_menu.is_some() && app.menu.target == Target::Navigation;
 
@@ -386,7 +410,7 @@ fn show_expanded(app: &mut SolveApp, ui: &mut egui::Ui) {
         if nav_resp.hovered() || nav_open {
             ui.painter().rect_filled(nav_rect, f32::from(t.control_radius), t.hover);
         }
-        ui.painter().galley(pos2(nav_left, bar_rect.center().y - nav_galley.size().y / 2.0), nav_galley, t.text);
+        ui.painter().galley(pos2(nav_left, py(bar_rect.center()) - vy(nav_galley.size()) / 2.0), nav_galley, t.text);
 
         if nav_resp.clicked() {
             toggle_menu(app, Target::Navigation);
@@ -397,18 +421,18 @@ fn show_expanded(app: &mut SolveApp, ui: &mut egui::Ui) {
     // Report button (.sb-btn: height 20, padding 0 7, 11px/500, 14px icon + label)
     let rpt_label = "Report";
     let rpt_w = if hide_labels { 20.0 } else { 65.0 };
-    let rpt_rect = Rect::from_min_size(pos2(right_cursor - rpt_w, bar_rect.center().y - 10.0), vec2(rpt_w, 20.0));
+    let rpt_rect = Rect::from_min_size(pos2(right_cursor - rpt_w, py(bar_rect.center()) - 10.0), vec2(rpt_w, 20.0));
     let rpt_resp = ui.interact(rpt_rect, egui::Id::unique("sb_report_btn"), Sense::click());
     let rpt_bg = if rpt_resp.hovered() { t.file_background } else { t.toolbar };
     ui.painter().rect_filled(rpt_rect, f32::from(t.control_radius), rpt_bg);
     if rpt_resp.hovered() {
         ui.painter().rect_stroke(rpt_rect, f32::from(t.control_radius), Stroke::new(1.0, t.border), StrokeKind::Outside);
     }
-    let rpt_icon_rect = Rect::from_center_size(pos2(rpt_rect.left() + 10.0, rpt_rect.center().y), vec2(14.0, 14.0));
+    let rpt_icon_rect = Rect::from_center_size(pos2(rpt_rect.left() + 10.0, py(rpt_rect.center())), vec2(14.0, 14.0));
     crate::icons::paint_ink(ui.painter(), rpt_icon_rect, "bug_report", t.text);
     if !hide_labels {
         let galley = ui.painter().layout_no_wrap(rpt_label.into(), FontId::proportional(t.font_small), t.text);
-        ui.painter().galley(pos2(rpt_icon_rect.right() + 4.0, rpt_rect.center().y - galley.size().y / 2.0), galley, t.text);
+        ui.painter().galley(pos2(rpt_icon_rect.right() + 4.0, py(rpt_rect.center()) - vy(galley.size()) / 2.0), galley, t.text);
     }
     if rpt_resp.clicked() {
         let _ = app.run("ui.prefs", serde_json::json!({"open": "report"}));
@@ -419,19 +443,19 @@ fn show_expanded(app: &mut SolveApp, ui: &mut egui::Ui) {
     let ai_active = app.preferences.agent_chat_popped;
     let ai_label = "AI";
     let ai_w = if hide_labels { 20.0 } else { 45.0 };
-    let ai_rect = Rect::from_min_size(pos2(right_cursor - ai_w, bar_rect.center().y - 10.0), vec2(ai_w, 20.0));
+    let ai_rect = Rect::from_min_size(pos2(right_cursor - ai_w, py(bar_rect.center()) - 10.0), vec2(ai_w, 20.0));
     let ai_resp = ui.interact(ai_rect, egui::Id::unique("sb_ai_btn"), Sense::click());
     let ai_bg = if ai_active || ai_resp.hovered() { t.file_background } else { t.toolbar };
     ui.painter().rect_filled(ai_rect, f32::from(t.control_radius), ai_bg);
     if ai_active || ai_resp.hovered() {
         ui.painter().rect_stroke(ai_rect, f32::from(t.control_radius), Stroke::new(1.0, t.border), StrokeKind::Outside);
     }
-    let ai_icon_rect = Rect::from_center_size(pos2(ai_rect.left() + 10.0, ai_rect.center().y), vec2(14.0, 14.0));
+    let ai_icon_rect = Rect::from_center_size(pos2(ai_rect.left() + 10.0, py(ai_rect.center())), vec2(14.0, 14.0));
     crate::icons::paint_ink(ui.painter(), ai_icon_rect, "assistant", if ai_active { t.accent } else { t.text });
     if !hide_labels {
         let galley = ui.painter().layout_no_wrap(ai_label.into(), FontId::proportional(t.font_small), if ai_active { t.accent } else { t.text });
         ui.painter().galley(
-            pos2(ai_icon_rect.right() + 4.0, ai_rect.center().y - galley.size().y / 2.0),
+            pos2(ai_icon_rect.right() + 4.0, py(ai_rect.center()) - vy(galley.size()) / 2.0),
             galley,
             if ai_active { t.accent } else { t.text },
         );
@@ -451,8 +475,8 @@ fn show_expanded(app: &mut SolveApp, ui: &mut egui::Ui) {
     for (lbl, val, tip) in meters.into_iter().rev() {
         let ring_w = 22.0;
         let meter_w = if hide_labels { ring_w } else { ring_w + 24.0 };
-        let meter_rect = Rect::from_min_size(pos2(right_cursor - meter_w, bar_rect.center().y - 11.0), vec2(meter_w, 22.0));
-        let ring_center = pos2(meter_rect.left() + 11.0, meter_rect.center().y);
+        let meter_rect = Rect::from_min_size(pos2(right_cursor - meter_w, py(bar_rect.center()) - 11.0), vec2(meter_w, 22.0));
+        let ring_center = pos2(meter_rect.left() + 11.0, py(meter_rect.center()));
 
         let tint = threshold_tint(val);
         let color = match tint {
@@ -461,16 +485,16 @@ fn show_expanded(app: &mut SolveApp, ui: &mut egui::Ui) {
             _ => t.accent,
         };
 
-        paint_ring_meter(ui.painter(), ring_center, 8.5, val, color, t.border, 3.0);
+        paint_ring_meter(ui.painter(), ring_center, RING_RADIUS, val, color, t.border, 3.0);
 
         let val_str = format!("{:.0}", val);
         let val_galley = ui.painter().layout_no_wrap(val_str, FontId::proportional(7.0), color);
-        ui.painter().galley(pos2(ring_center.x - val_galley.size().x / 2.0, ring_center.y - val_galley.size().y / 2.0), val_galley, color);
+        ui.painter().galley(pos2(px(ring_center) - vx(val_galley.size()) / 2.0, py(ring_center) - vy(val_galley.size()) / 2.0), val_galley, color);
 
         if !hide_labels {
             let lbl_galley = ui.painter().layout_no_wrap(lbl.into(), FontId::proportional(8.0), color.linear_multiply(0.8));
             ui.painter().galley(
-                pos2(meter_rect.left() + ring_w + 3.0, meter_rect.center().y - lbl_galley.size().y / 2.0),
+                pos2(meter_rect.left() + ring_w + 3.0, py(meter_rect.center()) - vy(lbl_galley.size()) / 2.0),
                 lbl_galley,
                 color.linear_multiply(0.8),
             );
@@ -491,7 +515,7 @@ fn paint_shading_icon(painter: &egui::Painter, rect: Rect, mode: &str, color: Co
     match mode {
         "wireframe" => {
             painter.circle_stroke(c, r, stroke);
-            painter.line_segment([pos2(c.x - r, c.y), pos2(c.x + r, c.y)], stroke);
+            painter.line_segment([pos2(px(c) - r, py(c)), pos2(px(c) + r, py(c))], stroke);
             let points: Vec<Pos2> = (0..=16)
                 .map(|i| c + vec2(2.5 * ((i as f32 / 16.0) * std::f32::consts::TAU).cos(), r * ((i as f32 / 16.0) * std::f32::consts::TAU).sin()))
                 .collect();
@@ -509,12 +533,12 @@ fn paint_shading_icon(painter: &egui::Painter, rect: Rect, mode: &str, color: Co
                 })
                 .collect();
             painter.add(egui::Shape::convex_polygon(points, color, Stroke::NONE));
-            painter.circle_filled(pos2(c.x + 2.5, c.y - 2.0), 1.2, color);
+            painter.circle_filled(pos2(px(c) + 2.5, py(c) - 2.0), 1.2, color);
         }
         "rendered" => {
             painter.circle_stroke(c, 4.5, stroke);
-            painter.line_segment([pos2(c.x + 4.0, c.y - 4.0), pos2(c.x + 7.0, c.y - 7.0)], stroke);
-            painter.line_segment([pos2(c.x - 5.0, c.y + 6.0), pos2(c.x + 5.0, c.y + 6.0)], stroke);
+            painter.line_segment([pos2(px(c) + 4.0, py(c) - 4.0), pos2(px(c) + 7.0, py(c) - 7.0)], stroke);
+            painter.line_segment([pos2(px(c) - 5.0, py(c) + 6.0), pos2(px(c) + 5.0, py(c) + 6.0)], stroke);
         }
         "grid" => {
             let box_r = Rect::from_center_size(c, vec2(12.0, 12.0));
@@ -631,13 +655,28 @@ mod tests {
     }
 
     #[test]
+    fn bar_height_test() {
+        assert_eq!(HEIGHT, 27.0);
+    }
+
+    #[test]
+    fn ring_radius_test() {
+        assert_eq!(RING_RADIUS, 8.5);
+    }
+
+    #[test]
+    fn shading_button_width_test() {
+        assert_eq!(SHADING_BTN_WIDTH, 24.0);
+    }
+
+    #[test]
     fn collapsed_fab_rect_test() {
         let viewport = Rect::from_min_size(Pos2::ZERO, vec2(1000.0, 600.0));
         let fab0 = crate::timeline::collapsed_fab_rect(viewport, 0);
         let fab1 = crate::timeline::collapsed_fab_rect(viewport, 1);
         assert_eq!(fab0.width(), 28.0);
         assert_eq!(fab0.height(), 28.0);
-        assert!(fab1.bottom() < fab0.top());
+        assert_eq!(py(fab0.min) - py(fab1.min), 32.0);
     }
 
     #[test]
