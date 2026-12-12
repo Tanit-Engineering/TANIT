@@ -131,7 +131,7 @@ impl Tokens {
             sketch_footer_icon_size: 15.0,
             font_section_tracking: 0.04,
             app_bar: Color32::from_rgb(246, 248, 250),
-            app_bar_separator: Color32::from_rgb(208, 215, 222),
+            app_bar_separator: Color32::from_rgb(117, 125, 135),
             toolbar: Color32::from_rgb(246, 248, 250),
             panel: Color32::from_rgb(246, 248, 250),
             panel_header: Color32::from_rgb(246, 248, 250),
@@ -392,7 +392,7 @@ impl Tokens {
         t.file_recovery_ink = Color32::from_rgb(245, 204, 137);
         t.file_recovery_border = Color32::from_rgb(210, 153, 34);
         t.app_bar = Color32::from_rgb(22, 27, 34);
-        t.app_bar_separator = Color32::from_rgb(48, 54, 61);
+        t.app_bar_separator = Color32::from_rgb(110, 118, 129);
         t.app_bar_text = Color32::from_rgb(201, 209, 217);
         t.app_bar_hover = Color32::from_rgba_unmultiplied_const(48, 54, 61, 64);
         t.app_bar_hover_subtle = Color32::from_rgba_unmultiplied_const(48, 54, 61, 32);

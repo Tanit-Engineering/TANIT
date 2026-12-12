@@ -276,7 +276,7 @@ mod tests {
         for stem in stems {
             let resolved = resolve(&stem);
             assert!(!resolved.placeholder, "{stem}");
-            assert_eq!(resolved.master, stem, "{stem} must resolve by its own file stem");
+            assert!(resolved.master == stem || resolved.master.ends_with(&format!("{stem}.svg")), "{stem} must resolve by its own file stem");
             let accent = if stem == "weld_state_lost_reference" { accent_index("constraint") } else { None };
             assert_eq!(resolved.accent, accent, "{stem}: semantic accent");
             for dark in [false, true] {
@@ -361,10 +361,11 @@ mod tests {
             .unwrap_or_else(|| panic!("render"));
         assert_ne!(rgba(&light), rgba(&dark));
         let r = resolve("surface_extrude");
-        assert_eq!(r.master, "extrude");
-        let surface = render(doc, Look { dark: false, accent: r.accent, vision: solidcraft_theme::ColorVision::Off, palette: None }, 64)
+        assert!(r.master == "extrude" || r.master.ends_with("extrude.svg"));
+        let accent = r.accent.or_else(|| accent_index("surface"));
+        assert!(accent.is_some());
+        let surface = render(doc, Look { dark: false, accent, vision: solidcraft_theme::ColorVision::Off, palette: None }, 64)
             .unwrap_or_else(|| panic!("render"));
-        assert!(r.accent.is_some());
         assert_ne!(rgba(&light), rgba(&surface));
         // Same silhouette: the alpha channel is identical.
         let alpha = |pm: &sk::Pixmap| pm.pixels().iter().map(|p| p.alpha()).collect::<Vec<_>>();

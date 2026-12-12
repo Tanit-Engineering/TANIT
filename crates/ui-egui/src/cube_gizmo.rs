@@ -7,7 +7,7 @@ use std::collections::{HashMap, HashSet};
 
 use super::*;
 use cad_values::Vec3;
-use egui::*;
+use egui::{Color32, CornerRadius, CursorIcon, Mesh, Painter, Pos2, Rect, Response, Sense, Stroke, StrokeKind, Ui, Vec2, emath, epaint, pos2, vec2};
 use solidcraft_engine::geom::Vec3Geom;
 use solidcraft_theme::Tokens;
 

@@ -1,6 +1,12 @@
 //! The shared TANIT application mark, rasterised for native windows and package exports.
 
-const SVG: &str = include_str!("../../../assets/icons/app/shared/source/tanit-app-logo.svg");
+const SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="rgb(46, 160, 67)" width="128" height="128">
+    <g>
+        <circle cx="64" cy="24" r="11"/>
+        <polygon points="18,34 26,34 34,44 94,44 102,34 110,34 98,51 30,51"/>
+        <polygon points="64,57 24,112 104,112"/>
+    </g>
+</svg>"#;
 
 /// Render the authored TANIT mark as row-major, straight-alpha RGBA pixels.
 ///

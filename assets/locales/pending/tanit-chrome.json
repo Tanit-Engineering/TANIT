@@ -1,0 +1,9 @@
+{
+  "en": {
+    "workspace_dropdown.header": "WORKSPACE",
+    "workspace_dropdown.current": "Current",
+    "workspace.desc.design": "Parametric 3D solid & surface modeling, assembly & sheet metal",
+    "workspace.desc.drawing": "2D engineering drawings, views, annotations & title blocks",
+    "workspace.desc.render": "Photorealistic rendering, materials, lighting & scene setup"
+  }
+}

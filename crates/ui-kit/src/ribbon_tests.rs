@@ -1,7 +1,6 @@
 //! Puzzle ribbon planner tests and golden layout verification.
 
-use super::*;
-use crate::ribbon_puzzle::{self, GroupSpec, ItemSpec, Mode, TileKind};
+use crate::ribbon_puzzle::{self, GroupSpec, ItemSpec, Mode, TileKind, VariantSpec};
 use std::collections::HashMap;
 
 #[test]
@@ -64,22 +63,179 @@ fn test_sketch_constrain_custom_layout() {
 
     assert_eq!(plan.group, "Constrain");
     assert!(!plan.columns.is_empty());
-    assert!(plan.columns.iter().any(|c| c.key && c.tiles.iter().any(|t| t.name == "Sketch Dimension")));
+    let key_col = plan.columns.iter().find(|c| c.key).expect("Key hero missing");
+    assert_eq!(key_col.tiles[0].name, "Sketch Dimension");
+    assert_eq!(key_col.span, 6);
+
+    // Verify left and right block order
+    let xl_names: Vec<String> = plan.columns.iter().filter(|c| c.kind == TileKind::Xl).map(|c| c.tiles[0].name.clone()).collect();
+    assert_eq!(xl_names, ["Coincident", "Sketch Dimension", "Equal"]);
 }
 
 #[test]
-fn test_hero_symmetry_rules() {
-    let items = vec![item("Extrude", Mode::R), item("Revolve", Mode::R), item("Sweep", Mode::D), item("Loft", Mode::D)];
+fn test_hero_choice_mains_le_4() {
+    let items = vec![item("Extrude", Mode::R), item("Revolve", Mode::R), item("Hole", Mode::R), item("Cell Grid", Mode::R)];
+    let group_spec = GroupSpec { name: "TestGroup".to_string(), layout: None, items };
+    let mut pz_no = 0;
+    let plan = ribbon_puzzle::plan_group("TestTab", &group_spec, &mut pz_no);
+    let xl_count = plan.columns.iter().filter(|c| c.kind == TileKind::Xl).count();
+    assert_eq!(xl_count, 4, "When mains <= 4, all mains must be heroes");
+}
 
-    let group_spec = GroupSpec { name: "Create".to_string(), layout: None, items };
+#[test]
+fn test_hero_choice_all_mains_have_variants() {
+    let mut i1 = item("Line", Mode::R);
+    i1.variants.push(variant("Line"));
+    let mut i2 = item("Rectangle", Mode::R);
+    i2.variants.push(variant("2-Point Rectangle"));
+    let mut i3 = item("Circle", Mode::R);
+    i3.variants.push(variant("Center Diameter Circle"));
+    let mut i4 = item("Arc", Mode::R);
+    i4.variants.push(variant("3-Point Arc"));
+    let mut i5 = item("X-Line", Mode::R);
+    i5.variants.push(variant("Construction Line"));
+
+    let items = vec![i1, i2, i3, i4, i5];
+    let group_spec = GroupSpec { name: "TestVariants".to_string(), layout: None, items };
+    let mut pz_no = 0;
+    let plan = ribbon_puzzle::plan_group("TestTab", &group_spec, &mut pz_no);
+    let xl_count = plan.columns.iter().filter(|c| c.kind == TileKind::Xl).count();
+    assert_eq!(xl_count, 5, "When all mains have variants, all mains must be heroes");
+}
+
+#[test]
+fn test_hero_choice_gt_4_mains_shortcut_topup() {
+    let i1 = item("M1", Mode::R);
+    let i2 = item("M2", Mode::R);
+    let mut i3 = item("M3", Mode::R);
+    i3.shortcut = Some("E".to_string());
+    let i4 = item("M4", Mode::R);
+    let mut i5 = item("M5", Mode::R);
+    i5.shortcut = Some("H".to_string());
+
+    let items = vec![i1, i2, i3, i4, i5];
+    let group_spec = GroupSpec { name: "TestTopUp".to_string(), layout: None, items };
+    let mut pz_no = 0;
+    let plan = ribbon_puzzle::plan_group("TestTab", &group_spec, &mut pz_no);
+    let xl_names: Vec<String> = plan.columns.iter().filter(|c| c.kind == TileKind::Xl).map(|c| c.tiles[0].name.clone()).collect();
+    assert_eq!(xl_names.len(), 3, "Max 3 heroes chosen when >4 mains");
+    assert_eq!(xl_names, ["M1", "M3", "M5"], "Preserves mains order for selected heroes (M3, M5, M1)");
+}
+
+#[test]
+fn test_hero_choice_layout_hint() {
+    let items = vec![item("Trim", Mode::R), item("Offset", Mode::R), item("Fillet", Mode::R), item("Chamfer", Mode::R), item("Transform", Mode::D)];
+    let hint = vec![
+        ribbon_puzzle::LayoutHintBlock { block_type: "L".to_string(), names: vec!["Trim".to_string(), "Offset".to_string()] },
+        ribbon_puzzle::LayoutHintBlock { block_type: "G".to_string(), names: vec!["Transform".to_string()] },
+        ribbon_puzzle::LayoutHintBlock { block_type: "L".to_string(), names: vec!["Fillet".to_string(), "Chamfer".to_string()] },
+    ];
+    let group_spec = GroupSpec { name: "TestHint".to_string(), layout: Some(hint), items };
+    let mut pz_no = 0;
+    let plan = ribbon_puzzle::plan_group("TestTab", &group_spec, &mut pz_no);
+    let xl_names: Vec<String> = plan.columns.iter().filter(|c| c.kind == TileKind::Xl).map(|c| c.tiles[0].name.clone()).collect();
+    assert_eq!(xl_names, ["Trim", "Offset", "Fillet", "Chamfer"]);
+}
+
+#[test]
+fn test_candidate_order_pz_likely() {
+    let items = vec![
+        item("Hero1", Mode::R),
+        item("RestNonLikely1", Mode::D),
+        item("Sweep", Mode::D), // In PZ_LIKELY
+        item("RestNonLikely2", Mode::D),
+        item("Loft", Mode::D), // In PZ_LIKELY
+    ];
+    let group_spec = GroupSpec { name: "TestLikely".to_string(), layout: None, items };
+    let mut pz_no = 0;
+    let plan = ribbon_puzzle::plan_group("TestTab", &group_spec, &mut pz_no);
+
+    let all_s_tiles: Vec<String> =
+        plan.columns.iter().filter(|c| c.kind == TileKind::S).flat_map(|c| c.tiles.iter().map(|t| t.name.clone())).collect();
+    assert_eq!(all_s_tiles, ["Sweep", "Loft", "RestNonLikely1", "RestNonLikely2"], "PZ_LIKELY candidates must be picked before other rest items");
+}
+
+#[test]
+fn test_symmetry_rules_matrix() {
+    // h=2, k=2 -> 1 icon col between heroes
+    let items_h2 = vec![item("H1", Mode::R), item("H2", Mode::R), item("Sweep", Mode::D), item("Loft", Mode::D)];
+    let group_h2 = GroupSpec { name: "H2".to_string(), layout: None, items: items_h2 };
+    let mut pz_no = 0;
+    let plan_h2 = ribbon_puzzle::plan_group("Tab", &group_h2, &mut pz_no);
+    assert_eq!(plan_h2.columns.len(), 3);
+    assert_eq!(plan_h2.columns[0].kind, TileKind::Xl);
+    assert_eq!(plan_h2.columns[1].kind, TileKind::S);
+    assert_eq!(plan_h2.columns[2].kind, TileKind::Xl);
+
+    // h=1, k=4 -> 2 icons left, 2 icons right
+    let items_h1_k4 = vec![item("H1", Mode::R), item("Sweep", Mode::D), item("Loft", Mode::D), item("Box", Mode::D), item("Cylinder", Mode::D)];
+    let group_h1_k4 = GroupSpec { name: "H1K4".to_string(), layout: None, items: items_h1_k4 };
+    let mut pz_no = 0;
+    let plan_h1_k4 = ribbon_puzzle::plan_group("Tab", &group_h1_k4, &mut pz_no);
+    assert_eq!(plan_h1_k4.columns.len(), 3);
+    assert_eq!(plan_h1_k4.columns[0].kind, TileKind::S); // Lc (2 icons)
+    assert_eq!(plan_h1_k4.columns[1].kind, TileKind::Xl); // Hero
+    assert_eq!(plan_h1_k4.columns[2].kind, TileKind::S); // Rc (2 icons)
+
+    // h=0, k=3 -> 1 right icon column
+    let items_h0 = vec![item("Sweep", Mode::D), item("Loft", Mode::D), item("Box", Mode::D)];
+    let group_h0 = GroupSpec { name: "H0".to_string(), layout: None, items: items_h0 };
+    let mut pz_no = 0;
+    let plan_h0 = ribbon_puzzle::plan_group("Tab", &group_h0, &mut pz_no);
+    assert_eq!(plan_h0.columns.len(), 1);
+    assert_eq!(plan_h0.columns[0].kind, TileKind::S);
+
+    // h=4 -> heroes only
+    let items_h4 = vec![item("H1", Mode::R), item("H2", Mode::R), item("H3", Mode::R), item("H4", Mode::R)];
+    let group_h4 = GroupSpec { name: "H4".to_string(), layout: None, items: items_h4 };
+    let mut pz_no = 0;
+    let plan_h4 = ribbon_puzzle::plan_group("Tab", &group_h4, &mut pz_no);
+    assert_eq!(plan_h4.columns.len(), 4);
+    assert!(plan_h4.columns.iter().all(|c| c.kind == TileKind::Xl));
+}
+
+#[test]
+fn test_mirroring_counter() {
+    let items = vec![item("Hero1", Mode::R), item("Sweep", Mode::D), item("Loft", Mode::D)];
+    let group_spec = GroupSpec { name: "MirrorGroup".to_string(), layout: None, items };
 
     let mut pz_no = 0;
-    let plan = ribbon_puzzle::plan_group("Model", &group_spec, &mut pz_no);
 
-    assert_eq!(plan.columns.len(), 3);
-    assert_eq!(plan.columns[0].kind, TileKind::Xl);
-    assert_eq!(plan.columns[1].kind, TileKind::S);
-    assert_eq!(plan.columns[2].kind, TileKind::Xl);
+    // Group 1: pz_no = 0 (even) -> [Hero1, [Sweep, Loft]]
+    let plan1 = ribbon_puzzle::plan_group("Tab", &group_spec, &mut pz_no);
+    assert_eq!(plan1.columns[0].kind, TileKind::Xl);
+    assert_eq!(plan1.columns[1].kind, TileKind::S);
+    assert_eq!(pz_no, 1, "Mirroring counter must increment after qualifying group 1");
+
+    // Group 2: pz_no = 1 (odd) -> [[Sweep, Loft], Hero1]
+    let plan2 = ribbon_puzzle::plan_group("Tab", &group_spec, &mut pz_no);
+    assert_eq!(plan2.columns[0].kind, TileKind::S);
+    assert_eq!(plan2.columns[1].kind, TileKind::Xl);
+    assert_eq!(pz_no, 2, "Mirroring counter must increment after qualifying group 2");
+
+    // Group 3: pz_no = 2 (even) -> [Hero1, [Sweep, Loft]]
+    let plan3 = ribbon_puzzle::plan_group("Tab", &group_spec, &mut pz_no);
+    assert_eq!(plan3.columns[0].kind, TileKind::Xl);
+    assert_eq!(plan3.columns[1].kind, TileKind::S);
+    assert_eq!(pz_no, 3, "Mirroring counter must increment after qualifying group 3");
+}
+
+#[test]
+fn test_shown_vs_hidden() {
+    let items = vec![
+        item("Hero1", Mode::R),
+        item("Rest1", Mode::D),
+        item("Rest2", Mode::D),
+        item("Rest3", Mode::D),
+        item("Rest4", Mode::D), // 4 rest items, so 3 shown in Rc, 1 hidden
+        item("RibbonOnly", Mode::O),
+    ];
+    let group_spec = GroupSpec { name: "HiddenTest".to_string(), layout: None, items };
+    let mut pz_no = 0;
+    let plan = ribbon_puzzle::plan_group("Tab", &group_spec, &mut pz_no);
+
+    assert!(plan.hidden.contains(&"Rest4".to_string()), "Excess rest item must go to hidden list");
+    assert!(!plan.hidden.contains(&"RibbonOnly".to_string()), "Mode O items must NEVER be in hidden list");
 }
 
 fn item(name: &str, mode: Mode) -> ItemSpec {
@@ -94,6 +250,10 @@ fn item(name: &str, mode: Mode) -> ItemSpec {
         toggle_on: false,
         variants: Vec::new(),
     }
+}
+
+fn variant(name: &str) -> VariantSpec {
+    VariantSpec { name: name.to_string(), icon: "sketch".to_string(), mode: Mode::D, shortcut: None, label: name.to_string() }
 }
 
 fn parse_ribbon_src(src: &str) -> HashMap<String, Vec<GroupSpec>> {
@@ -125,7 +285,7 @@ fn parse_ribbon_src(src: &str) -> HashMap<String, Vec<GroupSpec>> {
             let parts: Vec<&str> = variant_line.split('|').collect();
             if let Some(ref mut g) = current_group {
                 if let Some(last_item) = g.items.last_mut() {
-                    last_item.variants.push(ribbon_puzzle::VariantSpec {
+                    last_item.variants.push(VariantSpec {
                         name: parts[0].to_string(),
                         icon: parts.get(1).unwrap_or(&"").to_string(),
                         mode: Mode::D,

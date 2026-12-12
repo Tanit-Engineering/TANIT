@@ -1,0 +1,7 @@
+name: Solidcore Mirror
+on: [push]
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
