@@ -454,9 +454,9 @@ impl InstallKind {
         match self {
             InstallKind::Flatpak(id) => Some(format!("flatpak update {id}")),
             InstallKind::Snap { store: true } => Some("sudo snap refresh tanit".into()),
-            InstallKind::Snap { store: false } => Some(format!("sudo snap install --dangerous ./{}", asset.unwrap_or("tanit-linux-x86_64.snap"))),
-            InstallKind::Deb => Some(format!("sudo apt install ./{}", asset.unwrap_or("tanit-linux-x86_64.deb"))),
-            InstallKind::Rpm => Some(format!("sudo dnf install ./{}", asset.unwrap_or("tanit-linux-x86_64.rpm"))),
+            InstallKind::Snap { store: false } => Some(format!("sudo snap install --dangerous ./{}", asset.unwrap_or("TANIT-linux-x86_64.snap"))),
+            InstallKind::Deb => Some(format!("sudo apt install ./{}", asset.unwrap_or("TANIT-linux-x86_64.deb"))),
+            InstallKind::Rpm => Some(format!("sudo dnf install ./{}", asset.unwrap_or("TANIT-linux-x86_64.rpm"))),
             _ => None,
         }
     }
@@ -478,19 +478,19 @@ pub fn asset_name(kind: &InstallKind, arch: &str, version: &str) -> Option<Strin
     };
     let version = version.trim_start_matches('v');
     Some(match kind {
-        InstallKind::AppImage(_) => format!("tanit-linux-{}.AppImage", unix?),
-        InstallKind::Flatpak(_) => format!("tanit-linux-{}.flatpak", unix?),
-        InstallKind::Snap { .. } => format!("tanit-linux-{}.snap", unix?),
-        InstallKind::Deb => format!("tanit-linux-{}.deb", unix?),
-        InstallKind::Rpm => format!("tanit-linux-{}.rpm", unix?),
-        InstallKind::LinuxTarball => format!("tanit-{version}-linux-{}.tar.gz", unix?),
-        InstallKind::WindowsMsi | InstallKind::WindowsMsiPerUser => format!("tanit-windows-{}.msi", windows?),
-        InstallKind::WindowsPortable => format!("tanit-windows-{}-portable.zip", windows?),
+        InstallKind::AppImage(_) => format!("TANIT-linux-{}.AppImage", unix?),
+        InstallKind::Flatpak(_) => format!("TANIT-linux-{}.flatpak", unix?),
+        InstallKind::Snap { .. } => format!("TANIT-linux-{}.snap", unix?),
+        InstallKind::Deb => format!("TANIT-linux-{}.deb", unix?),
+        InstallKind::Rpm => format!("TANIT-linux-{}.rpm", unix?),
+        InstallKind::LinuxTarball => format!("TANIT-{version}-linux-{}.tar.gz", unix?),
+        InstallKind::WindowsMsi | InstallKind::WindowsMsiPerUser => format!("TANIT-windows-{}.msi", windows?),
+        InstallKind::WindowsPortable => format!("TANIT-windows-{}-portable.zip", windows?),
         // The lone .exe updates from the portable zip: the same tanit.exe, compressed (the
         // raw x64 .exe is 2-3 times the download). Releases without the zip fall back to the .exe
         // (`Release::asset_for`).
-        InstallKind::WindowsExe => format!("tanit-windows-{}-portable.zip", windows?),
-        InstallKind::MacApp(_) => format!("tanit-macos-{}.dmg", unix?),
+        InstallKind::WindowsExe => format!("TANIT-windows-{}-portable.zip", windows?),
+        InstallKind::MacApp(_) => format!("TANIT-macos-{}.dmg", unix?),
         InstallKind::Dev | InstallKind::Web | InstallKind::Other => return None,
     })
 }

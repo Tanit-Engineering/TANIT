@@ -7,7 +7,7 @@ use std::sync::Arc;
 /// A key pair made with `minisign -G -W` for these tests, and its signature of [`SIGNED_SUMS`]
 /// with the trusted comment "TANIT v9.9.9".
 const TEST_KEY: &str = "RWSnDqhIJ/zGKMSbsGUl4/prZLXqi3PwpEeY/D8gvdsEUeZRO9yWCoSM";
-const SIGNED_SUMS: &str = "aaaa  solidcraft-linux-x86_64.AppImage\n";
+const SIGNED_SUMS: &str = "aaaa  TANIT-linux-x86_64.AppImage\n";
 const SIGNATURE: &str = "untrusted comment: signature from minisign secret key\nRUSnDqhIJ/zGKEyvbowsT8vEGvdv2OL9Rwv4bo2m7pJC54t2UQWXjU0+V7ayPB0Okk1teY53qZSTugz2Dnko35A3Xc1jdNFZCwU=\ntrusted comment: TANIT v9.9.9\npCRA0RNYxyt4SSqLbfI3p00xsCE4Rt8ixJWAQfoyb226cz/XdS7A2PRdG7hFmRmfg4h6zmtIt3iRLSKjk6RsAQ==\n";
 
 fn scratch(name: &str) -> PathBuf {
@@ -25,22 +25,18 @@ fn hex(bytes: &[u8]) -> String {
 #[test]
 fn checksum_lists_are_read() {
     let h = "a".repeat(64);
-    let sums = format!(
-        "{h}  solidcraft-linux-x86_64.AppImage\n{}  *solidcraft-windows-x64.msi\nnot a line\n{}  short.txt\n",
-        "B".repeat(64),
-        "c".repeat(10)
-    );
-    assert_eq!(expected_sha256(&sums, "solidcraft-linux-x86_64.AppImage"), Some(h));
-    assert_eq!(expected_sha256(&sums, "solidcraft-windows-x64.msi"), Some("b".repeat(64)), "binary-mode marker and upper case");
+    let sums = format!("{h}  TANIT-linux-x86_64.AppImage\n{}  *TANIT-windows-x64.msi\nnot a line\n{}  short.txt\n", "B".repeat(64), "c".repeat(10));
+    assert_eq!(expected_sha256(&sums, "TANIT-linux-x86_64.AppImage"), Some(h));
+    assert_eq!(expected_sha256(&sums, "TANIT-windows-x64.msi"), Some("b".repeat(64)), "binary-mode marker and upper case");
     assert_eq!(expected_sha256(&sums, "short.txt"), None, "not a SHA-256");
-    assert_eq!(expected_sha256(&sums, "solidcraft-linux-x86_64"), None);
+    assert_eq!(expected_sha256(&sums, "TANIT-linux-x86_64"), None);
 }
 
 #[test]
 fn signatures_must_match_the_key_the_list_and_the_release() {
     assert_eq!(verify_signature(SIGNED_SUMS.as_bytes(), SIGNATURE, TEST_KEY, "v9.9.9"), Ok(()));
     assert!(verify_signature(SIGNED_SUMS.as_bytes(), SIGNATURE, TEST_KEY, "v9.9.8").is_err(), "an older release's signed list");
-    assert!(verify_signature(b"bbbb  solidcraft-linux-x86_64.AppImage\n", SIGNATURE, TEST_KEY, "v9.9.9").is_err(), "a changed list");
+    assert!(verify_signature(b"bbbb  TANIT-linux-x86_64.AppImage\n", SIGNATURE, TEST_KEY, "v9.9.9").is_err(), "a changed list");
     let other = "RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3";
     assert!(verify_signature(SIGNED_SUMS.as_bytes(), SIGNATURE, other, "v9.9.9").is_err(), "another key");
     assert!(verify_signature(SIGNED_SUMS.as_bytes(), "garbage", TEST_KEY, "v9.9.9").is_err());
@@ -112,7 +108,7 @@ fn an_appimage_is_replaced_only_when_it_verifies() {
     let target = dir.join("TANIT.AppImage");
     std::fs::write(&target, b"old version").unwrap();
     let new = b"new version".to_vec();
-    let name = "solidcraft-linux-x86_64.AppImage";
+    let name = "TANIT-linux-x86_64.AppImage";
     let kind = InstallKind::AppImage(target.clone());
     let m = Method::AppImage(target.clone());
     let r = release_with(&[(name, new.len()), (SUMS, 100)]);
@@ -193,14 +189,14 @@ fn the_portable_zip_swaps_both_executables() {
     {
         let mut z = zip::ZipWriter::new(std::io::Cursor::new(&mut zip_bytes));
         let o = zip::write::SimpleFileOptions::default();
-        z.add_directory("solidcraft-9.9.9-windows-x64-portable/", o).unwrap();
+        z.add_directory("TANIT-9.9.9-windows-x64-portable/", o).unwrap();
         for (n, b) in [("solidcraft.exe", &b"new app"[..]), ("solidcraft-cli.exe", b"new cli"), ("README.md", b"readme")] {
-            z.start_file(format!("solidcraft-9.9.9-windows-x64-portable/{n}"), o).unwrap();
+            z.start_file(format!("TANIT-9.9.9-windows-x64-portable/{n}"), o).unwrap();
             z.write_all(b).unwrap();
         }
         z.finish().unwrap();
     }
-    let name = "solidcraft-windows-x64-portable.zip";
+    let name = "TANIT-windows-x64-portable.zip";
     let r = release_with(&[(name, zip_bytes.len()), (SUMS, 100)]);
     let n = net(vec![(name.into(), zip_bytes.clone()), (SUMS.into(), format!("{}  {name}\n", hex(&zip_bytes)).into_bytes())]);
     let out =
@@ -235,12 +231,12 @@ fn a_lone_exe_takes_the_app_out_of_the_portable_zip() {
         let mut z = zip::ZipWriter::new(std::io::Cursor::new(&mut zip_bytes));
         let o = zip::write::SimpleFileOptions::default();
         for (n, b) in [("solidcraft.exe", &b"MZ new app"[..]), ("solidcraft-cli.exe", b"MZ new cli")] {
-            z.start_file(format!("solidcraft-9.9.9-windows-x64-portable/{n}"), o).unwrap();
+            z.start_file(format!("TANIT-9.9.9-windows-x64-portable/{n}"), o).unwrap();
             z.write_all(b).unwrap();
         }
         z.finish().unwrap();
     }
-    let name = "solidcraft-windows-x64-portable.zip";
+    let name = "TANIT-windows-x64-portable.zip";
     let r = release_with(&[(name, zip_bytes.len()), ("TANIT-9.9.9-windows-x64.exe", 10), (SUMS, 100)]);
     let n = net(vec![(name.into(), zip_bytes.clone()), (SUMS.into(), format!("{}  {name}\n", hex(&zip_bytes)).into_bytes())]);
     let out = run(&r, &InstallKind::WindowsExe, &Method::Exe(exe.clone()), "x86_64", &n, &dir.join("staging"), &Progress::default()).unwrap();
@@ -273,7 +269,7 @@ fn a_lone_exe_takes_the_app_out_of_the_portable_zip() {
 #[test]
 fn installers_and_disk_images_are_handed_over() {
     let dir = scratch("msi");
-    let pkg = dir.join("solidcraft-windows-x64.msi");
+    let pkg = dir.join("TANIT-windows-x64.msi");
     std::fs::write(&pkg, b"msi").unwrap();
     assert_eq!(
         apply(&Method::Msi { per_user: false }, &pkg).unwrap(),
@@ -345,28 +341,28 @@ fn windows_passive_update_always_suppresses_system_reboot() {
 #[test]
 fn an_updated_appimage_takes_the_release_file_name() {
     let new = |p: &str| release_named(Path::new(p), "v0.17.0", "x86_64");
-    assert_eq!(new("/a/solidcraft-0.16.2-linux-x86_64.AppImage"), Path::new("/a/solidcraft-0.17.0-linux-x86_64.AppImage"));
+    assert_eq!(new("/a/TANIT-0.16.2-linux-x86_64.AppImage"), Path::new("/a/TANIT-0.17.0-linux-x86_64.AppImage"));
     assert_eq!(
         new("/a/solvecraft-0.9.0-linux-x86_64.AppImage"),
         Path::new("/a/solvecraft-0.9.0-linux-x86_64.AppImage"),
         "not a release name of ours"
     );
     assert_eq!(new("/a/TANIT.AppImage"), Path::new("/a/TANIT.AppImage"), "a name the user chose");
-    assert_eq!(new("/a/solidcraft-linux-x86_64.AppImage"), Path::new("/a/solidcraft-linux-x86_64.AppImage"), "no version in it");
-    assert_eq!(new("/a/solidcraft-0.16.2-linux-x86_64.AppImage.bak"), Path::new("/a/solidcraft-0.16.2-linux-x86_64.AppImage.bak"));
+    assert_eq!(new("/a/TANIT-linux-x86_64.AppImage"), Path::new("/a/TANIT-linux-x86_64.AppImage"), "no version in it");
+    assert_eq!(new("/a/TANIT-0.16.2-linux-x86_64.AppImage.bak"), Path::new("/a/TANIT-0.16.2-linux-x86_64.AppImage.bak"));
 
     // End to end: the old versioned file is gone, the new one has the release's name and works.
     let dir = scratch("appimage-name");
-    let old = dir.join("solidcraft-9.9.8-linux-x86_64.AppImage");
+    let old = dir.join("TANIT-9.9.8-linux-x86_64.AppImage");
     std::fs::write(&old, b"old version").unwrap();
-    let name = "solidcraft-linux-x86_64.AppImage";
+    let name = "TANIT-linux-x86_64.AppImage";
     let content = b"new version".to_vec();
     let r = release_with(&[(name, content.len()), (SUMS, 100)]);
     let sums = format!("{}  {name}\n", hex(&content));
     let n = net(vec![(name.into(), content.clone()), (SUMS.into(), sums.into_bytes())]);
     let kind = InstallKind::AppImage(old.clone());
     let out = run(&r, &kind, &Method::AppImage(old.clone()), "x86_64", &n, &dir, &Progress::default()).unwrap();
-    let want = dir.join("solidcraft-9.9.9-linux-x86_64.AppImage");
+    let want = dir.join("TANIT-9.9.9-linux-x86_64.AppImage");
     assert_eq!(out, Outcome::Restart(want.clone()));
     assert_eq!(std::fs::read(&want).unwrap(), content);
     assert!(!old.exists());
@@ -378,7 +374,7 @@ fn an_updated_appimage_takes_the_release_file_name() {
 fn installation_refreshes_the_release_and_verifies_the_final_package() {
     let dir = scratch("refresh");
     let target = dir.join("TANIT.AppImage");
-    let name = "solidcraft-linux-x86_64.AppImage";
+    let name = "TANIT-linux-x86_64.AppImage";
     let shown = release_with(&[(name, 3), (SUMS, 100)]);
     let base = "https://github.com/tangency-labs/solidcraft/releases/download/v10.0.0/";
     let feed = serde_json::json!({
@@ -445,7 +441,7 @@ mod feed {
 
     const FEED: &str = "https://updates.example.org/solidcraft/latest.json";
     const HOME: &str = "https://updates.example.org/solidcraft/1.2.3/";
-    const NAME: &str = "solidcraft-linux-x86_64.AppImage";
+    const NAME: &str = "TANIT-linux-x86_64.AppImage";
 
     fn feed_json(with_sums: bool) -> Vec<u8> {
         let mut assets = vec![serde_json::json!({"name": NAME, "browser_download_url": format!("{HOME}{NAME}"), "size": 3})];

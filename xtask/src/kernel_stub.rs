@@ -240,7 +240,7 @@ mod tests {
     use super::*;
 
     const TREE: &str = "\
-0solidcraft v0.57.0 (/w/apps/tanit)
+0tanit v0.57.0 (/w/apps/tanit)
 1solidcraft-engine v0.57.0 (/w/crates/engine)
 2solidcraft-kernel v0.57.0 (/w/crates/kernel)
 3solidcraft-kernel-api v0.57.0 (/w/crates/kernel-api)
@@ -286,8 +286,7 @@ mod tests {
 
     #[test]
     fn a_graph_with_only_neutral_crates_has_no_blockers() {
-        let tree =
-            "0solidcraft v1 (/w/apps/tanit)\n1solidcraft-kernel-api v1 (/w/crates/kernel-api)\n2cad-values v1 (/w/solidcore/crates/cad-values)\n";
+        let tree = "0tanit v1 (/w/apps/tanit)\n1solidcraft-kernel-api v1 (/w/crates/kernel-api)\n2cad-values v1 (/w/solidcore/crates/cad-values)\n";
         assert!(blockers(&parse_tree(tree), "/w").is_empty());
     }
 
@@ -295,7 +294,7 @@ mod tests {
     fn the_open_maths_crates_are_kept_like_any_neutral_crate() {
         // solidcore-nurbs' rim gap bound rounds with solidcore-numerics' next_up/next_down; any crate may
         // name the open maths crates, so a stub build keeps them (kernel-layer.md §3)
-        let tree = "0solidcraft v1 (/w/apps/tanit)\n1solidcore-nurbs v1 (/w/solidcore/crates/solidcore-nurbs)\n2solidcore-numerics v1 (/w/solidcore/crates/solidcore-numerics)\n";
+        let tree = "0tanit v1 (/w/apps/tanit)\n1solidcore-nurbs v1 (/w/solidcore/crates/solidcore-nurbs)\n2solidcore-numerics v1 (/w/solidcore/crates/solidcore-numerics)\n";
         assert!(blockers(&parse_tree(tree), "/w").is_empty());
     }
 }

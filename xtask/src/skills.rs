@@ -578,7 +578,7 @@ mod tests {
         );
         assert_eq!(front_matter("no front matter"), None);
         assert_eq!(
-            front_matter("---\r\nname: solidcraft-a\r\ndescription: Windows checkout\r\n---\r\n"),
+            front_matter("---\r\nname: tanit-a\r\ndescription: Windows checkout\r\n---\r\n"),
             Some(("tanit-a".into(), "Windows checkout".into()))
         );
     }
@@ -589,12 +589,12 @@ mod tests {
         let docs = [
             doc("AGENTS.md", &format!("| `skills/solidcraft-a/SKILL.md` |{}", "y".repeat(ROUTER_MAX_CHARS))),
             doc("skills/solidcraft-a/SKILL.md", &format!("{SKILL}{long}")),
-            doc("skills/solidcraft-modeling/SKILL.md", &format!("{}{long}", SKILL.replace("-a", "-modeling"))),
+            doc("skills/tanit-modeling/SKILL.md", &format!("{}{long}", SKILL.replace("solidcraft-a", "tanit-modeling"))),
         ];
-        let p = problems(&docs, &["skills/solidcraft-a/SKILL.md", "skills/solidcraft-modeling/SKILL.md"]);
+        let p = problems(&docs, &["skills/solidcraft-a/SKILL.md", "skills/tanit-modeling/SKILL.md"]);
         assert!(p.iter().any(|m| m.starts_with("AGENTS.md is ")), "{p:?}");
         assert!(p.iter().any(|m| m.starts_with("skills/solidcraft-a/SKILL.md: ") && m.contains("split it")), "{p:?}");
-        assert!(!p.iter().any(|m| m.contains("solidcraft-modeling/SKILL.md: ") && m.contains("split it")), "{p:?}");
+        assert!(!p.iter().any(|m| m.contains("tanit-modeling/SKILL.md: ") && m.contains("split it")), "{p:?}");
     }
 
     /// A SKILL.md filled to the size cap, read from a CRLF checkout: its front matter is found

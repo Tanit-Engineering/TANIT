@@ -47,6 +47,7 @@ def resolve(tag: str) -> dict:
         raise ValueError(f"{tag}: numeric version {numeric} exceeds the MSI limits")
     return {
         "tag": tag,
+        "asset_version": tag[1:],
         "generation": gen,
         "stable": "true" if stable else "false",
         "prerelease": "false" if stable else "true",
@@ -55,6 +56,15 @@ def resolve(tag: str) -> dict:
         "numeric_version": "%d.%d.%d" % numeric,
         "msix_version": "%d.%d.%d.0" % numeric,
     }
+
+
+def tag_from_cargo(version: str) -> str:
+    """1.0.0-alpha -> vAlpha1.0, 1.5.0-alpha -> vAlpha1.5, 1.0.1-bravo -> vBravo1.0.1."""
+    m = re.fullmatch(r"(\d+)\.(\d+)\.(\d+)-([a-z]+)", version)
+    if not m:
+        raise ValueError(f"Cargo version {version!r} is not <N>.<half>.<patch>-<generation> (VERSIONING.md)")
+    n, half, patch, gen = m.groups()
+    return f"v{gen.capitalize()}{n}.{half}" + (f".{patch}" if patch != "0" else "")
 
 
 def cargo_workspace_version(path: str) -> str:
@@ -73,12 +83,13 @@ def cargo_workspace_version(path: str) -> str:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("tag")
+    ap.add_argument("tag", nargs="?", help="default: derived from the Cargo.toml version")
     ap.add_argument("--cargo-toml", default="Cargo.toml")
     ap.add_argument("--github-output")
     ap.add_argument("--skip-cargo-check", action="store_true")
     a = ap.parse_args()
     try:
+        a.tag = a.tag or tag_from_cargo(cargo_workspace_version(a.cargo_toml))
         info = resolve(a.tag)
         if not a.skip_cargo_check:
             have = cargo_workspace_version(a.cargo_toml)

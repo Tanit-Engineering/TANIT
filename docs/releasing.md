@@ -1,10 +1,12 @@
 # Releasing TANIT
 
-Releases are deliberate operations that an agent can complete end to end. Development lands
-on `main`; pushing the selected commit to `release` builds all packages and creates a **draft**
-GitHub Release. Publishing that verified draft is a separate operation. Pushing to `main` or
-pushing a tag does not start the release workflow. There is no automatic commit-message-based
-version bump and no patch release for every merge.
+**How TANIT releases now.** Set the version in `Cargo.toml`, land it on `main`, then push the
+matching tag (`1.0.0-alpha` is `vAlpha1.0`, see `VERSIONING.md`). `release.yml` builds every
+package and publishes only if every file in `.github/scripts/release/release_files.py` exists.
+"Run workflow" builds and checks without publishing.
+
+The rest of this document describes the earlier SolidCraft process (a `release` branch, drafts
+and nightlies) and is out of date wherever it differs from the above.
 
 ## Names and deployment
 
@@ -88,7 +90,7 @@ deployment. The stable Flatpak repository is not automatically updated with nigh
    `crates/kernel/src/result_versions.rs`, which leaves every number as it was. Commit both with
    the version files. (CONTRIBUTING.md, "Changing the design file format" and "Changing a kernel
    result".)
-4. Run `cargo xtask ci` and the packaging checks in `.github/workflows/packaging-lint.yml`.
+4. Run `cargo xtask ci` and the quick checks in `.github/workflows/ci.yml`.
    Commit the version files through the normal review flow and land them on `main`.
    Do not use `[skip ci]`. Record the exact commit SHA to release. If it changes, revalidate it.
 

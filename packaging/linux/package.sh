@@ -161,7 +161,7 @@ fi
 if has flatpak; then
   if [ -f "$HERE/flatpak-bundle.sh" ]; then
     echo "==> Packaging Flatpak bundle..."
-    bash "$HERE/flatpak-bundle.sh" --no-test "$DIST/$BASENAME.tar.gz" || warn "Flatpak bundle generation failed"
+    bash "$HERE/flatpak-bundle.sh" --no-test "$DIST/$BASENAME.tar.gz"
     if [ -f "$DIST/$BASENAME.flatpak" ]; then
       cp "$DIST/$BASENAME.flatpak" "$DIST/tanit-linux-$ARCH.flatpak" 2>/dev/null || true
     fi
@@ -172,7 +172,7 @@ fi
 if has snap; then
   if [ -f "$HERE/snap-pack.sh" ]; then
     echo "==> Packaging Snap..."
-    bash "$HERE/snap-pack.sh" "$DIST/$BASENAME.tar.gz" || warn "Snap packaging failed"
+    bash "$HERE/snap-pack.sh" "$DIST/$BASENAME.tar.gz"
     if [ -f "$DIST/$BASENAME.snap" ]; then
       cp "$DIST/$BASENAME.snap" "$DIST/tanit-linux-$ARCH.snap" 2>/dev/null || true
     fi
@@ -202,7 +202,7 @@ if has appimage; then
   TOOL="$(cd "$(dirname "$TOOL")" && pwd)/$(basename "$TOOL")"
   rm -f "$OUT.zsync"
   REPO="${GITHUB_REPOSITORY:-Tanit-Engineering/TANIT}"
-  UPDATE_INFO="gh-releases-zsync|${REPO%%/*}|${REPO#*/}|latest|tanit-*-linux-$ARCH.AppImage.zsync"
+  UPDATE_INFO="gh-releases-zsync|${REPO%%/*}|${REPO#*/}|latest|TANIT-*-linux-$ARCH.AppImage.zsync"
   (cd "$DIST" && ARCH="$ARCH" APPIMAGE_EXTRACT_AND_RUN=1 "$TOOL" --no-appstream -u "$UPDATE_INFO" "$APPDIR" "$OUT")
   cp "$OUT" "$DIST/tanit-linux-$ARCH.AppImage" 2>/dev/null || true
   echo "wrote $OUT"

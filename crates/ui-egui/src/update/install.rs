@@ -315,13 +315,14 @@ pub fn run(
 }
 
 /// Where an AppImage called `path` goes once it holds `version`: if its name is a release name
-/// (`solidcraft-<version>-linux-<arch>.AppImage`), the new release's name
+/// (`TANIT-<version>-linux-<arch>.AppImage`), the new release's name
 /// in the same folder; any other name (renamed by the user, or without a version) is kept.
 pub fn release_named(path: &Path, version: &str, arch: &str) -> PathBuf {
     let name = path.file_name().map(|n| n.to_string_lossy().to_ascii_lowercase()).unwrap_or_default();
     let rest = name.strip_prefix("tanit-");
-    if rest.is_some_and(|r| r.starts_with(|c: char| c.is_ascii_digit()) && r.contains("-linux-") && r.ends_with(".appimage")) {
-        path.with_file_name(format!("tanit-{}-linux-{arch}.AppImage", version.trim_start_matches('v')))
+    if rest.is_some_and(|r| r.split_once("-linux-").is_some_and(|(v, tail)| v.contains(|c: char| c.is_ascii_digit()) && tail.ends_with(".appimage")))
+    {
+        path.with_file_name(format!("TANIT-{}-linux-{arch}.AppImage", version.trim_start_matches('v')))
     } else {
         path.to_path_buf()
     }

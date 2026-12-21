@@ -5,9 +5,7 @@
 .DESCRIPTION
   Produces, in $env:DIST (default: dist/release):
     tanit-<version>-windows-<arch>.msi            installer (WiX v5): all users, or just for me
-    tanit-<version>-windows-<arch>-setup.exe      standalone NSIS installer
     tanit-<version>-windows-<arch>-portable.zip   tanit.exe + tanit-cli.exe + licences
-    tanit-<version>-windows-<arch>.msix           MSIX package (x64, arm64)
     tanit-cli-<version>-windows-<arch>.zip        the real CLI alone
     tanit-<version>-windows-policy-templates.zip  tanit.admx + en-US/tanit.adml
 
@@ -139,46 +137,6 @@ if (-not $PortableOnly) {
   Remove-Item -Force -ErrorAction SilentlyContinue ([IO.Path]::ChangeExtension($Msi, '.wixpdb'))
   Copy-Item $Msi (Join-Path $Dist "tanit-windows-$Arch.msi") -ErrorAction SilentlyContinue
   $Outputs += $Msi
-}
-
-# ---- Standalone EXE Installer -------------------------------------------------------------------
-$ExeSetup = Join-Path $Dist "tanit-$Version-windows-$Arch-setup.exe"
-if (-not $PortableOnly) {
-  $makensis = Get-Command makensis -ErrorAction SilentlyContinue
-  if ($makensis) {
-    Invoke-Native 'makensis EXE setup' {
-      & $makensis.Source "/DVERSION=$Version" "/DSTAGE_DIR=$Stage" "/DOUTPUT_FILE=$ExeSetup" (Join-Path $PSScriptRoot 'installer.nsi')
-    }
-    Copy-Item $ExeSetup (Join-Path $Dist "tanit-windows-$Arch-setup.exe") -ErrorAction SilentlyContinue
-    $Outputs += $ExeSetup
-  } else {
-    Write-Output "Warning: makensis not found, skipping EXE installer creation"
-  }
-}
-
-# ---- MSIX Package (x64, arm64) ------------------------------------------------------------------
-$Msix = Join-Path $Dist "tanit-$Version-windows-$Arch.msix"
-if ($Arch -ne 'x86' -and -not $PortableOnly) {
-  $makeappx = Get-Command makeappx -ErrorAction SilentlyContinue
-  if (-not $makeappx) {
-    $sdkBin = Get-ChildItem 'C:\Program Files (x86)\Windows Kits\10\bin\*\x64\makeappx.exe' -ErrorAction SilentlyContinue | Select-Object -Last 1
-    if ($sdkBin) { $makeappx = $sdkBin }
-  }
-  if ($makeappx) {
-    $MsixStage = Join-Path $TargetDir "msix-stage-$Arch"
-    Remove-Item -Recurse -Force $MsixStage -ErrorAction SilentlyContinue
-    New-Item -ItemType Directory -Force -Path $MsixStage | Out-Null
-    Copy-Item -Recurse "$Stage\*" $MsixStage
-    $msixArch = switch ($Arch) { 'x64' { 'x64' } 'arm64' { 'arm64' } }
-    $manifestContent = (Get-Content (Join-Path $PSScriptRoot 'AppxManifest.xml.in') -Raw) -replace '@MSI_VERSION@', $MsiVersion -replace '@ARCH@', $msixArch
-    Set-Content -Path (Join-Path $MsixStage 'AppxManifest.xml') -Value $manifestContent
-    Invoke-Native 'makeappx pack MSIX' {
-      & ($makeappx.FullName ?? $makeappx.Source) pack /d $MsixStage /p $Msix /nv
-    }
-    $Outputs += $Msix
-  } else {
-    Write-Output "Warning: makeappx not found, skipping MSIX creation"
-  }
 }
 
 # ---- Portable ZIP ------------------------------------------------------------------------------

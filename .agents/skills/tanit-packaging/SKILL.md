@@ -11,7 +11,7 @@ Development pushes are not application releases. Pushing to `main` or pushing a 
 1. Choose one version for the whole batch from the actual changes (patch, minor, major, `-rc.N`). Do not infer it from commit prefixes. Moving to `1.0` is the owner's decision.
 2. Update `[workspace.package] version` in `Cargo.toml`, then `cargo update --workspace --offline`; only our own crates' `version =` lines in `Cargo.lock` change.
 3. Fold the pending design-format changes with `scripts/fold-format-pending.sh` (`.agents/skills/tanit-file-formats/SKILL.md`).
-4. Run `cargo xtask ci` and the packaging checks in `.github/workflows/packaging-lint.yml`. Land the version commit on `main` through the normal review flow; never use `[skip ci]`.
+4. Run `cargo xtask ci` (CI also runs actionlint and ShellCheck: `.github/workflows/ci.yml`). Land the version commit on `main` through the normal review flow; never use `[skip ci]`.
 
 ## Building and publishing
 

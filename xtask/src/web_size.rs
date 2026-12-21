@@ -439,7 +439,7 @@ mod tests {
 
     #[test]
     fn names_drop_the_content_hash_only() {
-        assert_eq!(wasm_name("solidcraft-web-8939e1fc068a0728"), "tanit-web");
+        assert_eq!(wasm_name("tanit-web-8939e1fc068a0728"), "tanit-web");
         assert_eq!(wasm_name("tanit-web"), "tanit-web");
         assert_eq!(crate_of("_ZN9solidcore3ops6fillet17h0123E"), "solidcore");
         assert_eq!(crate_of("&mut dyn egui::Widget"), "egui");

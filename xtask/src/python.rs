@@ -517,15 +517,15 @@ pub fn wheel_entries(root: &Path, version: &str, platform: &str, cli: Option<(&s
     if let Some((name, bytes)) = cli {
         files.push((format!("solidcraft/bin/{name}"), bytes, true));
     }
-    let info = format!("solidcraft-{version}.dist-info");
+    let info = format!("tanit-{version}.dist-info");
     let mut licences = vec!["LICENSE-MIT", "LICENSE-APACHE", "NOTICE"];
     if binary {
         licences.push("THIRD-PARTY-LICENSES.txt"); // the binary carries third-party code
     }
     let readme = std::fs::read_to_string(root.join("python/README.md")).map_err(|e| format!("python wheel: python/README.md: {e}"))?;
     let mut metadata = format!(
-        "Metadata-Version: 2.4\nName: solidcraft\nVersion: {version}\nSummary: Drive SolidCraft, the parametric CAD app, from Python: every command and MCP tool, typed.\n\
-         License-Expression: MIT OR Apache-2.0\nRequires-Python: >=3.10\nProject-URL: Source, https://github.com/tangency-labs/solidcraft\n"
+        "Metadata-Version: 2.4\nName: tanit\nVersion: {version}\nSummary: Drive SolidCraft, the parametric CAD app, from Python: every command and MCP tool, typed.\n\
+         License-Expression: MIT OR Apache-2.0\nRequires-Python: >=3.10\nProject-URL: Source, https://github.com/Tanit-Engineering/TANIT\n"
     );
     for l in &licences {
         metadata += &format!("License-File: {l}\n");
@@ -588,7 +588,7 @@ fn wheel(root: &Path, args: &[&str]) -> Result<(), String> {
     };
     let files = wheel_entries(root, &version, &platform, binary)?;
     std::fs::create_dir_all(&out).map_err(|e| format!("python wheel: {}: {e}", out.display()))?;
-    let path = out.join(format!("solidcraft-{version}-py3-none-{platform}.whl"));
+    let path = out.join(format!("TANIT-{version}-py3-none-{platform}.whl"));
     let file = std::fs::File::create(&path).map_err(|e| format!("python wheel: {}: {e}", path.display()))?;
     let mut zip = zip::ZipWriter::new(file);
     for (name, bytes, exec) in &files {

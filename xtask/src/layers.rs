@@ -1129,8 +1129,8 @@ mod tests {
         drop(scratch);
         let found = result.unwrap();
         assert_eq!(found.len(), 2, "{found:?}");
-        assert!(found.iter().any(|e| e.contains("solidcraft-ui-intent") && e.contains("`bevy_ecs`")));
-        assert!(found.iter().any(|e| e.contains("solidcraft-color") && e.contains("`wgpu`")));
+        assert!(found.iter().any(|e| e.contains("tanit-ui-intent") && e.contains("`bevy_ecs`")));
+        assert!(found.iter().any(|e| e.contains("tanit-color") && e.contains("`wgpu`")));
     }
 
     #[test]

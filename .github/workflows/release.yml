@@ -1,348 +1,232 @@
-name: Build, Package and Release TANIT
+# Release: push a tag (vAlpha1.0, vAlpha1.5, ...) to publish. "Run workflow" builds and checks
+# everything but publishes nothing. The file list lives in .github/scripts/release/release_files.py.
+name: Release
 
 on:
-  release:
-    types: [published, created, edited]
+  push:
+    tags: ["v*"]
   workflow_dispatch:
-    inputs:
-      draft:
-        description: 'Create as draft'
-        required: false
-        default: true
-        type: boolean
 
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   prepare:
-    name: Determine Version & Stability
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     outputs:
-      version: ${{ steps.ver.outputs.version }}
-      tag: ${{ steps.ver.outputs.tag }}
-      is_stable: ${{ steps.ver.outputs.is_stable }}
-      prerelease: ${{ steps.ver.outputs.prerelease }}
-      status_label: ${{ steps.ver.outputs.status_label }}
+      tag: ${{ steps.v.outputs.tag }}
+      x: ${{ steps.v.outputs.asset_version }}
+      cargo: ${{ steps.v.outputs.cargo_version }}
+      numeric: ${{ steps.v.outputs.numeric_version }}
+      stable: ${{ steps.v.outputs.stable }}
+      label: ${{ steps.v.outputs.status_label }}
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
+      - uses: actions/checkout@v7
+      - id: v # fails here if the tag and the Cargo.toml version disagree
+        env:
+          TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+        run: python3 .github/scripts/release/version.py ${TAG:+"$TAG"} --github-output "$GITHUB_OUTPUT"
 
-      - name: Determine Version & Stability Classification
-        id: ver
-        shell: bash
-        run: |
-          set -euo pipefail
-          RAW_TAG="${{ github.event.release.tag_name || github.ref_name }}"
-          CARGO_VERSION="$(awk '/^\[workspace.package\]/ { in_pkg=1; next } in_pkg && $1=="version" { gsub(/[" ]/, "", $3); print $3; exit }' Cargo.toml)"
-
-          if [[ "$RAW_TAG" =~ ^v?(Alpha|Bravo|Charlie|Delta|Echo|Foxtrot|Golf|Hotel|India|Juliett|Kilo|Lima|Mike|November|Oscar|Papa|Quebec|Romeo|Sierra|Tango|Uniform|Victor|Whiskey|Xray|Yankee|Zulu)[0-9]+(\.[0-9]+)+$ ]]; then
-            TAG_NAME="${RAW_TAG}"
-            VERSION="${RAW_TAG#v}"
-          elif [[ -n "$CARGO_VERSION" ]]; then
-            if [[ "$CARGO_VERSION" =~ ^([0-9]+(\.[0-9]+)*)-([a-zA-Z]+)$ ]]; then
-              ITER="${BASH_REMATCH[1]}"
-              CODE="${BASH_REMATCH[3]}"
-              CODE_CAP="$(tr '[:lower:]' '[:upper:]' <<<"${CODE:0:1}")${CODE:1}"
-              TAG_NAME="v${CODE_CAP}${ITER}"
-            else
-              TAG_NAME="v${CARGO_VERSION}"
-            fi
-            VERSION="${CARGO_VERSION}"
-          else
-            TAG_NAME="vAlpha1.0"
-            VERSION="1.0.0-alpha"
-          fi
-
-          if [[ "$VERSION" =~ (Alpha|Bravo|Charlie|Delta|Echo|Foxtrot|Golf|Hotel|India|Juliett|Kilo|Lima|Mike|November|Oscar|Papa|Quebec|Romeo|Sierra|Tango|Uniform|Victor|Whiskey|Xray|Yankee|Zulu)1\.0$ ]] || [[ "$TAG_NAME" =~ 1\.0$ ]]; then
-            IS_STABLE="true"
-            PRERELEASE="false"
-            STATUS_LABEL="STABLE"
-          else
-            IS_STABLE="false"
-            PRERELEASE="true"
-            STATUS_LABEL="UNSTABLE — NOT FOR PRODUCTION"
-          fi
-
-          echo "version=$VERSION" >> $GITHUB_OUTPUT
-          echo "tag=$TAG_NAME" >> $GITHUB_OUTPUT
-          echo "is_stable=$IS_STABLE" >> $GITHUB_OUTPUT
-          echo "prerelease=$PRERELEASE" >> $GITHUB_OUTPUT
-          echo "status_label=$STATUS_LABEL" >> $GITHUB_OUTPUT
-          echo "Resolved Version: $VERSION, Tag: $TAG_NAME, Stability: $STATUS_LABEL"
-
-  build:
-    name: Build (${{ matrix.platform.name }})
+  linux:
     needs: prepare
-    runs-on: ${{ matrix.platform.os }}
+    name: Linux ${{ matrix.arch }}
     strategy:
       fail-fast: false
       matrix:
-        platform:
-          - name: Linux x86_64
-            os: ubuntu-latest
-            script: packaging/linux/package.sh
-            arch: x86_64
-            formats: "appimage deb rpm tar flatpak snap pkg"
-          - name: Linux ARM64
-            os: ubuntu-latest
-            script: packaging/linux/package.sh
-            arch: aarch64
-            formats: "appimage deb rpm tar flatpak snap"
-          - name: Linux ARMv7
-            os: ubuntu-latest
-            script: packaging/linux/package.sh
-            arch: armv7
-            formats: "deb tar"
-          - name: Windows x64
-            os: windows-latest
-            script: packaging/windows/package.ps1
-            arch: x64
-          - name: Windows x86
-            os: windows-latest
-            script: packaging/windows/package.ps1
-            arch: x86
-          - name: Windows ARM64
-            os: windows-latest
-            script: packaging/windows/package.ps1
-            arch: arm64
-          - name: macOS Universal
-            os: macos-latest
-            script: packaging/macos/package.sh
-            arch: universal
-          - name: macOS Apple Silicon
-            os: macos-latest
-            script: packaging/macos/package.sh
-            arch: aarch64
-          - name: macOS Intel
-            os: macos-latest
-            script: packaging/macos/package.sh
-            arch: x86_64
-          - name: FreeBSD x86_64
-            os: ubuntu-latest
-            script: packaging/freebsd/package.sh
-            arch: x86_64
-          - name: Web Assembly
-            os: ubuntu-latest
-            script: packaging/web/package.sh
-            arch: wasm32
-          - name: Python Wheels
-            os: ubuntu-latest
-            script: packaging/python/wheels.sh
-            arch: any
-
+        include:
+          - { arch: x86_64, runner: ubuntu-24.04, nfpm: x86_64 }
+          - { arch: aarch64, runner: ubuntu-24.04-arm, nfpm: arm64 }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 240
+    env:
+      TANIT_VERSION: ${{ needs.prepare.outputs.cargo }}
+      VERSION: ${{ needs.prepare.outputs.cargo }}
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Install Rust Toolchain
-        uses: dtolnay/rust-toolchain@stable
-
-      - name: Add Rust Cross Targets
-        shell: bash
+      - uses: actions/checkout@v7
+      - name: Install system packages
         run: |
-          if [[ "${{ runner.os }}" == "Linux" ]]; then
-            rustup target add aarch64-unknown-linux-gnu armv7-unknown-linux-gnueabihf riscv64gc-unknown-linux-gnu || true
-          elif [[ "${{ runner.os }}" == "Windows" ]]; then
-            rustup target add x86_64-pc-windows-msvc i686-pc-windows-msvc aarch64-pc-windows-msvc || true
-          elif [[ "${{ runner.os }}" == "macOS" ]]; then
-            rustup target add aarch64-apple-darwin x86_64-apple-darwin || true
-          fi
-
-      - name: Rust Cache
-        uses: Swatinem/rust-cache@v2
-
-      - name: Install Linux Dependencies & Cross Compilers
-        if: runner.os == 'Linux' && matrix.platform.arch != 'wasm32'
-        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
           sudo apt-get update
-          sudo apt-get install -y \
-            build-essential pkg-config \
-            gcc-aarch64-linux-gnu g++-aarch64-linux-gnu \
-            gcc-arm-linux-gnueabihf g++-arm-linux-gnueabihf \
-            libxkbcommon-dev libwayland-dev \
-            libxkbcommon-x11-0 libasound2-dev \
-            libudev-dev libgtk-3-dev libssl-dev \
-            desktop-file-utils appstream zsync file zip unzip zstd
-          curl -sfL https://raw.githubusercontent.com/goreleaser/nfpm/main/scripts/entrypoint.sh | sh -s -- -b /usr/local/bin || true
-
-      - name: Install Windows Tools (WiX & NSIS)
-        if: runner.os == 'Windows'
+          sudo apt-get install -y build-essential pkg-config libxkbcommon-dev libwayland-dev libxkbcommon-x11-0 \
+            libasound2-dev libudev-dev libgtk-3-dev libssl-dev desktop-file-utils appstream zsync file zip unzip zstd \
+            flatpak flatpak-builder librsvg2-common
+          curl -sSfL "https://github.com/goreleaser/nfpm/releases/download/v2.49.2/nfpm_2.49.2_Linux_${{ matrix.nfpm }}.tar.gz" | sudo tar xz -C /usr/local/bin nfpm
+      - name: Set up Flatpak and Snap builders
         run: |
-          dotnet tool install --global wix --version 5.0.2 || true
-          wix extension add -g WixToolset.UI.wixext/5.0.2 WixToolset.Util.wixext/5.0.2 || true
-          choco install nsis -y --no-progress || true
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          sudo snap install snapcraft --classic
+          sudo snap install lxd || sudo snap refresh lxd
+          sudo lxd init --auto
+          sudo chmod 666 /var/snap/lxd/common/lxd/unix.socket
+          sudo iptables -P FORWARD ACCEPT
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: bash packaging/linux/package.sh --formats "tar deb rpm pkg flatpak snap appimage"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: files-linux-${{ matrix.arch }}
+          path: dist/release/*
+          if-no-files-found: error
+          overwrite: true
 
-      - name: Install Web Tools
-        if: matrix.platform.arch == 'wasm32'
-        uses: taiki-e/install-action@v2
+  windows:
+    needs: prepare
+    name: Windows ${{ matrix.arch }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: x64, target: x86_64-pc-windows-msvc }
+          - { arch: x86, target: i686-pc-windows-msvc }
+          - { arch: arm64, target: aarch64-pc-windows-msvc }
+    runs-on: windows-2025
+    timeout-minutes: 240
+    env:
+      TANIT_VERSION: ${{ needs.prepare.outputs.cargo }}
+      VERSION: ${{ needs.prepare.outputs.cargo }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install
+      - run: rustup target add ${{ matrix.target }}
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: dotnet tool install --global wix --version 5.0.2
+      - run: wix extension add -g WixToolset.UI.wixext/5.0.2 WixToolset.Util.wixext/5.0.2
+      - run: pwsh -File packaging/windows/package.ps1 -Arch ${{ matrix.arch }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: files-windows-${{ matrix.arch }}
+          path: dist/release/*
+          if-no-files-found: error
+          overwrite: true
+
+  macos:
+    needs: prepare
+    name: macOS (all three)
+    runs-on: macos-15
+    timeout-minutes: 300
+    env:
+      TANIT_VERSION: ${{ needs.prepare.outputs.cargo }}
+      VERSION: ${{ needs.prepare.outputs.cargo }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install
+      - run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: Build both architectures once, package three ways
+        run: |
+          bash packaging/macos/package.sh --arch universal
+          bash packaging/macos/package.sh --arch aarch64 --skip-build
+          bash packaging/macos/package.sh --arch x86_64 --skip-build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: files-macos
+          path: dist/release/*
+          if-no-files-found: error
+          overwrite: true
+
+  freebsd:
+    needs: prepare
+    name: FreeBSD x86_64
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    env:
+      TANIT_VERSION: ${{ needs.prepare.outputs.cargo }}
+      VERSION: ${{ needs.prepare.outputs.cargo }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: vmactions/freebsd-vm@ce0e1b31d546d0c27ad43c9ec18f10bca2487915 # v1.6.1
+        with:
+          usesh: true
+          mem: 12288
+          envs: "TANIT_VERSION VERSION"
+          prepare: pkg install -y bash curl git pkgconf
+          run: |
+            curl -sSfL https://sh.rustup.rs | sh -s -- -y --default-toolchain none
+            . "$HOME/.cargo/env"
+            rustup toolchain install
+            bash packaging/freebsd/package.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: files-freebsd
+          path: dist/release/*
+          if-no-files-found: error
+          overwrite: true
+
+  web-and-python:
+    needs: prepare
+    name: Web zip and Python wheel
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      TANIT_VERSION: ${{ needs.prepare.outputs.cargo }}
+      VERSION: ${{ needs.prepare.outputs.cargo }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - uses: taiki-e/install-action@8ec25d6ca4de8cb6c8261af8377a9b9bab4fa112 # v2.91.5
         with:
           tool: trunk,wasm-bindgen-cli,wasm-opt
-
-      - name: Build and Package (${{ matrix.platform.name }})
-        env:
-          TANIT_VERSION: ${{ needs.prepare.outputs.version }}
-          VERSION: ${{ needs.prepare.outputs.version }}
-          FORMATS: ${{ matrix.platform.formats }}
-        shell: bash
+      - run: bash packaging/web/package.sh
+      - name: Python wheel
         run: |
-          mkdir -p dist/release
-          echo "Running packaging script: ${{ matrix.platform.script }}"
-          if [[ "${{ matrix.platform.script }}" == *.ps1 ]]; then
-            pwsh -File "${{ matrix.platform.script }}" -Arch ${{ matrix.platform.arch }}
-          else
-            CROSS_ARCH="${{ matrix.platform.arch }}" bash "${{ matrix.platform.script }}"
-          fi
-          ls -lh dist/release
-
-      - name: Upload Artifacts
-        uses: actions/upload-artifact@v4
+          cargo xtask python --release "$VERSION"
+          cargo xtask python wheel --platform any --version "${{ needs.prepare.outputs.numeric }}" --out dist/release
+      - uses: actions/upload-artifact@v7
         with:
-          name: release-artifacts-${{ matrix.platform.arch }}-${{ matrix.platform.os }}
+          name: files-web-python
           path: |
-            dist/release/*
-          if-no-files-found: warn
-
-  completeness-gate:
-    name: Release Completeness & Integrity Gate
-    needs: [prepare, build]
-    if: always()
-    runs-on: ubuntu-latest
-    outputs:
-      gate_passed: ${{ steps.gate.outputs.gate_passed }}
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Download All Artifacts
-        uses: actions/download-artifact@v4
-        with:
-          path: downloaded_artifacts
-
-      - name: Validate Artifact Matrix & Generate Manifest
-        id: gate
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p release_assets
-          find downloaded_artifacts -type f -exec cp {} release_assets/ \;
-          cd release_assets
-          ls -la
-
-          if [ -z "$(ls -A .)" ]; then
-            echo "::error::No release artifacts found!"
-            echo "gate_passed=false" >> $GITHUB_OUTPUT
-            exit 1
-          fi
-
-          sha256sum * > SHA256SUMS.txt
-          cat SHA256SUMS.txt
-
-          # Check empty or zero-byte files
-          for f in *; do
-            if [ ! -s "$f" ]; then
-              echo "::error::Empty artifact detected: $f"
-              exit 1
-            fi
-          done
-
-          IS_STABLE="${{ needs.prepare.outputs.is_stable }}"
-          HAS_LINUX_X64=false
-          HAS_WIN_X64=false
-          HAS_MAC=false
-
-          for f in *; do
-            if [[ "$f" == *"linux-x86_64"* ]] || [[ "$f" == *"linux-amd64"* ]]; then HAS_LINUX_X64=true; fi
-            if [[ "$f" == *"windows-x64"* ]] || [[ "$f" == *"windows-x86_64"* ]]; then HAS_WIN_X64=true; fi
-            if [[ "$f" == *"macos"* ]]; then HAS_MAC=true; fi
-          done
-
-          GATE_PASSED="true"
-          if [[ "$IS_STABLE" == "true" ]]; then
-            if [[ "$HAS_LINUX_X64" != "true" ]] || [[ "$HAS_WIN_X64" != "true" ]] || [[ "$HAS_MAC" != "true" ]]; then
-              echo "::error::STABLE Release completeness check FAILED! Missing core platform artifacts."
-              GATE_PASSED="false"
-            fi
-          fi
-
-          echo "gate_passed=$GATE_PASSED" >> $GITHUB_OUTPUT
-
-          # Build manifest.json
-          cat << EOF > manifest.json
-          {
-            "version": "${{ needs.prepare.outputs.version }}",
-            "tag": "${{ needs.prepare.outputs.tag }}",
-            "is_stable": ${{ needs.prepare.outputs.is_stable }},
-            "status_label": "${{ needs.prepare.outputs.status_label }}",
-            "completeness_gate_passed": $GATE_PASSED,
-            "generated_at": "$(date -u +"%Y-%m-%dT%H:%M:%SZ")"
-          }
-          EOF
-
-          # Build release report
-          cat << EOF > ../release_report.md
-          ## TANIT Release ${{ needs.prepare.outputs.version }}
-
-          Classification: **${{ needs.prepare.outputs.status_label }}**
-          Completeness Gate Status: **$GATE_PASSED**
-
-          ### Artifacts & Checksums
-          EOF
-          while read -r line; do
-            echo "- \`$line\`" >> ../release_report.md
-          done < SHA256SUMS.txt
-
-          if [[ "$GATE_PASSED" != "true" ]]; then
-            echo "::error::Completeness gate failed validation!"
-            exit 1
-          fi
+            dist/release/*.zip
+            dist/release/*.whl
+          if-no-files-found: error
+          overwrite: true
 
   publish:
-    name: Publish Release
-    needs: [prepare, completeness-gate]
-    if: needs.completeness-gate.result == 'success'
-    runs-on: ubuntu-latest
+    needs: [prepare, linux, windows, macos, freebsd, web-and-python] # any failure: nothing is published
+    name: Verify and publish
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ needs.prepare.outputs.tag }}
+      X: ${{ needs.prepare.outputs.x }}
+      CARGO_VERSION: ${{ needs.prepare.outputs.cargo }}
+      NUMERIC: ${{ needs.prepare.outputs.numeric }}
+      STABLE: ${{ needs.prepare.outputs.stable }}
+      LABEL: ${{ needs.prepare.outputs.label }}
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Download All Artifacts
-        uses: actions/download-artifact@v4
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         with:
-          path: downloaded_artifacts
-
-      - name: Consolidate Release Assets
-        shell: bash
-        run: |
-          mkdir -p release_assets
-          find downloaded_artifacts -type f -exec cp {} release_assets/ \;
-          cd release_assets
-          sha256sum * > SHA256SUMS.txt
-
-      - name: Create & Publish GitHub Release
-        uses: softprops/action-gh-release@v2
+          pattern: files-*
+          path: raw
+          merge-multiple: true
+      - name: Rename, checksum and require every file
+        run: python3 .github/scripts/release/release_files.py assemble "$TAG" "$NUMERIC" "$CARGO_VERSION" raw out
+      - uses: actions/upload-artifact@v7
+        if: github.event_name == 'workflow_dispatch'
         with:
-          tag_name: ${{ needs.prepare.outputs.tag }}
-          name: TANIT Release ${{ needs.prepare.outputs.version }} (${{ needs.prepare.outputs.status_label }})
-          body_path: release_report.md
-          files: |
-            release_assets/*
-          prerelease: ${{ needs.prepare.outputs.prerelease == 'true' }}
-          draft: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.draft == 'true' || false }}
-          generate_release_notes: true
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Update Latest Stable Pointer (Stable Releases Only)
-        if: needs.prepare.outputs.is_stable == 'true' && needs.completeness-gate.result == 'success'
-        shell: bash
+          name: release-files
+          path: out/*
+          overwrite: true
+      - name: Publish the GitHub release
+        if: github.ref_type == 'tag'
         run: |
-          echo "Stable release published successfully. Updating stable reference pointer."
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          flags=(--verify-tag --generate-notes --title "TANIT $X ($LABEL)")
+          if [ "$STABLE" != true ]; then
+            flags+=(--prerelease --latest=false --notes "NOT FOR PRODUCTION USE. Experimental software: expect bugs, crashes and breaking changes.")
+          fi
+          gh release create "$TAG" out/* "${flags[@]}" # fails if the release exists: nothing is overwritten
+      - name: Move the "stable" tag
+        if: github.ref_type == 'tag' && needs.prepare.outputs.stable == 'true'
+        run: |
           git tag -f stable
-          git push origin stable --force || echo "Warning: Could not update remote stable tag"
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          git push -f origin refs/tags/stable

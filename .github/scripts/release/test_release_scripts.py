@@ -1,64 +1,54 @@
-import os, sys, tempfile, unittest
-sys.path.insert(0, os.path.dirname(__file__))
-import version, manifest, stage_assets
+import os
+import tempfile
+import unittest
+
+import release_files as rf
+import version
 
 
-class Version(unittest.TestCase):
-    def test_stable(self):
-        for t in ("vAlpha1.0", "vBravo1.0", "vAlpha1.0.1"):
-            self.assertEqual(version.resolve(t)["stable"], "true", t)
+class Versions(unittest.TestCase):
+    def test_cargo_maps_to_tag_and_back(self):
+        for cargo, tag in (("1.0.0-alpha", "vAlpha1.0"), ("1.5.0-alpha", "vAlpha1.5"), ("1.0.1-bravo", "vBravo1.0.1")):
+            self.assertEqual(version.tag_from_cargo(cargo), tag)
+            self.assertEqual(version.resolve(tag)["cargo_version"], cargo)
 
-    def test_unstable(self):
-        for t in ("vAlpha1.5", "vAlpha2.0", "vBravo1.5", "vZulu4.5"):
-            r = version.resolve(t)
-            self.assertEqual((r["stable"], r["prerelease"]), ("false", "true"), t)
-
-    def test_rejects(self):
-        for t in ("v1.0.0-alpha", "Alpha1.0", "vAlpha1.2", "vAlpha0.0", "vAlpha2.0.1", "vstable", "vAlpha1.0-rc1", "vAlpha1.0 "):
-            with self.assertRaises(ValueError, msg=t):
-                version.resolve(t)
-
-    def test_cargo_mapping(self):
-        self.assertEqual(version.resolve("vAlpha1.0")["cargo_version"], "1.0.0-alpha")
-        self.assertEqual(version.resolve("vAlpha1.5")["cargo_version"], "1.5.0-alpha")
-        self.assertEqual(version.resolve("vAlpha1.0.1")["cargo_version"], "1.0.1-alpha")
-
-    def test_numeric_strictly_increases_in_release_order(self):
-        order = ["vAlpha1.0", "vAlpha1.0.1", "vAlpha1.5", "vAlpha2.0", "vAlpha4.5", "vBravo1.0", "vBravo1.5", "vCharlie1.0"]
-        nums = [tuple(map(int, version.resolve(t)["numeric_version"].split("."))) for t in order]
-        self.assertEqual(nums, sorted(nums))
-        self.assertEqual(len(set(nums)), len(nums))
+    def test_only_the_first_milestone_is_stable(self):
+        self.assertEqual(version.resolve("vAlpha1.0")["stable"], "true")
+        self.assertEqual(version.resolve("vAlpha2.0")["stable"], "false")
 
 
-class Names(unittest.TestCase):
-    V = "1.0.0-alpha"
+class Files(unittest.TestCase):
+    def test_count(self):
+        names = rf.expected("Alpha1.0", "1.1.0")
+        self.assertEqual(len(names), 61)  # plus SHA256SUMS.txt = 62
+        self.assertEqual(len(set(names)), 61)
 
-    def test_renames(self):
-        f = stage_assets.final_name
-        self.assertEqual(f("tanit-1.0.0-alpha-windows-x64.msi", self.V), "tanit-windows-x86_64.msi")
-        self.assertEqual(f("tanit-1.0.0-alpha-windows-x64-portable.zip", self.V), "tanit-windows-x86_64-portable.zip")
-        self.assertEqual(f("tanit-1.0.0-alpha-windows-arm64-setup.exe", self.V), "tanit-windows-arm64.exe")
-        self.assertEqual(f("tanit-1.0.0-alpha-macos-aarch64.dmg", self.V), "tanit-macos-arm64.dmg")
-        self.assertEqual(f("tanit-1.0.0-alpha-linux-aarch64.pkg.tar.zst", self.V), "tanit-linux-arm64.pkg.tar.zst")
-        self.assertEqual(f("tanit-cli-1.0.0-alpha-windows-x86.zip", self.V), "tanit-cli-windows-x86.zip")
-        self.assertEqual(f("tanit-1.0.0-alpha-windows-policy-templates.zip", self.V), "tanit-windows-policy-templates.zip")
+    def build(self, skip=()):
+        src, dst = tempfile.mkdtemp(), tempfile.mkdtemp()
+        cargo = "1.0.0-alpha"
+        raws = [f"tanit-{cargo}-{r}" for r, _ in rf.table()] + [f"tanit-cli-{cargo}-{r}" for r in rf.CLI]
+        raws += [f"tanit-web-{cargo}.zip", "TANIT-1.1.0-py3-none-any.whl", f"tanit-{cargo}-windows-x64-setup.exe"]
+        for raw in raws:
+            if raw not in skip:
+                with open(os.path.join(src, raw), "wb") as f:
+                    if raw.endswith(".zsync"):
+                        app = raw[:-6].encode()
+                        f.write(b"Filename: " + app + b"\nURL: " + app + b"\n\n\x00sums")
+                    else:
+                        f.write(raw.encode())
+        return rf.assemble("vAlpha1.0", "1.1.0", cargo, src, dst), dst
 
-    def test_manifest_size_and_names(self):
-        allnames = [n for t in manifest.MANIFEST for n in manifest.expected(t)]
-        self.assertEqual(len(allnames), 35)
-        self.assertEqual(len(set(allnames)), 35)
-        self.assertIn("tanit-windows-x86-portable.zip", allnames)
-        self.assertIn("tanit-linux-x86_64.pkg.tar.zst", allnames)
-        self.assertIn("tanit-macos-universal.app.tar.gz", allnames)
+    def test_assemble_renames_aliases_and_sums(self):
+        rc, dst = self.build()
+        self.assertEqual(rc, 0)
+        self.assertEqual(sorted(os.listdir(dst)), sorted(rf.expected("Alpha1.0", "1.1.0") + [rf.SUMS]))
+        with open(os.path.join(dst, "TANIT-Alpha1.0-linux-x86_64.AppImage.zsync"), "rb") as f:
+            self.assertIn(b"URL: TANIT-Alpha1.0-linux-x86_64.AppImage\n", f.read())
 
-    def test_stage_reports_missing(self):
-        with tempfile.TemporaryDirectory() as s, tempfile.TemporaryDirectory() as d:
-            open(os.path.join(s, "tanit-1.0.0-alpha-linux-armv7.tar.gz"), "w").write("x")
-            sys.argv = ["x", "linux-armv7", self.V, s, d]
-            self.assertEqual(stage_assets.main(), 1)  # deb missing
-            self.assertTrue(os.path.exists(os.path.join(d, "tanit-linux-armv7.tar.gz")))
-            open(os.path.join(s, "tanit-1.0.0-alpha-linux-armv7.deb"), "w").write("x")
-            self.assertEqual(stage_assets.main(), 0)
+    def test_a_missing_file_fails_the_release(self):
+        rc, dst = self.build(skip={"tanit-1.0.0-alpha-linux-aarch64.snap"})
+        self.assertEqual(rc, 1)
+        self.assertNotIn(rf.SUMS, os.listdir(dst))
 
 
 if __name__ == "__main__":

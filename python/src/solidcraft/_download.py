@@ -19,6 +19,7 @@ from __future__ import annotations
 import hashlib
 import os
 import platform
+import re
 import shutil
 import sys
 import sysconfig
@@ -29,8 +30,8 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
-REPO = "tangency-labs/solidcraft"
-EXE = "solidcraft-cli.exe" if os.name == "nt" else "solidcraft-cli"
+REPO = "Tanit-Engineering/TANIT"
+EXE = "tanit-cli.exe" if os.name == "nt" else "tanit-cli"
 HINT = "install SolidCraft from solidcraft.io or set SOLIDCRAFT_CLI to the path of solidcraft-cli"
 
 
@@ -54,23 +55,33 @@ def disabled() -> bool:
     return os.environ.get("SOLIDCRAFT_NO_DOWNLOAD", "").strip().lower() in ("1", "true", "yes")
 
 
+def asset_version(version: str) -> str:
+    """``1.0.0-alpha`` (Cargo) as release tags and file names spell it: ``Alpha1.0``."""
+    m = re.fullmatch(r"(\d+)\.(\d+)\.(\d+)-([a-z]+)", version)
+    if not m:
+        return version
+    n, half, patch, generation = m.groups()
+    return f"{generation.capitalize()}{n}.{half}" + (f".{patch}" if patch != "0" else "")
+
+
 def asset_names(version: str) -> list[str]:
     """This platform's archives holding ``solidcraft-cli`` in the release, best first: the CLI on its
     own, then the whole package (releases before 0.52 have only that). Empty when there is none."""
+    version = asset_version(version)
     machine = platform.machine().lower()
     if sys.platform.startswith("linux"):
         if platform.libc_ver()[0] != "glibc":
             return []  # the released binary needs glibc (musl has none)
         arch = {"x86_64": "x86_64", "amd64": "x86_64", "aarch64": "aarch64", "arm64": "aarch64"}.get(machine)
-        return [f"solidcraft-cli-{version}-linux-{arch}.tar.gz", f"solidcraft-{version}-linux-{arch}.tar.gz"] if arch else []
+        return [f"TANIT-cli-{version}-linux-{arch}.tar.gz", f"TANIT-{version}-linux-{arch}.tar.gz"] if arch else []
     if sys.platform == "darwin":
         arch = {"x86_64": "x86_64", "arm64": "aarch64"}.get(machine)
-        return [f"solidcraft-cli-{version}-macos-{arch}.zip"] if arch else []
+        return [f"TANIT-cli-{version}-macos-{arch}.zip"] if arch else []
     if sys.platform == "win32":
         arch = {"win-amd64": "x64", "win32": "x86", "win-arm64": "arm64"}.get(sysconfig.get_platform())
-        return [f"solidcraft-cli-{version}-windows-{arch}.zip", f"solidcraft-{version}-windows-{arch}-portable.zip"] if arch else []
+        return [f"TANIT-cli-{version}-windows-{arch}.zip", f"TANIT-{version}-windows-{arch}-portable.zip"] if arch else []
     if sys.platform.startswith("freebsd") and machine in ("amd64", "x86_64"):
-        return [f"solidcraft-cli-{version}-freebsd-x86_64.tar.gz", f"solidcraft-{version}-freebsd-x86_64.tar.gz"]
+        return [f"TANIT-cli-{version}-freebsd-x86_64.tar.gz", f"TANIT-{version}-freebsd-x86_64.tar.gz"]
     return []
 
 
@@ -101,7 +112,7 @@ def cached(version: str) -> str | None:
 
 def release_url(version: str) -> str:
     override = os.environ.get("SOLIDCRAFT_DOWNLOAD_URL", "").strip()
-    return override.rstrip("/") if override else f"https://github.com/{REPO}/releases/download/v{version}"
+    return override.rstrip("/") if override else f"https://github.com/{REPO}/releases/download/v{asset_version(version)}"
 
 
 def _open(url: str):

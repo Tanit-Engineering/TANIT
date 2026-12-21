@@ -4,7 +4,7 @@
 name: tanit
 arch: ${NFPM_ARCH}
 platform: linux
-version: ${PKG_VERSION}
+version: ${VERSION}
 # semver: 0.2.0-rc.1 becomes 0.2.0~rc.1 in deb/rpm, so pre-releases sort before the release.
 version_schema: semver
 release: 1
@@ -51,7 +51,7 @@ overrides:
       - libxcursor
       - libxi
       - vulkan-icd-loader
-    optdepends:
+    recommends:
       - "vulkan-driver: GPU rendering"
       - "xdg-desktop-portal: file dialogs"
   rpm:

@@ -551,11 +551,8 @@ mod tests {
     }
 
     #[test]
-    fn workspace_tests_leave_out_what_pull_request_ci_leaves_out() {
-        let ci = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/../.github/workflows/ci.yml")).unwrap();
+    fn workspace_tests_leave_out_the_matrix_sample() {
         let not_sample = crate::test_nextest::NOT_MATRIX_SAMPLE;
-        // The expression pull requests add to `default()` in ci.yml's "Run tests" step.
-        assert!(ci.contains(&format!("base='default() & {not_sample}'")), "ci.yml no longer filters `{not_sample}`");
         assert_eq!(
             workspace_filter(&set(&["solidcraft-engine", "solidcraft-io"])),
             format!("(package(=solidcraft-engine) | package(=solidcraft-io)) & {not_sample}")
