@@ -63,6 +63,11 @@ pub use design::has_design_provenance;
 pub fn is_legacy_sc_path(path: &str) -> bool {
     std::path::Path::new(path).extension().and_then(|e| e.to_str()).is_some_and(|e| e.eq_ignore_ascii_case("sc"))
 }
+
+/// Is this a `.tn` design file path (case-insensitive)?
+pub fn is_tn_path(path: &str) -> bool {
+    std::path::Path::new(path).extension().and_then(|e| e.to_str()).is_some_and(|e| e.eq_ignore_ascii_case(DESIGN_EXT))
+}
 pub use design::has_form_recovery_draft;
 pub use design::inspect_design_links_and_content_sha256;
 pub use design::is_design_container;
@@ -374,8 +379,8 @@ pub const ASSEMBLY_EXT: &str = "scasm";
 /// (docs/compatibility.md): such files still open everywhere a design opens, and Save keeps
 /// writing an opened file under its own name; new designs are saved as [`DESIGN_EXT`].
 pub const LEGACY_DESIGN_EXTS: [&str; 2] = ["sc", "solidcraft"];
-/// The extensions a design is saved as today, the default first: what Save As offers.
-pub const SAVED_DESIGN_EXTS: [&str; 3] = [DESIGN_EXT, PART_EXT, ASSEMBLY_EXT];
+/// The extensions a design is saved as today, the default first: exclusively `.tn`.
+pub const SAVED_DESIGN_EXTS: [&str; 1] = [DESIGN_EXT];
 /// Every extension a design file may have, current first.
 pub const DESIGN_EXTS: [&str; 5] = [DESIGN_EXT, PART_EXT, ASSEMBLY_EXT, LEGACY_DESIGN_EXTS[0], LEGACY_DESIGN_EXTS[1]];
 

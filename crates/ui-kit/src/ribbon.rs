@@ -562,7 +562,7 @@ pub fn show(ui: &mut egui::Ui, row: &Row, rect: Rect, _more_items: &mut dyn FnMu
                                 painter.rect(tile_rect, 6.0, bg_color, border_stroke, egui::StrokeKind::Inside);
 
                                 if col.kind == TileKind::Xl {
-                                    let icon_size = if is_start {
+                                    let icon_size: f32 = if is_start {
                                         46.0
                                     } else if is_key {
                                         42.0
@@ -575,15 +575,72 @@ pub fn show(ui: &mut egui::Ui, row: &Row, rect: Rect, _more_items: &mut dyn FnMu
                                         tile_rect
                                     };
 
-                                    let icon_rect =
-                                        Rect::from_center_size(pos2(main_rect.center().x, main_rect.top() + 24.0), vec2(icon_size, icon_size));
+                                    let font = if is_start { crate::type_face::semibold(11.0) } else { crate::type_face::semibold(10.0) };
+                                    let text_color = if is_disabled { t.text_dim } else { t.text };
+                                    let max_label_w = (main_rect.width() - 4.0).max(16.0);
+                                    let measure_w = |s: &str| {
+                                        let job = egui::text::LayoutJob::simple(s.to_owned(), font.clone(), text_color, f32::INFINITY);
+                                        painter.layout_job(job).size().x
+                                    };
+                                    let lines: Vec<String> = {
+                                        let normalized = tile.label.split_whitespace().collect::<Vec<_>>().join(" ");
+                                        let mut out_lines: Vec<String> = if measure_w(&normalized) <= max_label_w {
+                                            vec![normalized]
+                                        } else if let Some((first, second)) = normalized.split_once('\n') {
+                                            vec![first.trim().to_owned(), second.trim().to_owned()]
+                                        } else {
+                                            let mut end = 0;
+                                            for (at, ch) in normalized.char_indices() {
+                                                let next = at + ch.len_utf8();
+                                                let is_break = next == normalized.len() || ch.is_whitespace() || ch == '/';
+                                                if !is_break {
+                                                    continue;
+                                                }
+                                                if end > 0 && measure_w(normalized.get(..next).unwrap_or_default().trim()) > max_label_w {
+                                                    break;
+                                                }
+                                                end = next;
+                                            }
+                                            let (first, rest) = normalized.split_at(end);
+                                            let mut v = vec![first.trim().to_owned()];
+                                            if !rest.trim().is_empty() {
+                                                v.push(rest.trim().to_owned());
+                                            }
+                                            v
+                                        };
+                                        if out_lines.len() > 2 {
+                                            out_lines.truncate(2);
+                                        }
+                                        for line in &mut out_lines {
+                                            if measure_w(line) > max_label_w {
+                                                while !line.is_empty() {
+                                                    line.pop();
+                                                    let shortened = format!("{}…", line.trim_end());
+                                                    if measure_w(&shortened) <= max_label_w {
+                                                        break;
+                                                    }
+                                                }
+                                                *line = format!("{}…", line.trim_end());
+                                            }
+                                        }
+                                        out_lines
+                                    };
+                                    let two_line = lines.len() > 1;
+                                    let icon_cy = if two_line { main_rect.top() + 20.0 } else { main_rect.top() + 24.0 };
+                                    let icon_draw_size = if two_line { icon_size.min(32.0) } else { icon_size };
+                                    let icon_rect = Rect::from_center_size(pos2(main_rect.center().x, icon_cy), vec2(icon_draw_size, icon_draw_size));
                                     let icon_name = b_opt.map_or("sketch", |b| b.icon);
                                     crate::tint::icon(&painter, icon_rect, icon_name, if is_disabled { 0.35 } else { 1.0 });
 
-                                    let font = if is_start { crate::type_face::semibold(11.0) } else { crate::type_face::semibold(10.0) };
-                                    let text_color = if is_disabled { t.text_dim } else { t.text };
-                                    let label_y = main_rect.bottom() - 10.0;
-                                    text(ui, pos2(main_rect.center().x, label_y), &tile.label, font.size, text_color, true);
+                                    let mut job = egui::text::LayoutJob::simple(lines.join("\n"), font.clone(), text_color, f32::INFINITY);
+                                    job.halign = egui::Align::Center;
+                                    if two_line && let Some(section) = job.sections.first_mut() {
+                                        section.format.line_height = Some(font.size + 1.0);
+                                    }
+                                    let galley = painter.layout_job(job);
+                                    let label_cy = if two_line { main_rect.bottom() - 12.0 } else { main_rect.bottom() - 10.0 };
+                                    let origin = pos2(main_rect.center().x, label_cy - galley.size().y * 0.5);
+                                    painter.with_clip_rect(main_rect.intersect(painter.clip_rect())).galley(origin, galley, text_color);
 
                                     if has_vars {
                                         let caret_rect =

@@ -24,11 +24,6 @@ pub(super) fn entries(app: &SolveApp) -> Vec<themes::ThemeEntry> {
     themes::theme_entries(app)
 }
 
-#[cfg(test)]
-pub(super) fn switch_mode(app: &mut SolveApp, follow: bool, dark: bool) {
-    themes::switch_mode(app, follow, dark);
-}
-
 pub(super) fn choose(app: &mut SolveApp, night: bool, id: &str) {
     themes::choose(app, night, id);
 }

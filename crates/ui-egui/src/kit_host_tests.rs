@@ -4,7 +4,6 @@
 /// Primary and selected actions in TANIT's shipped themes.
 mod actions {
     use crate::ui_kit::*;
-    use tanit_ui_registry as registry;
 
     #[test]
     fn persistent_native_selected_recipe_is_opt_in_and_preserves_small_selected_controls() {

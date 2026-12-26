@@ -279,12 +279,17 @@ fn components_toggle(app: &mut SolveApp, ui: &mut egui::Ui, p: &Painter, x: f32,
     let t = Tokens::get();
     let label = only.map_or_else(|| "All components".to_string(), |c| crate::timeline_fold::name(app, c));
     let galley = p.layout_no_wrap(label, egui::FontId::proportional(t.font_label), t.text);
-    let br = Rect::from_min_size(pos2(x, r.top() + 9.0), vec2(galley.size().x + 12.0, 22.0));
+    let btn_h = (r.height() - 6.0).clamp(18.0, 24.0);
+    let br = Rect::from_min_size(pos2(x, r.center().y - btn_h * 0.5), vec2(galley.size().x + 14.0, btn_h));
     crate::scenario::publish_handle("timeline:components", br.center());
     let resp = ui.interact(br, ui.scope_id().with("tl_components"), Sense::click());
     p.rect(br, 3.0, if resp.hovered() { t.hover } else { t.timeline_item }, egui::Stroke::new(1.0, t.border), egui::StrokeKind::Inside);
     let rise = egui::galley_cap_ink_rise(p, &galley);
-    p.galley(br.left_center() + vec2(6.0, -galley.size().y * 0.5 - rise), galley, t.text);
+    p.with_clip_rect(br.shrink2(vec2(2.0, 0.0)).intersect(p.clip_rect())).galley(
+        br.left_center() + vec2(7.0, -galley.size().y * 0.5 - rise),
+        galley,
+        t.text,
+    );
     let tip = if show_all {
         "Showing every component's features. Click to show only the active or picked component's"
     } else if only.is_some() {

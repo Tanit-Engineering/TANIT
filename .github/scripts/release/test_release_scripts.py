@@ -20,8 +20,8 @@ class Versions(unittest.TestCase):
 class Files(unittest.TestCase):
     def test_count(self):
         names = rf.expected("Alpha1.0", "1.1.0")
-        self.assertEqual(len(names), 61)  # plus SHA256SUMS.txt = 62
-        self.assertEqual(len(set(names)), 61)
+        self.assertEqual(len(names), 59)  # plus SHA256SUMS.txt = 60
+        self.assertEqual(len(set(names)), 59)
 
     def build(self, skip=()):
         src, dst = tempfile.mkdtemp(), tempfile.mkdtemp()

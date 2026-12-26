@@ -17,12 +17,13 @@ concurrency:
 
 env:
   CARGO_INCREMENTAL: "0"
+  CARGO_PROFILE_CI_DEBUG: "0"
 
 jobs:
   repo-checks:
     name: Repository & Static Checks
     runs-on: ubuntu-latest
-    timeout-minutes: 200
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
@@ -46,6 +47,8 @@ jobs:
           python3 packaging/tests/flatpak_test.py
       - run: rustup toolchain install # the version pinned in rust-toolchain.toml
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          cache-on-failure: false
       - name: Codebase format and repository gates
         run: |
           cargo fmt --all --check
@@ -63,12 +66,13 @@ jobs:
           cargo xtask app-geometry
           cargo xtask maths-copies
           cargo xtask ui-text-ids
+          cargo xtask i18n --check --no-registry
           cargo xtask shared
 
   clippy:
     name: Clippy & Package Lint
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 60
     env:
       CARGO_BUILD_JOBS: "4"
     steps:
@@ -83,21 +87,49 @@ jobs:
           sudo swapon /swap2
       - run: rustup toolchain install
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          cache-on-failure: false
       - run: cargo clippy --workspace --all-targets --profile ci -- -D warnings
       - run: cargo xtask package-includes
 
   tests:
-    name: Run Tests
-    if: false # Temporarily excluded as requested
+    name: Run Tests (${{ matrix.group }})
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - group: core-engine
+            args: >-
+              --workspace
+              --exclude tanit-ui-egui
+              --exclude tanit-ui-kit
+              --exclude tanit
+              --exclude tanit-gpu
+              --exclude tanit-render
+              --exclude tanit-look
+              --exclude tanit-views
+              --exclude tanit-control-egui
+              --exclude ui-kit-gallery
+            doc_args: -p tanit-engine -p gridcraft-calc -p tanit-cli
+          - group: ui-gpu
+            args: >-
+              -p tanit-ui-egui
+              -p tanit-ui-kit
+              -p tanit
+              -p tanit-gpu
+              -p tanit-render
+              -p tanit-look
+              -p tanit-views
+              -p tanit-control-egui
+              -p ui-kit-gallery
+            doc_args: ""
     env:
       TANIT_TEST_JOBS: "4"
       CARGO_BUILD_JOBS: "4"
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
       - uses: ./.github/actions/merge-main
       - name: Free disk and add swap
         run: |
@@ -108,14 +140,26 @@ jobs:
           sudo swapon /swap2
       - run: rustup toolchain install
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          key: tests-${{ matrix.group }}
+          cache-on-failure: false
       - name: Install cargo-nextest
         uses: taiki-e/install-action@v2
         with:
           tool: cargo-nextest
       - name: Run Nextest
-        run: cargo nextest run --profile ci
+        # --profile ci selects nextest's profile; --cargo-profile ci selects Cargo's compact CI profile
+        # instead of dev (which exceeds runner disk). Grade against tests/KNOWN_FAILING_TESTS so the
+        # known solidcore failures do not turn every run red while still catching regressions.
+        run: |
+          set +e
+          cargo nextest run --profile ci --cargo-profile ci --no-fail-fast ${{ matrix.args }}
+          rc=$?
+          set -e
+          cargo xtask known-failing --junit target/nextest/ci/junit.xml --nextest-exit "$rc"
       - name: Run Doc Tests
-        run: cargo test --doc
+        if: ${{ matrix.doc_args != '' }}
+        run: cargo test --doc --profile ci ${{ matrix.doc_args }}
 
   wasm-web:
     name: WASM & Web Offline Tests
@@ -128,7 +172,7 @@ jobs:
       - uses: ./.github/actions/merge-main
       - name: Free disk and add swap
         run: |
-          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache /usr/share/swift /usr/local/share/boost /usr/local/lib/node_modules /usr/share/miniconda /usr/share/julia /usr/lib/jvm /usr/local/share/vcpkg /usr/local/share/powershell /opt/microsoft /usr/local/share/nvm
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache /usr/share/swift /usr/local/share/boost /usr/local/lib/node_modules /usr/share/miniconda /usr/share/julia /usr/lib/jvm /usr/local/share/vcpkg /usr/local/share/powershell /opt/microsoft /opt/google/chrome /usr/local/share/nvm /usr/local/share/chromium
           sudo fallocate -l 4G /swap2
           sudo chmod 600 /swap2
           sudo mkswap /swap2
@@ -136,7 +180,8 @@ jobs:
       - run: rustup toolchain install
       - run: rustup target add wasm32-unknown-unknown
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          cache-on-failure: false
       - run: cargo check --target wasm32-unknown-unknown
       - run: cargo xtask plugin-examples
       - run: cargo xtask web-offline-test
-      - run: cargo xtask i18n --check --no-registry

@@ -585,6 +585,9 @@ fn classify_save_all_tab(session: &Session, refreshing: bool, host_busy: bool, s
     if let Some(reason) = tanit_engine::save_all_skip_reason(session) {
         return Some(Err(reason));
     }
+    if session.path.as_deref().is_some_and(|p| !tanit_engine::io::is_tn_path(p)) {
+        return Some(Err("untitled"));
+    }
     if refreshing {
         return Some(Err("refreshing"));
     }

@@ -251,8 +251,15 @@ impl HistoryTransport {
         if response.hovered() {
             ui.painter().rect_filled(rect, t.radius_sm, t.hover);
         }
-        let glyph = if self == Self::Play && playing { "pause" } else { self.id() };
-        crate::icons::glyphs::transport_glyph(ui.painter(), rect.center(), glyph, t.icon);
+        let icon = match self {
+            Self::First => "timeline_first",
+            Self::Back => "timeline_back",
+            Self::Play if playing => "timeline_stop",
+            Self::Play => "timeline_play",
+            Self::Forward => "timeline_forward",
+            Self::Last => "timeline_last",
+        };
+        crate::icons::paint_icon(ui.painter(), rect.shrink(t.space_4), icon, if ui.is_enabled() { 1.0 } else { 0.5 });
         let label = self.label(playing, play);
         response.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, ui.is_enabled(), label));
         response.on_hover_cursor(egui::CursorIcon::PointingHand).backing_on_hover_text(label)

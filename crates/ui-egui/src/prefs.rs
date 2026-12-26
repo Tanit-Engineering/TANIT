@@ -5160,7 +5160,7 @@ mod tests {
             palette.dialog_footer = egui::Color32::from_gray(gray);
             assert_eq!(theme_traits(&palette).dark, night, "linear luminance straddles 0.5");
         }
-        assert_eq!(theme_traits(&light).dark, false);
+        assert!(!theme_traits(&light).dark);
     }
 
     #[test]

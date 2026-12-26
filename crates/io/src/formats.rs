@@ -608,10 +608,9 @@ pub fn import_filters(native: bool) -> Vec<(&'static str, Vec<&'static str>)> {
     groups
 }
 
-/// What Save As offers for a design, the default first: the design extensions a design is saved
-/// as ([`crate::SAVED_DESIGN_EXTS`]), then plain JSON. A host's save dialog takes a picker for
-/// exactly these as a design's ([`design_save_filters`]).
-pub const DESIGN_SAVE_EXTS: [&str; 4] = [crate::SAVED_DESIGN_EXTS[0], crate::SAVED_DESIGN_EXTS[1], crate::SAVED_DESIGN_EXTS[2], "json"];
+/// What Save As offers for a design: exclusively `.tn` ([`crate::DESIGN_EXT`]). A host's save
+/// dialog takes a picker for this as a design's ([`design_save_filters`]).
+pub const DESIGN_SAVE_EXTS: [&str; 1] = [crate::DESIGN_EXT];
 
 /// The English name of a design file type, by its extension (without the dot, any case): what a
 /// save dialog's filter and a browser's file picker call it. The extension is only a label: each
@@ -626,16 +625,9 @@ pub fn design_type_label(ext: &str) -> &'static str {
     }
 }
 
-/// A design's Save As filters as (English label, extension), one per type in
-/// [`DESIGN_SAVE_EXTS`], the one `name` ends with first so the dialog keeps it.
-pub fn design_save_filters(name: &str) -> Vec<(&'static str, &'static str)> {
-    let own = std::path::Path::new(name).extension().and_then(|e| e.to_str()).unwrap_or_default();
-    let mut filters: Vec<(&'static str, &'static str)> = DESIGN_SAVE_EXTS.iter().map(|e| (design_type_label(e), *e)).collect();
-    if let Some(at) = filters.iter().position(|(_, e)| e.eq_ignore_ascii_case(own)) {
-        let first = filters.remove(at);
-        filters.insert(0, first);
-    }
-    filters
+/// A design's Save As filters as (English label, extension): exclusively `.tn`.
+pub fn design_save_filters(_name: &str) -> Vec<(&'static str, &'static str)> {
+    vec![(design_type_label(crate::DESIGN_EXT), crate::DESIGN_EXT)]
 }
 
 /// The Open dialog's groups for installed importer plugins: (plugin name, lower-case extensions).
@@ -728,16 +720,16 @@ mod tests {
         }
     }
 
-    /// Save As offers each type a design is saved as today, the name's own first; a drawing file
-    /// opens (with Open, never Import) as its own row.
+    /// Save As offers exclusively `.tn`; a drawing file opens (with Open, never Import) as its own
+    /// row.
     #[test]
     fn design_save_filters_put_the_names_type_first() {
         let exts = |name| design_save_filters(name).into_iter().map(|(_, e)| e).collect::<Vec<_>>();
-        assert_eq!(exts("Plate.tn"), ["tn", "scprt", "scasm", "json"]);
-        assert_eq!(exts("Frame.SCASM"), ["scasm", "tn", "scprt", "json"]);
-        assert_eq!(exts("Plate.json"), ["json", "tn", "scprt", "scasm"]);
-        assert_eq!(exts("Plate"), ["tn", "scprt", "scasm", "json"]);
-        assert_eq!(design_save_filters("Plate.scprt")[0], ("TANIT Part", "scprt"));
+        assert_eq!(exts("Plate.tn"), ["tn"]);
+        assert_eq!(exts("Frame.SCASM"), ["tn"]);
+        assert_eq!(exts("Plate.json"), ["tn"]);
+        assert_eq!(exts("Plate"), ["tn"]);
+        assert_eq!(design_save_filters("Plate.scprt"), [("TANIT design", "tn")]);
         assert_eq!(import_for_path("a.SCDWG").and_then(|f| f.import.as_ref()).map(|i| i.target), Some(ImportTarget::Drawing));
         assert!(open_extensions(true).contains(&"scdwg") && !import_extensions(true).contains(&"scdwg"));
     }

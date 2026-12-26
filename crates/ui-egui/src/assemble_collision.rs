@@ -17,7 +17,7 @@ use web_time::{Duration, Instant};
 
 /// Embedded warning WAV played when movement or rotation is blocked by collision.
 /// Replace `assets/sounds/collision.wav` to change the built-in sound.
-pub const COLLISION_WAV: &[u8] = include_bytes!("../../../assets/sounds/collision.wav");
+pub const COLLISION_WAV: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/package-inputs/assets/sounds/collision.wav"));
 
 /// Minimum interval between consecutive warning sounds so continuous dragging never spams audio.
 pub const SOUND_COOLDOWN: Duration = Duration::from_millis(350);
@@ -98,7 +98,6 @@ pub fn play_warning() {
     #[cfg(test)]
     {
         SOUND_TRIGGERS.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
-        return;
     }
     #[cfg(all(not(test), not(target_arch = "wasm32")))]
     {
@@ -132,34 +131,37 @@ fn resolve_wav_path() -> Option<std::path::PathBuf> {
 
 #[cfg(all(not(test), not(target_arch = "wasm32")))]
 fn play_blocking() {
-    let Some(path) = resolve_wav_path() else { return };
-    use std::process::{Command, Stdio};
-
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
     {
-        for player in ["pw-play", "paplay", "aplay"] {
-            let status = Command::new(player).arg(&path).stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null()).status();
-            if status.is_ok_and(|s| s.success()) {
-                return;
+        let Some(path) = resolve_wav_path() else { return };
+        use std::process::{Command, Stdio};
+
+        #[cfg(target_os = "linux")]
+        {
+            for player in ["pw-play", "paplay", "aplay"] {
+                let status = Command::new(player).arg(&path).stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null()).status();
+                if status.is_ok_and(|s| s.success()) {
+                    return;
+                }
             }
         }
-    }
 
-    #[cfg(target_os = "macos")]
-    {
-        let _ = Command::new("afplay").arg(&path).stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null()).status();
-    }
+        #[cfg(target_os = "macos")]
+        {
+            let _ = Command::new("afplay").arg(&path).stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null()).status();
+        }
 
-    #[cfg(target_os = "windows")]
-    {
-        let escaped = path.to_string_lossy().replace('\'', "''");
-        let script = format!("(New-Object System.Media.SoundPlayer '{escaped}').PlaySync()");
-        let _ = Command::new("powershell")
-            .args(["-NoProfile", "-NonInteractive", "-WindowStyle", "Hidden", "-Command", &script])
-            .stdin(Stdio::null())
-            .stdout(Stdio::null())
-            .stderr(Stdio::null())
-            .status();
+        #[cfg(target_os = "windows")]
+        {
+            let escaped = path.to_string_lossy().replace('\'', "''");
+            let script = format!("(New-Object System.Media.SoundPlayer '{escaped}').PlaySync()");
+            let _ = Command::new("powershell")
+                .args(["-NoProfile", "-NonInteractive", "-WindowStyle", "Hidden", "-Command", &script])
+                .stdin(Stdio::null())
+                .stdout(Stdio::null())
+                .stderr(Stdio::null())
+                .status();
+        }
     }
 }
 
@@ -189,8 +191,7 @@ mod tests {
     #[test]
     fn warning_triggers_on_rising_edge_without_spam() {
         let before = sound_trigger_count();
-        let mut state = State::default();
-        state.enabled = true;
+        let mut state = State { enabled: true, ..Default::default() };
         state.mark_blocked("Base".into(), None);
         state.mark_blocked("Base".into(), None);
         state.mark_blocked("Base".into(), None);

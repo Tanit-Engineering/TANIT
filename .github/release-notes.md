@@ -36,7 +36,6 @@ Documentation, the browser app and the Flatpak feed use the SolidCraft project P
   For Snap, download `solidcraft-{version}-linux-x86_64.snap` or `solidcraft-{version}-linux-aarch64.snap`
   and run `sudo snap install --dangerous ./<file>` with that filename. Local Snap installs do not
   update automatically ([installation instructions](https://docs.solidcraft.io/guide/getting-started.html#linux-snap)).
-- **FreeBSD:** `tar -xzf solidcraft-{version}-freebsd-x86_64.tar.gz --strip-components 1 -C /usr/local`.
 - **Web:** `solidcraft-web-{version}.zip` is a static site to host yourself.
 - `SHA256SUMS.txt`: `sha256sum -c SHA256SUMS.txt --ignore-missing`.
 - Files without a version in the name (`solidcraft-windows-x64.msi`, `solidcraft-linux-x86_64.AppImage`, …)

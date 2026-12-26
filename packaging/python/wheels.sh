@@ -43,7 +43,7 @@ if [ -d "$IN_DIR" ] && [ -f "$IN_DIR/tanit-cli-$VERSION-linux-x86_64.tar.gz" ]; 
   IN="$(cd "$IN_DIR" && pwd)"
   # Linux first: its x86_64 binary generates the bindings the wheel carries.
   generated=false
-  for pkg in linux-x86_64 linux-aarch64 freebsd-x86_64; do
+  for pkg in linux-x86_64 linux-aarch64; do
     archive="$IN/tanit-cli-$VERSION-$pkg.tar.gz"
     [ -f "$archive" ] || { echo "wheels.sh: missing $archive" >&2; exit 1; }
     mkdir -p "$WORK/pkg-$pkg"

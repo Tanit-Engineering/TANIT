@@ -460,7 +460,8 @@ pub mod application {
             slots.push(Item::new("version", Zone::End, &[clean(w) + VERSION_PADDING * 2.0], 10));
         }
 
-        let mut items = vec![Item::new("logo", Zone::Start, &[ICON_WIDTH + if name > 0.0 { GAP + name + 10.0 } else { 0.0 }, ICON_WIDTH], 0).locked()];
+        let mut items =
+            vec![Item::new("logo", Zone::Start, &[ICON_WIDTH + if name > 0.0 { GAP + name + 10.0 } else { 0.0 }, ICON_WIDTH], 0).locked()];
         if let Some((saved, actions, quick, pills)) = saved {
             let defaults = Layout::default_for(quick.iter().copied());
             let mut saved = saved.clone();

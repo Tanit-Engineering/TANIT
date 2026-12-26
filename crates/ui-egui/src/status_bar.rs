@@ -1176,7 +1176,7 @@ fn show_expanded(app: &mut SolveApp, ui: &mut egui::Ui) {
             ui.painter().rect_stroke(rpt_rect, f32::from(t.control_radius) * s, Stroke::new(1.0, t.border), StrokeKind::Outside);
         }
         let rpt_icon_rect = Rect::from_center_size(pos2(rpt_rect.left() + 10.0 * s, py(rpt_rect.center())), vec2(14.0 * s, 14.0 * s));
-        crate::icons::paint_ink(ui.painter(), rpt_icon_rect, "bug_report", t.text);
+        crate::icons::paint_icon(ui.painter(), rpt_icon_rect, "bug_report", 1.0);
         if !hide_labels {
             let galley = ui.painter().layout_no_wrap(rpt_label.into(), FontId::proportional(t.font_small * s), t.text);
             ui.painter().galley(pos2(rpt_icon_rect.right() + 4.0 * s, py(rpt_rect.center()) - vy(galley.size()) / 2.0), galley, t.text);
@@ -1426,9 +1426,23 @@ fn paint_shading_icon(painter: &egui::Painter, rect: Rect, mode: &str, color: Co
             let green = Color32::from_rgb(0x22, 0xc5, 0x5e);
             crate::icons::paint_ink(painter, icon_rect, mode, green);
         }
+        "select_faces_edges"
+        | "select_bodies"
+        | "select_features"
+        | "select_parts"
+        | "select_components"
+        | "select_sketch"
+        | "select_faces_edges_on"
+        | "select_bodies_on"
+        | "select_features_on"
+        | "select_parts_on"
+        | "select_components_on"
+        | "select_sketch_on" => {
+            let icon_rect = Rect::from_center_size(c, egui::Vec2::splat(16.0_f32.min(rect.width()).min(rect.height())));
+            crate::icons::paint_icon(painter, icon_rect, mode, 1.0);
+        }
         "battery_saver_off" | "creative" | "style_shaded_edges" | "style_shaded" | "style_wireframe" | "style_hidden_edges" | "orbit" | "pan"
-        | "zoom" | "spin" | "isolate" | "unisolate" | "select_faces_edges" | "select_bodies" | "select_features" | "select_parts"
-        | "select_components" | "select_sketch" | "filter" | "display" | "quality" | "balanced_mode" | "performance" | "perfermance" | "log"
+        | "zoom" | "spin" | "isolate" | "unisolate" | "filter" | "display" | "quality" | "balanced_mode" | "performance" | "perfermance" | "log"
         | "tanit_cursor_on" | "tanit_cursor_off" | "suggestions_off" | "suggestions_on" | "suggestions_smart" => {
             let icon_rect = Rect::from_center_size(c, egui::Vec2::splat(14.0_f32.min(rect.width()).min(rect.height())));
             crate::icons::paint_ink(painter, icon_rect, mode, color);
@@ -1502,7 +1516,17 @@ fn show_status_icon_button(
         t.text_dim
     };
 
-    paint_shading_icon(ui.painter(), rect, mode, icon_color, 1.8);
+    let draw_mode = match (mode, active) {
+        ("select_faces_edges", true) => "select_faces_edges_on",
+        ("select_bodies", true) => "select_bodies_on",
+        ("select_features", true) => "select_features_on",
+        ("select_parts", true) => "select_parts_on",
+        ("select_components", true) => "select_components_on",
+        ("select_sketch", true) => "select_sketch_on",
+        _ => mode,
+    };
+
+    paint_shading_icon(ui.painter(), rect, draw_mode, icon_color, 1.8);
 
     response.backing_on_hover_text(tooltip)
 }

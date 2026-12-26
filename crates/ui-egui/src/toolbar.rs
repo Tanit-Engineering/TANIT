@@ -577,14 +577,8 @@ fn start_recent_search(app: &mut SolveApp, ui: &mut egui::Ui, tabs: Rect) {
     );
 
     let query = app.home.recent_search.trim().to_lowercase();
-    let matches: Vec<String> = app
-        .home
-        .recent
-        .iter()
-        .filter(|path| query.is_empty() || path.to_lowercase().contains(&query))
-        .take(8)
-        .cloned()
-        .collect();
+    let matches: Vec<String> =
+        app.home.recent.iter().filter(|path| query.is_empty() || path.to_lowercase().contains(&query)).take(8).cloned().collect();
 
     if edit_resp.has_focus() && ui.input(|i| i.key_pressed(egui::Key::Escape)) {
         app.home.recent_search.clear();
@@ -607,52 +601,53 @@ fn start_recent_search(app: &mut SolveApp, ui: &mut egui::Ui, tabs: Rect) {
 
     let ctx = ui.ctx().clone();
     let mut open_path: Option<String> = None;
-    let area_resp = egui::Area::new(egui::Id::unique("sc_start_search_dropdown"))
+    let area_resp = crate::ui_kit::Container::new(&ctx, crate::ui_kit::Surface::Popup)
+        .area(egui::Id::unique("sc_start_search_dropdown"))
         .order(egui::Order::Foreground)
         .fixed_pos(pos2(rect.left(), rect.bottom() + 4.0))
         .show(&ctx, |ui| {
-            egui::Frame::new()
+            let frame = crate::ui_kit::Container::popup_frame(ui.style())
                 .fill(t.panel)
                 .stroke(Stroke::new(1.0, t.border))
                 .corner_radius(egui::CornerRadius::same(t.radius_md))
-                .inner_margin(egui::Margin::same(6))
-                .shadow(ui.ctx().global_style().visuals.popup_shadow)
-                .show(ui, |ui| {
-                    ui.set_min_width(width - 12.0);
-                    ui.set_max_width(width - 12.0);
-                    if matches.is_empty() {
-                        ui.add_space(4.0);
-                        ui.label(egui::RichText::new(tr!(app, "ui.browser_search_none")).color(t.text_dim).size(t.font_small));
-                        ui.add_space(4.0);
-                    } else {
-                        for path in &matches {
-                            let p = std::path::Path::new(path);
-                            let name = p.file_name().and_then(|n| n.to_str()).unwrap_or(path.as_str());
-                            let dir = p.parent().and_then(|d| d.to_str()).unwrap_or("");
-                            let row_h = 38.0;
-                            let (row_rect, row_resp) = ui.allocate_exact_size(vec2(ui.available_width(), row_h), Sense::click());
-                            if row_resp.hovered() {
-                                ui.painter().rect_filled(row_rect, t.radius_sm, t.hover);
-                                ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
-                            }
-                            let text_x = row_rect.left() + 10.0;
-                            let name_galley = ui.painter().layout_no_wrap(name.to_string(), egui::FontId::proportional(t.font_body), t.text);
-                            ui.painter().galley(pos2(text_x, row_rect.top() + 5.0), name_galley, egui::Color32::PLACEHOLDER);
-                            if !dir.is_empty() {
-                                let mut job = egui::text::LayoutJob::simple_singleline(dir.to_string(), egui::FontId::proportional(t.font_small), t.text_dim);
-                                job.wrap.max_width = (row_rect.width() - 20.0).max(40.0);
-                                job.wrap.max_rows = 1;
-                                job.wrap.break_anywhere = true;
-                                job.wrap.overflow_character = Some('…');
-                                let dir_galley = ui.painter().layout_job(job);
-                                ui.painter().galley(pos2(text_x, row_rect.top() + 21.0), dir_galley, egui::Color32::PLACEHOLDER);
-                            }
-                            if row_resp.clicked() {
-                                open_path = Some(path.clone());
-                            }
+                .inner_margin(egui::Margin::same(6));
+            crate::ui_kit::Container::show_backing(ui, frame, |ui| {
+                ui.set_min_width(width - 12.0);
+                ui.set_max_width(width - 12.0);
+                if matches.is_empty() {
+                    ui.add_space(4.0);
+                    ui.label(egui::RichText::new(tr!(app, "ui.browser_search_none")).color(t.text_dim).size(t.font_small));
+                    ui.add_space(4.0);
+                } else {
+                    for path in &matches {
+                        let p = std::path::Path::new(path);
+                        let name = p.file_name().and_then(|n| n.to_str()).unwrap_or(path.as_str());
+                        let dir = p.parent().and_then(|d| d.to_str()).unwrap_or("");
+                        let row_h = 38.0;
+                        let (row_rect, row_resp) = ui.allocate_exact_size(vec2(ui.available_width(), row_h), Sense::click());
+                        if row_resp.hovered() {
+                            ui.painter().rect_filled(row_rect, t.radius_sm, t.hover);
+                            ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
+                        }
+                        let text_x = row_rect.left() + 10.0;
+                        let name_galley = ui.painter().layout_no_wrap(name.to_string(), egui::FontId::proportional(t.font_body), t.text);
+                        ui.painter().galley(pos2(text_x, row_rect.top() + 5.0), name_galley, egui::Color32::PLACEHOLDER);
+                        if !dir.is_empty() {
+                            let mut job =
+                                egui::text::LayoutJob::simple_singleline(dir.to_string(), egui::FontId::proportional(t.font_small), t.text_dim);
+                            job.wrap.max_width = (row_rect.width() - 20.0).max(40.0);
+                            job.wrap.max_rows = 1;
+                            job.wrap.break_anywhere = true;
+                            job.wrap.overflow_character = Some('…');
+                            let dir_galley = ui.painter().layout_job(job);
+                            ui.painter().galley(pos2(text_x, row_rect.top() + 21.0), dir_galley, egui::Color32::PLACEHOLDER);
+                        }
+                        if row_resp.clicked() {
+                            open_path = Some(path.clone());
                         }
                     }
-                });
+                }
+            });
         });
 
     if let Some(path) = open_path {
@@ -1240,7 +1235,7 @@ pub fn save(app: &mut SolveApp) {
     if app.disk_prompt {
         return;
     }
-    if app.session.path.is_none() || app.session.path.as_deref().is_some_and(tanit_engine::io::is_legacy_sc_path) {
+    if app.session.path.is_none() || app.session.path.as_deref().is_some_and(|p| !tanit_engine::io::is_tn_path(p)) {
         save_as(app);
     } else if app.session.read_only {
         app.set_status(tr!("document.read_only_save"), false);
@@ -1269,17 +1264,9 @@ pub(crate) fn save_as(app: &mut SolveApp) {
     save_as_with_extension(app, own_design_extension(app));
 }
 
-/// The extension Save As offers: the open file's own when it is one a design is saved as today
-/// (`.sc`, `.scprt` or `.scasm`, which hold the same design), a new part's or assembly's
-/// (`Session::save_extension`), else `.sc`.
-fn own_design_extension(app: &SolveApp) -> &'static str {
-    let own = app.session.path.as_deref().and_then(|path| std::path::Path::new(path).extension()).and_then(|e| e.to_str());
-    let fresh = if app.session.path.is_none() { app.session.save_extension } else { None };
-    tanit_engine::io::SAVED_DESIGN_EXTS
-        .iter()
-        .copied()
-        .find(|ext| own.or(fresh).is_some_and(|own| own.eq_ignore_ascii_case(ext)))
-        .unwrap_or(tanit_engine::io::DESIGN_EXT)
+/// The extension Save As offers: always `.tn`.
+fn own_design_extension(_app: &SolveApp) -> &'static str {
+    tanit_engine::io::DESIGN_EXT
 }
 
 /// Save As for a drawing kept in the drawing file `file`: a new `.scdwg` the drawing is kept in
@@ -1329,19 +1316,12 @@ pub(crate) fn save_as_named(app: &mut SolveApp, name: &str, extension: &str) {
         app.tree.capture_prompt = Some(crate::browser::save_as_question(name, extension));
         return;
     }
-    let name = format!("{name}.{extension}");
+    let name = format!("{name}.{}", tanit_engine::io::DESIGN_EXT);
     app.pick_save(&name, &tanit_engine::io::formats::DESIGN_SAVE_EXTS, |app, path| {
         // A save under way answers a closing tab when it ends.
         if let Some(path) = path
             && {
                 let mut params = provenance_params(app);
-                // A JSON design has no container to sign; asking would make this save fail.
-                if std::path::Path::new(&path).extension().is_some_and(|extension| extension.eq_ignore_ascii_case("json"))
-                    && let Some(params) = params.as_object_mut()
-                {
-                    params.remove("sign");
-                    params.remove("signing_key");
-                }
                 params["path"] = json!(path);
                 crate::save_job::start(app, "file.save_as", params)
             }
@@ -4065,25 +4045,28 @@ fn shortcuts_focused(app: &mut SolveApp, ctx: &egui::Context) {
                         && app.project.active_document().map(|d| d.environment).unwrap_or(tanit_engine::doc::project_model::EnvironmentKind::Cad)
                             == tanit_engine::doc::project_model::EnvironmentKind::Cad =>
                 {
-                    let workspace = match k {
-                        Key::Num1 => "design",
-                        Key::Num2 => "assembly",
-                        Key::Num3 => "drawing",
-                        Key::Num4 => "render",
-                        Key::Num5 => "animation",
-                        _ => unreachable!(),
-                    };
-                    let key = crate::keymap::key_name(k, mods);
-                    if crate::keymap::commands_for(app, &key).is_empty() {
-                        if let Err(error) = crate::workspace::enter(app, workspace) {
-                            app.set_status(error, true);
+                    if let Some(workspace) = match k {
+                        Key::Num1 => Some("design"),
+                        Key::Num2 => Some("assembly"),
+                        Key::Num3 => Some("drawing"),
+                        Key::Num4 => Some("render"),
+                        Key::Num5 => Some("animation"),
+                        _ => None,
+                    } {
+                        let key = crate::keymap::key_name(k, mods);
+                        if crate::keymap::commands_for(app, &key).is_empty() {
+                            if let Err(error) = crate::workspace::enter(app, workspace) {
+                                app.set_status(error, true);
+                            }
+                            ran.push(index);
+                        } else {
+                            ran.push(index);
+                            crate::keymap::press(app, &key, repeat);
                         }
-                        ran.push(index);
+                        true
                     } else {
-                        ran.push(index);
-                        crate::keymap::press(app, &key, repeat);
+                        false
                     }
-                    true
                 }
                 _ => false,
             };
@@ -4661,26 +4644,24 @@ mod header_report_tests {
         FileAction::Save.run(&mut h.app);
         h.frames(3);
         h.settle();
-        assert_eq!(
-            offered.borrow().last().map(|(n, e)| (n.as_str(), e.clone())),
-            Some(("Bracket.tn", ["tn", "scprt", "scasm", "json"].map(String::from).to_vec()))
-        );
+        assert_eq!(offered.borrow().last().map(|(n, e)| (n.as_str(), e.clone())), Some(("Bracket.tn", ["tn"].map(String::from).to_vec())));
         assert!(h.dir.join("Bracket.tn").is_file(), "a new design is saved as .tn");
 
-        // A design from an earlier release.
+        // A design from an earlier release opens, and Save prompts Save As .tn without overwriting.
         let old = h.dir.join("Old.solidcraft");
         std::fs::rename(h.dir.join("Bracket.tn"), &old).unwrap();
+        let old_bytes_before = std::fs::read(&old).unwrap();
         h.app.run("doc.open", json!({"path": old.to_string_lossy()})).unwrap();
         h.app.run("solid.box", json!({"length":1,"width":1,"height":1})).unwrap();
         let asked = offered.borrow().len();
         FileAction::Save.run(&mut h.app);
         h.frames(3);
         h.settle();
-        assert_eq!(offered.borrow().len(), asked, "Save writes the opened file without asking");
-        assert_eq!(h.app.session.path.as_deref(), Some(old.to_string_lossy().as_ref()));
-        assert!(!h.app.session.is_dirty());
-        assert_eq!(tanit_engine::io::read_design(&std::fs::read(&old).unwrap()).unwrap().features.len(), 2);
-        assert!(!h.dir.join("Old.tn").exists() && !h.dir.join("Bracket.tn").exists(), "nothing renamed");
+        assert_eq!(offered.borrow().len(), asked + 1, "Save on a non-.tn file opens Save As for .tn");
+        let old_saved_name = offered.borrow().last().map(|(n, _)| n.clone()).unwrap();
+        assert_eq!(old_saved_name, "Old.tn");
+        assert!(h.dir.join("Old.tn").is_file(), "Save writes a .tn copy");
+        assert_eq!(std::fs::read(&old).unwrap(), old_bytes_before, "original .solidcraft file is not overwritten");
 
         FileAction::SaveAs.run(&mut h.app);
         h.frames(3);
@@ -4703,7 +4684,7 @@ mod header_report_tests {
         assert!(h.dir.join("LegacyPart.tn").is_file(), "Save on .sc defaults to .tn");
         assert_eq!(std::fs::read(&legacy_sc).unwrap(), sc_bytes_before, "original .sc file is not overwritten");
 
-        // A part file's Save As keeps its type: the same design, saved as a part again.
+        // A part file's Save As also offers exclusively .tn.
         let part = h.dir.join("Part copy.scprt");
         std::fs::copy(h.dir.join(&name), &part).unwrap();
         h.app.run("doc.open", json!({"path": part.to_string_lossy()})).unwrap();
@@ -4711,8 +4692,8 @@ mod header_report_tests {
         h.frames(3);
         h.settle();
         let name = offered.borrow().last().map(|(n, _)| n.clone()).unwrap();
-        assert!(name.ends_with(".scprt"), "Save As offers the part's own type: {name}");
-        assert!(h.app.session.path.as_deref().is_some_and(|p| p.ends_with(".scprt")));
+        assert!(name.ends_with(".tn"), "Save As offers exclusively .tn: {name}");
+        assert!(h.app.session.path.as_deref().is_some_and(|p| p.ends_with(".tn")));
     }
 
     #[test]
@@ -4748,21 +4729,21 @@ mod header_report_tests {
         };
         h.app.run("solid.box", json!({"length":2,"width":3,"height":4})).unwrap();
         h.app.session.doc_mut().name = "Sample Plate".into();
-        assert_eq!(ask(&mut h, save_as), "Sample Plate.sc", "a new design is offered its own name");
+        assert_eq!(ask(&mut h, save_as), "Sample Plate.tn", "a new design is offered its own name");
         // The same design under another file name, as copies of a file are (the report's
         // "Sample Plate-bug.solidcraft"): it is still named "Sample Plate" inside.
         let copy = h.dir.join("Sample Plate-bug.solidcraft");
-        std::fs::copy(h.dir.join("Sample Plate.sc"), &copy).unwrap();
+        std::fs::copy(h.dir.join("Sample Plate.tn"), &copy).unwrap();
         h.app.run("doc.open", json!({"path": copy.to_string_lossy()})).unwrap();
         assert_eq!(h.app.session.doc.name, "Sample Plate");
-        assert_eq!(ask(&mut h, save_as), "Sample Plate-bug.sc");
+        assert_eq!(ask(&mut h, save_as), "Sample Plate-bug.tn");
         // Saved under that name, the file is the one Save As offers next time.
-        assert_eq!(h.app.session.path.as_deref(), Some(h.dir.join("Sample Plate-bug.sc").to_string_lossy().as_ref()));
-        assert_eq!(ask(&mut h, save_copy), "Sample Plate-bug copy.sc");
+        assert_eq!(h.app.session.path.as_deref(), Some(h.dir.join("Sample Plate-bug.tn").to_string_lossy().as_ref()));
+        assert_eq!(ask(&mut h, save_copy), "Sample Plate-bug copy.tn");
         h.app.run("doc.open", json!({"path": copy.to_string_lossy()})).unwrap();
         // Renamed since it was opened: the new name.
         h.app.run("component.rename", json!({"component": 0, "name": "Plate Mk2"})).unwrap();
-        assert_eq!(ask(&mut h, save_as), "Plate Mk2.sc");
+        assert_eq!(ask(&mut h, save_as), "Plate Mk2.tn");
     }
 
     #[test]

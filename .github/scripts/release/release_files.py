@@ -30,7 +30,7 @@ def table():
     for arch in ("x64", "x86", "arm64"):
         rows += [(f"windows-{arch}.msi", True), (f"windows-{arch}-portable.zip", True)]
         rows += [(f"windows-{arch}.pdb.zip", False)]
-    rows += [("windows-policy-templates.zip", False), ("freebsd-x86_64.tar.gz", False)]
+    rows += [("windows-policy-templates.zip", False)]
     rows += [(f"macos-{arch}.dmg", True) for arch in ("aarch64", "universal", "x86_64")]
     return rows
 
@@ -39,7 +39,6 @@ CLI = (
     [f"linux-{a}.tar.gz" for a in ("x86_64", "aarch64")]
     + [f"windows-{a}.zip" for a in ("x64", "x86", "arm64")]
     + [f"macos-{a}.zip" for a in ("aarch64", "x86_64")]
-    + ["freebsd-x86_64.tar.gz"]
 )
 
 

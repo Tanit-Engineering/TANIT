@@ -1014,12 +1014,13 @@ pub fn show(app: &mut SolveApp, ctx: &egui::Context) {
 
                                     let styles_snapshot = blocks[idx].styles.clone();
                                     let mentions_snapshot = blocks[idx].mentions.clone();
-                                    let has_chips = is_doc_tab && blocks[idx].mentions.iter().any(|m| !blocks[idx].text.contains(&format!("@{}", m.tag)));
+                                    let has_chips =
+                                        is_doc_tab && blocks[idx].mentions.iter().any(|m| !blocks[idx].text.contains(&format!("@{}", m.tag)));
                                     let is_focused = ui.memory(|m| m.has_focus(egui_id));
                                     let prev_cursor = TextEdit::load_state(ui.ctx(), egui_id).and_then(|s| s.cursor.char_range());
                                     let text_len = blocks[idx].text.chars().count();
-                                    let cursor_at_start = prev_cursor
-                                        .is_some_and(|r| usize::from(r.primary.index) == 0 && usize::from(r.secondary.index) == 0);
+                                    let cursor_at_start =
+                                        prev_cursor.is_some_and(|r| usize::from(r.primary.index) == 0 && usize::from(r.secondary.index) == 0);
                                     let cursor_at_end = prev_cursor
                                         .is_some_and(|r| usize::from(r.primary.index) >= text_len && usize::from(r.secondary.index) >= text_len);
                                     let cursor_on_first_line = prev_cursor.is_some_and(|r| {
@@ -1040,15 +1041,17 @@ pub fn show(app: &mut SolveApp, ctx: &egui::Context) {
                                                 pending_focus = Some((prev_b.id, Some(prev_b.text.chars().count())));
                                                 arrow_handled = true;
                                             }
-                                        } else if (arrow_down && cursor_on_last_line) || (arrow_right && cursor_at_end) {
-                                            if idx + 1 < blocks.len() {
-                                                pending_focus = Some((blocks[idx + 1].id, Some(0)));
-                                                arrow_handled = true;
-                                            }
+                                        } else if ((arrow_down && cursor_on_last_line) || (arrow_right && cursor_at_end)) && idx + 1 < blocks.len() {
+                                            pending_focus = Some((blocks[idx + 1].id, Some(0)));
+                                            arrow_handled = true;
                                         }
                                     }
                                     let delete_at_end = is_focused && !arrow_handled && delete_event && cursor_at_end && idx + 1 < blocks.len();
-                                    let backspace_at_start = is_focused && !arrow_handled && backspace_event && idx > 0 && (blocks[idx].text.is_empty() || cursor_at_start);
+                                    let backspace_at_start = is_focused
+                                        && !arrow_handled
+                                        && backspace_event
+                                        && idx > 0
+                                        && (blocks[idx].text.is_empty() || cursor_at_start);
 
                                     if !hide_empty_text {
                                         match kind {
@@ -1060,17 +1063,20 @@ pub fn show(app: &mut SolveApp, ctx: &egui::Context) {
                                                     ""
                                                 };
                                                 let mut layouter = |ui: &egui::Ui, buf: &dyn egui::TextBuffer, wrap_width: f32| {
-                                                    let job = build_styled_layout_job(buf.as_str(), &styles_snapshot, &mentions_snapshot, wrap_width, &t, false);
+                                                    let job = build_styled_layout_job(
+                                                        buf.as_str(),
+                                                        &styles_snapshot,
+                                                        &mentions_snapshot,
+                                                        wrap_width,
+                                                        &t,
+                                                        false,
+                                                    );
                                                     ui.fonts_mut(|f| f.layout_job(job))
                                                 };
                                                 let enter_pressed = is_focused && ui.input(|i| i.key_pressed(Key::Enter) && !i.modifiers.shift);
                                                 let merge_or_delete = backspace_at_start;
 
-                                                let desired_w = if has_chips {
-                                                    (panel_w - 140.0).clamp(60.0, 220.0)
-                                                } else {
-                                                    f32::INFINITY
-                                                };
+                                                let desired_w = if has_chips { (panel_w - 140.0).clamp(60.0, 220.0) } else { f32::INFINITY };
                                                 let out = TextEdit::multiline(&mut blocks[idx].text)
                                                     .id(egui_id)
                                                     .frame(egui::Frame::NONE)
@@ -1112,7 +1118,8 @@ pub fn show(app: &mut SolveApp, ctx: &egui::Context) {
                                                     mention_query = None;
                                                     app.notes.mention_selection_snapshot = None;
                                                 }
-                                                if is_doc_tab && out.response.clicked()
+                                                if is_doc_tab
+                                                    && out.response.clicked()
                                                     && let Some(cur) = out.cursor_range.map(|r| usize::from(r.primary.index))
                                                     && let Some(m) = mention_at_cursor(&blocks[idx].text, cur, &blocks[idx].mentions)
                                                     && let Some(sel) = m.sel.clone()
@@ -1140,7 +1147,14 @@ pub fn show(app: &mut SolveApp, ctx: &egui::Context) {
 
                                                     let old_text = blocks[idx].text.clone();
                                                     let mut layouter = |ui: &egui::Ui, buf: &dyn egui::TextBuffer, wrap_width: f32| {
-                                                        let job = build_styled_layout_job(buf.as_str(), &styles_snapshot, &mentions_snapshot, wrap_width, &t, false);
+                                                        let job = build_styled_layout_job(
+                                                            buf.as_str(),
+                                                            &styles_snapshot,
+                                                            &mentions_snapshot,
+                                                            wrap_width,
+                                                            &t,
+                                                            false,
+                                                        );
                                                         ui.fonts_mut(|f| f.layout_job(job))
                                                     };
                                                     let enter_pressed = is_focused && ui.input(|i| i.key_pressed(Key::Enter) && !i.modifiers.shift);
@@ -1183,14 +1197,15 @@ pub fn show(app: &mut SolveApp, ctx: &egui::Context) {
                                                         mention_query = None;
                                                         app.notes.mention_selection_snapshot = None;
                                                     }
-                                                    if is_doc_tab && out.response.clicked()
-                                                    && let Some(cur) = out.cursor_range.map(|r| usize::from(r.primary.index))
-                                                    && let Some(m) = mention_at_cursor(&blocks[idx].text, cur, &blocks[idx].mentions)
-                                                    && let Some(sel) = m.sel.clone()
-                                                {
-                                                    clicked_mention = Some(sel);
-                                                }
-                                                if is_doc_tab && (out.response.has_focus() || out.response.changed()) {
+                                                    if is_doc_tab
+                                                        && out.response.clicked()
+                                                        && let Some(cur) = out.cursor_range.map(|r| usize::from(r.primary.index))
+                                                        && let Some(m) = mention_at_cursor(&blocks[idx].text, cur, &blocks[idx].mentions)
+                                                        && let Some(sel) = m.sel.clone()
+                                                    {
+                                                        clicked_mention = Some(sel);
+                                                    }
+                                                    if is_doc_tab && (out.response.has_focus() || out.response.changed()) {
                                                         let cur = out
                                                             .cursor_range
                                                             .map(|r| usize::from(r.primary.index))
@@ -1220,7 +1235,14 @@ pub fn show(app: &mut SolveApp, ctx: &egui::Context) {
 
                                                     let old_text = blocks[idx].text.clone();
                                                     let mut layouter = |ui: &egui::Ui, buf: &dyn egui::TextBuffer, wrap_width: f32| {
-                                                        let job = build_styled_layout_job(buf.as_str(), &styles_snapshot, &mentions_snapshot, wrap_width, &t, is_checked);
+                                                        let job = build_styled_layout_job(
+                                                            buf.as_str(),
+                                                            &styles_snapshot,
+                                                            &mentions_snapshot,
+                                                            wrap_width,
+                                                            &t,
+                                                            is_checked,
+                                                        );
                                                         ui.fonts_mut(|f| f.layout_job(job))
                                                     };
                                                     let enter_pressed = is_focused && ui.input(|i| i.key_pressed(Key::Enter) && !i.modifiers.shift);
@@ -1266,14 +1288,15 @@ pub fn show(app: &mut SolveApp, ctx: &egui::Context) {
                                                         mention_query = None;
                                                         app.notes.mention_selection_snapshot = None;
                                                     }
-                                                    if is_doc_tab && out.response.clicked()
-                                                    && let Some(cur) = out.cursor_range.map(|r| usize::from(r.primary.index))
-                                                    && let Some(m) = mention_at_cursor(&blocks[idx].text, cur, &blocks[idx].mentions)
-                                                    && let Some(sel) = m.sel.clone()
-                                                {
-                                                    clicked_mention = Some(sel);
-                                                }
-                                                if is_doc_tab && (out.response.has_focus() || out.response.changed()) {
+                                                    if is_doc_tab
+                                                        && out.response.clicked()
+                                                        && let Some(cur) = out.cursor_range.map(|r| usize::from(r.primary.index))
+                                                        && let Some(m) = mention_at_cursor(&blocks[idx].text, cur, &blocks[idx].mentions)
+                                                        && let Some(sel) = m.sel.clone()
+                                                    {
+                                                        clicked_mention = Some(sel);
+                                                    }
+                                                    if is_doc_tab && (out.response.has_focus() || out.response.changed()) {
                                                         let cur = out
                                                             .cursor_range
                                                             .map(|r| usize::from(r.primary.index))
@@ -1297,7 +1320,14 @@ pub fn show(app: &mut SolveApp, ctx: &egui::Context) {
 
                                                     let old_text = blocks[idx].text.clone();
                                                     let mut layouter = |ui: &egui::Ui, buf: &dyn egui::TextBuffer, wrap_width: f32| {
-                                                        let job = build_styled_layout_job(buf.as_str(), &styles_snapshot, &mentions_snapshot, wrap_width, &t, false);
+                                                        let job = build_styled_layout_job(
+                                                            buf.as_str(),
+                                                            &styles_snapshot,
+                                                            &mentions_snapshot,
+                                                            wrap_width,
+                                                            &t,
+                                                            false,
+                                                        );
                                                         ui.fonts_mut(|f| f.layout_job(job))
                                                     };
                                                     let enter_pressed = is_focused && ui.input(|i| i.key_pressed(Key::Enter) && !i.modifiers.shift);
@@ -1340,14 +1370,15 @@ pub fn show(app: &mut SolveApp, ctx: &egui::Context) {
                                                         mention_query = None;
                                                         app.notes.mention_selection_snapshot = None;
                                                     }
-                                                    if is_doc_tab && out.response.clicked()
-                                                    && let Some(cur) = out.cursor_range.map(|r| usize::from(r.primary.index))
-                                                    && let Some(m) = mention_at_cursor(&blocks[idx].text, cur, &blocks[idx].mentions)
-                                                    && let Some(sel) = m.sel.clone()
-                                                {
-                                                    clicked_mention = Some(sel);
-                                                }
-                                                if is_doc_tab && (out.response.has_focus() || out.response.changed()) {
+                                                    if is_doc_tab
+                                                        && out.response.clicked()
+                                                        && let Some(cur) = out.cursor_range.map(|r| usize::from(r.primary.index))
+                                                        && let Some(m) = mention_at_cursor(&blocks[idx].text, cur, &blocks[idx].mentions)
+                                                        && let Some(sel) = m.sel.clone()
+                                                    {
+                                                        clicked_mention = Some(sel);
+                                                    }
+                                                    if is_doc_tab && (out.response.has_focus() || out.response.changed()) {
                                                         let cur = out
                                                             .cursor_range
                                                             .map(|r| usize::from(r.primary.index))
@@ -1479,10 +1510,10 @@ pub fn show(app: &mut SolveApp, ctx: &egui::Context) {
                                                         if lbl_resp.hovered() {
                                                             ui.ctx().set_cursor_icon(CursorIcon::PointingHand);
                                                         }
-                                                        if lbl_resp.clicked() {
-                                                            if let Some(sel) = m.sel.clone() {
-                                                                clicked_mention = Some(sel);
-                                                            }
+                                                        if lbl_resp.clicked()
+                                                            && let Some(sel) = m.sel.clone()
+                                                        {
+                                                            clicked_mention = Some(sel);
                                                         }
                                                         let rm_resp = ui
                                                             .add(

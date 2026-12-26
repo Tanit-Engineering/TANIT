@@ -305,7 +305,7 @@ impl Default for HostMetrics {
             control_extent: t.control_height,
             tab_min_width: t.control_height * 2.0,
             inline_max_height: (t.control_height * 2.0 + t.space_4).min(88.0),
-            inline_title_width: (t.control_height * 4.0).min(256.0),
+            inline_title_width: (t.control_height * 2.5).min(256.0),
             min_viewport: Size { width: t.space_2, height: t.space_2 },
         }
     }

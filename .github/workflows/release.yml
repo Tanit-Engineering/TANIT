@@ -25,7 +25,7 @@ on:
         description: "Build scope (all or a single OS/target)"
         required: false
         type: choice
-        options: [all, linux, windows, macos, freebsd, web, python]
+        options: [all, linux, windows, macos, web, python]
         default: all
       linux_formats:
         description: "Linux formats: all or subset of tar,appimage,deb,rpm,pkg,snap,flatpak"
@@ -129,7 +129,6 @@ jobs:
       run_macos_arm64: ${{ steps.v.outputs.run_macos_arm64 }}
       run_macos_x86_64: ${{ steps.v.outputs.run_macos_x86_64 }}
       macos_arch: ${{ steps.v.outputs.macos_arch }}
-      run_freebsd: ${{ steps.v.outputs.run_freebsd }}
       run_web: ${{ steps.v.outputs.run_web }}
       run_python: ${{ steps.v.outputs.run_python }}
     steps:
@@ -183,7 +182,6 @@ jobs:
           want_linux = scope in ("all", "linux")
           want_windows = scope in ("all", "windows") and mode in ("full", "weekly")
           want_macos = scope in ("all", "macos") and mode in ("full", "weekly")
-          want_freebsd = scope in ("all", "freebsd") and mode == "full"
           want_web = scope in ("all", "web") and mode == "full"
           want_python = scope in ("all", "python") and mode == "full"
 
@@ -232,7 +230,6 @@ jobs:
               f.write(f"run_macos_arm64={'true' if run_macos_arm64 else 'false'}\n")
               f.write(f"run_macos_x86_64={'true' if run_macos_x86_64 else 'false'}\n")
               f.write(f"macos_arch={macos_arch}\n")
-              f.write(f"run_freebsd={'true' if want_freebsd else 'false'}\n")
               f.write(f"run_web={'true' if want_web else 'false'}\n")
               f.write(f"run_python={'true' if want_python else 'false'}\n")
           PY
@@ -443,46 +440,6 @@ jobs:
           if-no-files-found: ignore
           overwrite: true
 
-  freebsd:
-    needs: prepare
-    name: FreeBSD x86_64
-    if: needs.prepare.outputs.run_freebsd == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 300
-    continue-on-error: true
-    env:
-      TANIT_VERSION: ${{ needs.prepare.outputs.cargo }}
-      VERSION: ${{ needs.prepare.outputs.cargo }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ needs.prepare.outputs.ref }}
-      - name: Ensure workspace path symlink for freebsd-vm
-        run: |
-          repo="${GITHUB_REPOSITORY#*/}"
-          target="/home/runner/work/$repo/$repo"
-          if [ "$target" != "$GITHUB_WORKSPACE" ]; then
-            sudo mkdir -p "$(dirname "$target")"
-            sudo ln -sfn "$GITHUB_WORKSPACE" "$target"
-          fi
-      - uses: vmactions/freebsd-vm@ce0e1b31d546d0c27ad43c9ec18f10bca2487915 # v1.6.1
-        with:
-          usesh: true
-          mem: 12288
-          envs: "TANIT_VERSION VERSION GITHUB_WORKSPACE"
-          prepare: pkg install -y bash curl git pkgconf
-          run: |
-            curl -sSfL https://sh.rustup.rs | sh -s -- -y --default-toolchain none
-            . "$HOME/.cargo/env"
-            rustup toolchain install
-            bash packaging/freebsd/package.sh
-      - uses: actions/upload-artifact@v4
-        with:
-          name: files-freebsd
-          path: dist/release/*
-          if-no-files-found: error
-          overwrite: true
-
   web-and-python:
     needs: prepare
     name: Web zip and Python wheel
@@ -526,7 +483,7 @@ jobs:
       !contains(needs.*.result, 'cancelled') &&
       github.event_name == 'workflow_dispatch' &&
       needs.prepare.outputs.mode != 'test'
-    needs: [prepare, linux, windows, macos-arm64, macos-x86_64, macos-package, freebsd, web-and-python]
+    needs: [prepare, linux, windows, macos-arm64, macos-x86_64, macos-package, web-and-python]
     runs-on: ubuntu-latest
     env:
       TAG: ${{ needs.prepare.outputs.tag }}
@@ -563,7 +520,7 @@ jobs:
       !contains(needs.*.result, 'cancelled') &&
       needs.prepare.outputs.mode != 'test' &&
       ((github.event_name == 'push' && github.ref_type == 'tag') || (github.event_name == 'workflow_dispatch' && inputs.dry_run != true))
-    needs: [prepare, linux, windows, macos-arm64, macos-x86_64, macos-package, freebsd, web-and-python]
+    needs: [prepare, linux, windows, macos-arm64, macos-x86_64, macos-package, web-and-python]
     runs-on: ubuntu-latest
     environment:
       name: release

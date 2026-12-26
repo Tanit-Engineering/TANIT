@@ -1,0 +1,9 @@
+| crates/look/icons/tanit/cad/design/icons/select_bodies.svg | TANIT | Original TANIT work | MIT OR Apache-2.0 |
+| crates/look/icons/tanit/cad/design/icons/select_bodies_on.svg | TANIT | Original TANIT work | MIT OR Apache-2.0 |
+| crates/look/icons/tanit/cad/design/icons/select_components.svg | TANIT | Original TANIT work | MIT OR Apache-2.0 |
+| crates/look/icons/tanit/cad/design/icons/select_components_on.svg | TANIT | Original TANIT work | MIT OR Apache-2.0 |
+| crates/look/icons/tanit/cad/design/icons/select_faces_edges_on.svg | TANIT | Original TANIT work | MIT OR Apache-2.0 |
+| crates/look/icons/tanit/cad/design/icons/select_features_on.svg | TANIT | Original TANIT work | MIT OR Apache-2.0 |
+| crates/look/icons/tanit/cad/design/icons/select_parts_on.svg | TANIT | Original TANIT work | MIT OR Apache-2.0 |
+| crates/look/icons/tanit/cad/design/icons/select_sketch_on.svg | TANIT | Original TANIT work | MIT OR Apache-2.0 |
+| crates/look/icons/tanit/panels/report-log/pause.svg | TANIT | Original TANIT work | MIT OR Apache-2.0 |

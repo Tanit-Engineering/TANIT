@@ -639,10 +639,19 @@ cad/design/icons/reorder.svg,Reorder,reorder
 cad/design/icons/review_mark.svg,Review Mark,review_mark
 cad/design/icons/rollback.svg,Rollback,rollback
 cad/design/icons/select.svg,Select,select
+cad/design/icons/select_bodies.svg,Select Bodies,select_bodies
+cad/design/icons/select_bodies_on.svg,Select Bodies On,select_bodies_on
+cad/design/icons/select_components.svg,Select Components,select_components
+cad/design/icons/select_components_on.svg,Select Components On,select_components_on
 cad/design/icons/select_faces_edges.svg,Select Faces Edges,select_faces_edges
+cad/design/icons/select_faces_edges_on.svg,Select Faces Edges On,select_faces_edges_on
 cad/design/icons/select_features.svg,Select Features,select_features
+cad/design/icons/select_features_on.svg,Select Features On,select_features_on
 cad/design/icons/select_parts.svg,Select Parts,select_parts
+cad/design/icons/select_parts_on.svg,Select Parts On,select_parts_on
 cad/design/icons/select_sketch.svg,Select Sketch,select_sketch
+cad/design/icons/select_sketch_on.svg,Select Sketch On,select_sketch_on
+panels/report-log/pause.svg,pause,-
 cad/design/icons/settings_profile.svg,Settings Profile,settings_profile
 cad/design/icons/sheet_corner_butt.svg,Sheet Corner Butt,sheet_corner_butt
 cad/design/icons/sheet_corner_overlap.svg,Sheet Corner Overlap,sheet_corner_overlap

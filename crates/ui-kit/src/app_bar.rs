@@ -702,7 +702,7 @@ pub fn paint_control(ui: &mut egui::Ui, rect: Rect, control: Control<'_>, respon
                 let ink = t.app_bar_text;
                 capsule(ui, capsule_rect, t.app_bar.lerp_to_gamma(ink, 0.12), hot);
                 if labelled {
-                    crate::icons::paint_ink(
+                    crate::icons::paint_icon(
                         p,
                         Rect::from_center_size(
                             pos2(
@@ -712,7 +712,7 @@ pub fn paint_control(ui: &mut egui::Ui, rect: Rect, control: Control<'_>, respon
                             vec2(PILL_ICON_SIZE, PILL_ICON_SIZE),
                         ),
                         "bug_report",
-                        ink,
+                        1.0,
                     );
                     let text = Rect::from_min_max(
                         pos2(capsule_rect.left() + REPORT_TEXT_X, capsule_rect.top()),
@@ -720,11 +720,11 @@ pub fn paint_control(ui: &mut egui::Ui, rect: Rect, control: Control<'_>, respon
                     );
                     crate::paint_text(ui, text, label, FontId::proportional(t.font_button), ink, false);
                 } else {
-                    crate::icons::paint_ink(
+                    crate::icons::paint_icon(
                         p,
                         Rect::from_center_size(capsule_rect.center(), vec2(PILL_ICON_SIZE, PILL_ICON_SIZE)),
                         "bug_report",
-                        ink,
+                        1.0,
                     );
                 }
             }

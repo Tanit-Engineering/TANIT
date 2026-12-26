@@ -497,7 +497,7 @@ fn show(app: &mut SolveApp, occurrence: u64, path: &[u64], local: Vec3, sh: &mut
     let old_at = apply_point(&old_world, local);
     // A reach that can't move (a limit, a loop) leaves the pose where it was.
     let mut candidate = sh.pose.clone();
-    let mut next_carry = sh.carry.clone();
+    let mut next_carry = sh.carry;
     let mut reached = tanit_engine::cmd::reach_preview(&mut candidate, &state, &reach, &mut next_carry);
     let mut effective_aim = aim;
 
@@ -527,7 +527,7 @@ fn show(app: &mut SolveApp, occurrence: u64, path: &[u64], local: Vec3, sh: &mut
                         scope: joints::ReachScope::Chain,
                     };
                     let mut mid_doc = sh.pose.clone();
-                    let mut mid_carry = sh.carry.clone();
+                    let mut mid_carry = sh.carry;
                     let mid_res = tanit_engine::cmd::reach_preview(&mut mid_doc, &state, &mid_reach, &mut mid_carry);
                     if matches!(collider.check_pose(&mid_doc), MotionCheck::Clear) {
                         lo = mid;
@@ -1095,7 +1095,7 @@ mod tests {
         let mut drag = h.app.viewport.joint_drag.take().unwrap();
         let local = drag.local;
         let super::Frames::Shown(sh) = &mut drag.frames else { panic!("a scratch drag") };
-        super::show(&mut h.app, 0, &[], local, sh, super::Aim { to: Vec3::ZERO, z: None });
+        super::show(&mut h.app, 0, &[], local, sh, super::Aim { to: Vec3::ZERO, z: None }, None);
         h.app.viewport.joint_drag = Some(drag);
         let failed = read_pose(&mut h);
         assert!(failed["pose"].is_null(), "{failed}");
@@ -1105,7 +1105,7 @@ mod tests {
         let (occurrence, local) = (drag.occurrence, drag.local);
         let super::Frames::Shown(sh) = &mut drag.frames else { panic!("a scratch drag") };
         let there = apply_point(&joints::occurrence_world(&sh.pose, occurrence), local);
-        super::show(&mut h.app, occurrence, &[], local, sh, super::Aim { to: there, z: None });
+        super::show(&mut h.app, occurrence, &[], local, sh, super::Aim { to: there, z: None }, None);
         h.app.viewport.joint_drag = Some(drag);
         let recovered = read_pose(&mut h);
         assert!(recovered["error"].is_null(), "{recovered}");

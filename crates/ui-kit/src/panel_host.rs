@@ -180,8 +180,8 @@ pub fn panel_host_control_label_opacity(
         let icon_rect = egui::Rect::from_center_size(center, egui::vec2(extent, extent));
         if chrome.icon_only {
             if let Some(transport) = icon.strip_prefix("timeline_").filter(|name| matches!(*name, "first" | "back" | "play" | "forward" | "last")) {
-                let glyph = if transport == "play" && chrome.selected { "pause" } else { transport };
-                crate::icons::glyphs::transport_glyph(&painter, icon_rect.center(), glyph, ink);
+                let draw_icon = if transport == "play" && chrome.selected { "timeline_stop" } else { icon };
+                crate::icons::paint_icon(&painter, icon_rect, draw_icon, if chrome.enabled { 1.0 } else { 0.5 });
             } else if matches!(icon, "timeline_1d" | "timeline_2d") {
                 // The timeline view switch keeps its blue chips, so it reads as timeline steps, not as the menu's dots.
                 crate::icons::paint_icon(&painter, icon_rect, icon, if chrome.enabled { 1.0 } else { 0.5 });

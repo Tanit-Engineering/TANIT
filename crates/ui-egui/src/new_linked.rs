@@ -20,14 +20,14 @@ fn new_with_extension(app: &mut SolveApp, extension: &'static str) {
     crate::project_tree::sync_from_sessions(app);
 }
 
-/// File › New Part: a design saved as `.scprt`.
+/// File › New Part: a design saved as `.tn`.
 pub(crate) fn new_part(app: &mut SolveApp) {
-    new_with_extension(app, tanit_engine::io::PART_EXT);
+    new_with_extension(app, tanit_engine::io::DESIGN_EXT);
 }
 
-/// File › New Assembly: a design saved as `.scasm`, opened in the Assembly workspace.
+/// File › New Assembly: a design saved as `.tn`, opened in the Assembly workspace.
 pub(crate) fn new_assembly(app: &mut SolveApp) {
-    new_with_extension(app, tanit_engine::io::ASSEMBLY_EXT);
+    new_with_extension(app, tanit_engine::io::DESIGN_EXT);
     let _ = crate::workspace::enter(app, "assembly");
 }
 
@@ -157,11 +157,11 @@ mod tests {
         path
     }
 
-    /// New Part and New Assembly make a design whose first Save offers its type; New Design after
-    /// them offers `.sc` again, even in the blank tab it keeps.
+    /// New Part and New Assembly make a design whose first Save offers `.tn`; New Design after
+    /// them clears `save_extension` again, even in the blank tab it keeps.
     #[test]
     fn new_part_and_assembly_offer_their_type_on_the_first_save() {
-        for (new, extension) in [(new_part as fn(&mut SolveApp), "scprt"), (new_assembly, "scasm")] {
+        for (new, extension) in [(new_part as fn(&mut SolveApp), "tn"), (new_assembly, "tn")] {
             let mut h = Harness::new();
             let offered = std::rc::Rc::new(std::cell::RefCell::new(Vec::<String>::new()));
             let seen = offered.clone();

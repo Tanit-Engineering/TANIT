@@ -213,6 +213,7 @@ for bin in tanit tanit-cli tanit-cli-bundle tanit-thumbnail-extension tanit-prev
   # lipo skips a missing input without an error, which would ship a one-architecture universal app.
   for i in "${inputs[@]}"; do test -s "$i" || { echo "missing $i" >&2; exit 1; }; done
   lipo -create -output "$WORK/bin/$bin" "${inputs[@]}"
+  chmod +x "$WORK/bin/$bin"
   lipo -info "$WORK/bin/$bin"
 done
 # Both programs ship without their symbol tables, as on Linux (packaging/linux/package.sh): about
@@ -233,6 +234,7 @@ cp "$WORK/bin/tanit" "$APP/Contents/MacOS/TANIT"
 # starts this app's own executable as the CLI (`TANIT --cli …`), so the app holds one copy of
 # the engine (about 0.86 GB) instead of two (about 1.36 GB).
 cp "$WORK/bin/tanit-cli-bundle" "$APP/Contents/MacOS/tanit-cli"
+chmod +x "$APP/Contents/MacOS/TANIT" "$APP/Contents/MacOS/tanit-cli"
 # Apple-compiled layered icon and older-macOS fallback (regeneration: assets/README.md).
 # Keep compiled resources so packaging also works on runners with older Xcode versions.
 cp "$ROOT/assets/icons/app/macos/exports/Assets.car" "$APP/Contents/Resources/Assets.car"
@@ -258,6 +260,7 @@ for ext in "${EXTENSIONS[@]}"; do
   appex="$APP/Contents/PlugIns/TANIT$name.appex"
   mkdir -p "$appex/Contents/MacOS"
   cp "$WORK/bin/tanit-$ext-extension" "$appex/Contents/MacOS/tanit-$ext-extension"
+  chmod +x "$appex/Contents/MacOS/tanit-$ext-extension"
   sed -e "s/@VERSION@/$VERSION/g" -e "s/@SHORT_VERSION@/$SHORT_VERSION/g" \
     "$ROOT/assets/platforms/macos/${name}Extension.Info.plist.in" >"$appex/Contents/Info.plist"
   plutil -lint "$appex/Contents/Info.plist"

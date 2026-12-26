@@ -98,7 +98,7 @@ fn save_part(s: &mut Session, p: &Value) -> Result<Value> {
         Some(given) => given.to_string(),
         None => {
             let name = s.doc.components.iter().find(|c| c.id == comp).map(|c| c.name.clone()).unwrap_or_default();
-            let file = folder_for(s, cmd, None)?.join(format!("{}.{}", file_stem(&name), tanit_io::PART_EXT));
+            let file = folder_for(s, cmd, None)?.join(format!("{}.{}", file_stem(&name), tanit_io::DESIGN_EXT));
             // The caller never saw this name: whatever is there is not theirs to have replaced.
             if already_there(&file) {
                 return Err(bad(cmd, format!("{} is already there (nothing was written; give `path` to write it, or another name)", file.display())));
@@ -148,7 +148,7 @@ fn split_all(s: &mut Session, p: &Value) -> Result<Value> {
         let stem = file_stem(&c.name);
         let mut n = 1;
         let file = loop {
-            let name = if n == 1 { format!("{stem}.{}", tanit_io::PART_EXT) } else { format!("{stem} ({n}).{}", tanit_io::PART_EXT) };
+            let name = if n == 1 { format!("{stem}.{}", tanit_io::DESIGN_EXT) } else { format!("{stem} ({n}).{}", tanit_io::DESIGN_EXT) };
             let file = folder.join(name);
             // Never the design's own file, nor one it links: those get another name.
             if taken.insert(tanit_io::vfs::name_key(&file.to_string_lossy())) && super::component_link::file_in_use(s, &file).is_none() {
@@ -197,7 +197,7 @@ fn split_all(s: &mut Session, p: &Value) -> Result<Value> {
         parts.push(SplitPart { component, name, path });
     }
     let stem = own.as_ref().and_then(|own| own.file_stem()).map(|x| x.to_string_lossy().into_owned()).unwrap_or_else(|| file_stem(&s.doc.name));
-    let assembly = folder.join(format!("{stem}.{}", tanit_io::ASSEMBLY_EXT)).to_string_lossy().into_owned();
+    let assembly = folder.join(format!("{stem}.{}", tanit_io::DESIGN_EXT)).to_string_lossy().into_owned();
     reply(cmd, SplitAllResult { parts, kept, assembly, warnings, param_warnings: Vec::new() })
 }
 

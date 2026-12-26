@@ -184,7 +184,7 @@ pub(crate) fn save_part(app: &mut SolveApp, component: u64) {
     }
     let Some(name) = app.session.doc.components.iter().find(|c| c.id == component).map(|c| c.name.clone()) else { return };
     let document = app.session.doc.clone();
-    let ext = tanit_engine::io::PART_EXT;
+    let ext = tanit_engine::io::DESIGN_EXT;
     app.pick_save(&format!("{name}.{ext}"), &[ext], move |app, path| {
         let Some(mut path) = path else { return };
         if !Arc::ptr_eq(&document, &app.session.doc) {
@@ -211,7 +211,7 @@ pub(crate) fn split_all(app: &mut SolveApp) {
     report(app, &result, "ui.split_part_files_done");
     let Some(assembly) = result["assembly"].as_str().map(str::to_string) else { return };
     let name = std::path::Path::new(&assembly).file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or(assembly);
-    let ext = tanit_engine::io::ASSEMBLY_EXT;
+    let ext = tanit_engine::io::DESIGN_EXT;
     app.pick_save(&name, &[ext], move |app, path| {
         let Some(mut path) = path else { return };
         if std::path::Path::new(&path).extension().is_none() {
