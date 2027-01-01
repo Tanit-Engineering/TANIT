@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  TANIT MSI (WiX Toolset v5, plus the UI and Util extensions). Built by package.ps1:
+
+    wix build tanit.wxs -arch x64 -ext WixToolset.UI.wixext -ext WixToolset.Util.wixext
+      -culture en-US -loc tanit.en-us.wxl -d Version=1.2.3 -d DisplayVersion=1.2.3-rc.1
+      -d SortableVersion=00001.00002.00003 -d BinDir=... -d IconPath=... -o out.msi
+
+  A setup wizard: Welcome, who to install for (all users, the default, or just me), install folder
+  (Program Files\TANIT, or %LocalAppData%\Programs\TANIT just for me; an update keeps
+  the installed scope and folder and skips both pages), Ready, progress, and a Finish page with a
+  ticked "Launch TANIT" box. Installs a Start Menu shortcut, tanit-cli (and adds its folder to the system PATH), the licence files (including
+  THIRD-PARTY-LICENSES.txt), makes TANIT the owner of `.sc` (and of the older `.solidcraft`), of the linked design files
+  (`.scprt`, `.scasm`, `.scdwg`, `.scdwgt`, each with its own icon) and of `tanit://` links, and offers it under
+  "Open with" for STEP, IGES, 3MF and STL. `msiexec /qn` installs silently.
+
+  Install scope (docs/book/src/guide/getting-started.md, "Installing on Windows"). The package is
+  per-machine exactly as before unless asked otherwise: ALLUSERS=1, and the Word Count summary
+  keeps elevation, so `msiexec /i tanit.msi /qn` and an update behave as they always have.
+  "Just for me" is Windows Installer's per-user context: `ALLUSERS=2 MSIINSTALLPERUSER=1` on the
+  command line, or the choice in the wizard. Then the folder is %LocalAppData%\Programs\TANIT,
+  HKMU registry values and the file types go to HKCU, the Start menu shortcut to the user's own
+  Start menu, tanit-cli to the user's PATH, and no administrator is needed. A per-user
+  install is updated in its own context (the wizard finds it, the in-app updater passes the two
+  properties); Windows keeps the two contexts apart, so a per-user and a per-machine install
+  can live side by side, each updated on its own.
+  Adapted from PhotoCraft's (storytold/photocraft, Apache-2.0; see ATTRIBUTION.md).
+-->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+  <!-- This install is per-user ("just for me"). Windows Installer clears ALLUSERS for a per-user
+       install, or leaves ALLUSERS=2 with MSIINSTALLPERUSER=1; both mean the user's own context. -->
+  <?define PerUser = (NOT ALLUSERS OR (ALLUSERS=2 AND MSIINSTALLPERUSER=1)) ?>
+  <!-- Never change the UpgradeCode: it is what lets a new MSI replace every earlier install,
+       including those from before the product was renamed (docs/compatibility.md). -->
+  <Package
+      Name="TANIT"
+      Manufacturer="TANIT contributors"
+      Version="$(var.Version)"
+      UpgradeCode="302B2F2E-F38E-42EC-A6FC-FAD2B723F66E"
+      Scope="perMachine"
+      Compressed="yes"
+      Language="1033">
+    <SummaryInformation Description="TANIT parametric 3D CAD" Manufacturer="TANIT contributors" />
+    <!-- Same-version upgrades let successive pre-releases of one X.Y.Z replace each other.
+         The new version is installed first and the old one removed afterwards
+         (afterInstallExecute), so tanit.exe and the Start menu shortcut stay at their path
+         through an update: removing them first made Windows drop a Start menu or taskbar pin on
+         every update (#9366). This relies on the component rules: a component keeps its GUID and
+         its files keep their names and folder; a file that moves or is renamed gets a new
+         component. The Start menu shortcut is part of the TanitApp component and is not
+         advertised, so removing the old product leaves it in place (see StartMenuShortcut for the
+         one upgrade path that still loses it). -->
+    <MajorUpgrade AllowSameVersionUpgrades="yes" Schedule="afterInstallExecute"
+        DowngradeErrorMessage="A newer version of TANIT is already installed." />
+    <!-- With the old files still in place during the install, the default rules ("o": replace
+         only an older file version) would keep the old tanit.exe of a pre-release or nightly
+         of the same X.Y.Z, whose file version is the same. "a" replaces every file; all of them
+         are TANIT's own. -->
+    <Property Id="REINSTALLMODE" Value="amus" />
+    <!-- Never restart the computer at the end of an install or update, whoever starts it: the
+         in-app updater of an older TANIT runs `msiexec /passive` without REBOOT, and Windows
+         then restarted the PC by itself when a file was in use (#18774). A file that is in use is
+         replaced at the next restart instead. -->
+    <Property Id="REBOOT" Value="ReallySuppress" />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <!-- This MSI icon is only for Programs and Features. A shortcut must use the installed
+         executable's embedded icon instead: Windows caches an MSI Icon-table image under the
+         ProductCode, then removes that old path on upgrade (#9366). -->
+    <Icon Id="TanitIcon.exe" SourceFile="$(var.IconPath)" />
+    <Property Id="ARPPRODUCTICON" Value="TanitIcon.exe" />
+    <Property Id="ARPURLINFOABOUT" Value="https://docs.tanitengineering.tn/" />
+    <Property Id="ARPURLUPDATEINFO" Value="https://github.com/Tanit-Engineering/TANIT/releases" />
+    <Property Id="ARPHELPLINK" Value="https://github.com/Tanit-Engineering/TANIT/issues" />
+
+    <StandardDirectory Id="ProgramFiles6432Folder">
+      <Directory Id="INSTALLFOLDER" Name="TANIT" />
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder" />
+
+    <!-- An upgrade installs where the user put the previous version (written by TanitApp,
+         under HKLM for all users and HKCU just for me). Each context reads only its own record. -->
+    <!-- A pre-rename install recorded a different key, which isn't read: its upgrade (same
+         UpgradeCode) removes the old folder and installs into Program Files\TANIT
+         (docs/compatibility.md). -->
+    <Property Id="TANITMACHINEDIR">
+      <RegistrySearch Id="PreviousInstallFolder" Root="HKLM" Key="Software\TANIT" Name="InstallDir" Type="raw" />
+    </Property>
+    <Property Id="TANITUSERDIR">
+      <RegistrySearch Id="PreviousUserInstallFolder" Root="HKCU" Key="Software\TANIT" Name="InstallDir" Type="raw" />
+    </Property>
+    <Property Id="TANITUSERVERSION">
+      <RegistrySearch Id="PreviousUserVersion" Root="HKCU" Key="Software\TANIT" Name="SortableVersion" Type="raw" />
+    </Property>
+    <Property Id="TANITUSERPRODUCT">
+      <RegistrySearch Id="PreviousUserProductCode" Root="HKCU" Key="Software\TANIT" Name="ProductCode" Type="raw" />
+    </Property>
+    <!-- The program itself in that folder: a record alone (a folder deleted by hand) is no install. -->
+    <Property Id="TANITUSEREXE">
+      <RegistrySearch Id="PreviousUserInstallExe" Root="HKCU" Key="Software\TANIT" Name="InstallDir" Type="directory">
+        <FileSearch Id="PreviousUserInstallExeFile" Name="tanit.exe" />
+      </RegistrySearch>
+    </Property>
+    <!-- After the wizard's own scope actions below (InstallUISequence), before costing. -->
+    <SetProperty Id="INSTALLFOLDER" Action="SetInstallFolderMachine" Value="[TANITMACHINEDIR]" Before="CostInitialize" Sequence="both"
+        Condition="TANITMACHINEDIR AND NOT $(var.PerUser)" />
+    <SetProperty Id="INSTALLFOLDER" Action="SetInstallFolderUser" Value="[TANITUSERDIR]" After="SetInstallFolderMachine" Sequence="both"
+        Condition="TANITUSERDIR AND $(var.PerUser)" />
+    <!-- Just for me, a first install: the user's own programs folder (FOLDERID_UserProgramFiles). -->
+    <SetProperty Id="INSTALLFOLDER" Action="SetInstallFolderUserDefault" Value="[LocalAppDataFolder]Programs\TANIT\" After="SetInstallFolderUser" Sequence="both"
+        Condition="NOT INSTALLFOLDER AND $(var.PerUser)" />
+
+    <!-- The wizard (full UI only; `/qn` and `/passive` skip it and take the command line as it is).
+         A scope given on the command line is kept and its page skipped. -->
+    <SetProperty Id="TanitScopeFixed" Action="SetTanitScopeFixed" Value="1" After="AppSearch" Sequence="ui"
+        Condition="MSIINSTALLPERUSER=1 OR NOT ALLUSERS" />
+    <!-- Only a per-user TANIT is installed: update it there, as a per-machine one is. The
+         wizard's process keeps the context it started in (all users), where FindRelatedProducts
+         can't see a per-user install, and the install reuses the wizard's result. So the wizard
+         names the per-user version to replace itself, from the ProductCode it recorded. -->
+    <SetProperty Id="TanitUserUpgrade" Action="SetTanitUserUpgrade" Value="1" After="SetTanitScopeFixed" Sequence="ui"
+        Condition="TANITUSEREXE AND TANITUSERPRODUCT AND NOT TANITMACHINEDIR AND NOT WIX_UPGRADE_DETECTED AND NOT TanitScopeFixed AND NOT (TANITUSERVERSION &gt; &quot;$(var.SortableVersion)&quot;)" />
+    <!-- MajorUpgrade's downgrade check can't see that install either: refuse an older version
+         here (SortableVersion is zero-padded, so strings compare as versions). -->
+    <SetProperty Id="TanitUserDowngrade" Action="SetTanitUserDowngrade" Value="1" After="SetTanitUserUpgrade" Sequence="ui"
+        Condition="TANITUSEREXE AND NOT TANITMACHINEDIR AND NOT WIX_UPGRADE_DETECTED AND NOT TanitScopeFixed AND TANITUSERVERSION &gt; &quot;$(var.SortableVersion)&quot;" />
+    <Launch Condition="NOT TanitUserDowngrade" Message="A newer version of TANIT is already installed." />
+    <SetProperty Id="ALLUSERS" Action="SetPerUserUpgradeAllUsers" Value="2" After="SetTanitUserUpgrade" Sequence="ui"
+        Condition="TanitUserUpgrade" />
+    <SetProperty Id="MSIINSTALLPERUSER" Action="SetPerUserUpgradeInstall" Value="1" After="SetPerUserUpgradeAllUsers" Sequence="ui"
+        Condition="TanitUserUpgrade" />
+    <SetProperty Id="WIX_UPGRADE_DETECTED" Action="SetPerUserUpgradeProduct" Value="[TANITUSERPRODUCT]" After="SetPerUserUpgradeInstall" Sequence="ui"
+        Condition="TanitUserUpgrade" />
+    <!-- The two folders the scope page switches between; an earlier install's folder in each. -->
+    <SetProperty Id="TanitMachineFolder" Action="SetTanitMachineFolder" Value="[INSTALLFOLDER]" After="CostFinalize" Sequence="ui" Condition="NOT $(var.PerUser)" />
+    <SetProperty Id="TanitUserFolder" Action="SetTanitUserFolder" Value="[LocalAppDataFolder]Programs\TANIT\" After="SetTanitMachineFolder" Sequence="ui" />
+    <Property Id="TanitScope" Value="machine" />
+
+    <Feature Id="Main" Title="TANIT" Level="1">
+      <ComponentGroupRef Id="TanitFiles" />
+    </Feature>
+
+    <!-- WixUI_InstallDir without its licence page (MIT OR Apache-2.0: nothing to accept). -->
+    <ui:WixUI Id="WixUI_InstallDir" InstallDirectory="INSTALLFOLDER" />
+    <UI>
+      <DialogRef Id="TanitScopeDlg" />
+      <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="TanitScopeDlg" Order="2" Condition="NOT Installed" />
+      <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="InstallDirDlg" Order="3" Condition="NOT Installed AND TanitScopeFixed" />
+      <Publish Dialog="InstallDirDlg" Control="Back" Event="NewDialog" Value="TanitScopeDlg" Order="2" />
+      <Publish Dialog="InstallDirDlg" Control="Back" Event="NewDialog" Value="WelcomeDlg" Order="3" Condition="TanitScopeFixed" />
+      <!-- An update keeps the scope and folder of the installed version: the components keep their
+           GUIDs (see MajorUpgrade), so they must not move to another folder. -->
+      <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="VerifyReadyDlg" Order="4" Condition="NOT Installed AND (WIX_UPGRADE_DETECTED OR TanitUserUpgrade)" />
+      <Publish Dialog="VerifyReadyDlg" Control="Back" Event="NewDialog" Value="WelcomeDlg" Order="3" Condition="NOT Installed AND (WIX_UPGRADE_DETECTED OR TanitUserUpgrade)" />
+      <Publish Dialog="ExitDialog" Control="Finish" Event="DoAction" Value="LaunchTanit"
+          Condition="WIXUI_EXITDIALOGOPTIONALCHECKBOX = 1 AND NOT Installed" />
+    </UI>
+
+    <Property Id="TanitVersion" Value="$(var.DisplayVersion)" />
+    <Property Id="WIXUI_EXITDIALOGOPTIONALTEXT" Value="TANIT $(var.DisplayVersion) is installed. You can start it any time from the Start menu." />
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="Launch TANIT" />
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOX" Value="1" />
+    <Property Id="WixShellExecTarget" Value="[#TanitExe]" />
+    <!-- Runs in the wizard's own (unelevated) process, so the app starts as the user. -->
+    <CustomAction Id="LaunchTanit" BinaryRef="Wix4UtilCA_$(sys.BUILDARCHSHORT)" DllEntry="WixShellExec" Impersonate="yes" Return="ignore" />
+  </Package>
+
+  <!-- Who to install for. All users stays the default: the same per-machine install as always. -->
+  <Fragment>
+    <UI>
+      <TextStyle Id="WixUI_Font_Emphasized" FaceName="Tahoma" Size="8" Bold="yes" />
+      <Dialog Id="TanitScopeDlg" Width="370" Height="270" Title="!(loc.InstallScopeDlg_Title)">
+        <Control Id="BannerBitmap" Type="Bitmap" X="0" Y="0" Width="370" Height="44" TabSkip="no" Text="!(loc.InstallScopeDlgBannerBitmap)" />
+        <Control Id="BannerLine" Type="Line" X="0" Y="44" Width="370" Height="0" />
+        <Control Id="BottomLine" Type="Line" X="0" Y="234" Width="370" Height="0" />
+        <Control Id="Title" Type="Text" X="15" Y="6" Width="200" Height="15" Transparent="yes" NoPrefix="yes" Text="!(loc.TanitScopeDlgTitle)" />
+        <Control Id="Description" Type="Text" X="25" Y="23" Width="280" Height="15" Transparent="yes" NoPrefix="yes" Text="!(loc.TanitScopeDlgDescription)" />
+        <Control Id="Scope" Type="RadioButtonGroup" X="20" Y="55" Width="330" Height="130" Property="TanitScope">
+          <RadioButtonGroup Property="TanitScope">
+            <RadioButton Value="machine" X="0" Y="0" Width="320" Height="16" Text="!(loc.TanitScopeDlgPerMachine)" />
+            <RadioButton Value="user" X="0" Y="62" Width="320" Height="16" Text="!(loc.TanitScopeDlgPerUser)" />
+          </RadioButtonGroup>
+        </Control>
+        <Control Id="PerMachineDescription" Type="Text" X="37" Y="73" Width="310" Height="40" NoPrefix="yes" Text="!(loc.TanitScopeDlgPerMachineDescription)" />
+        <Control Id="PerUserDescription" Type="Text" X="37" Y="135" Width="310" Height="40" NoPrefix="yes" Text="!(loc.TanitScopeDlgPerUserDescription)" />
+        <Control Id="Back" Type="PushButton" X="180" Y="243" Width="56" Height="17" Text="!(loc.WixUIBack)">
+          <Publish Event="NewDialog" Value="WelcomeDlg" />
+        </Control>
+        <Control Id="Next" Type="PushButton" X="236" Y="243" Width="56" Height="17" Default="yes" Text="!(loc.WixUINext)">
+          <Publish Property="ALLUSERS" Value="1" Order="1" Condition="TanitScope = &quot;machine&quot;" />
+          <Publish Property="MSIINSTALLPERUSER" Value="{}" Order="2" Condition="TanitScope = &quot;machine&quot;" />
+          <Publish Property="INSTALLFOLDER" Value="[TanitMachineFolder]" Order="3" Condition="TanitScope = &quot;machine&quot; AND TanitMachineFolder" />
+          <Publish Property="ALLUSERS" Value="2" Order="4" Condition="TanitScope = &quot;user&quot;" />
+          <Publish Property="MSIINSTALLPERUSER" Value="1" Order="5" Condition="TanitScope = &quot;user&quot;" />
+          <Publish Property="INSTALLFOLDER" Value="[TanitUserFolder]" Order="6" Condition="TanitScope = &quot;user&quot;" />
+          <Publish Event="NewDialog" Value="InstallDirDlg" Order="7" />
+        </Control>
+        <Control Id="Cancel" Type="PushButton" X="304" Y="243" Width="56" Height="17" Cancel="yes" Text="!(loc.WixUICancel)">
+          <Publish Event="SpawnDialog" Value="CancelDlg" />
+        </Control>
+      </Dialog>
+    </UI>
+  </Fragment>
+
+  <Fragment>
+    <ComponentGroup Id="TanitFiles" Directory="INSTALLFOLDER">
+      <!-- A new GUID with the rename: the key file changed name. The UpgradeCode above is
+           unchanged, so this MSI major-upgrades a pre-rename install. -->
+      <Component Id="TanitApp" Guid="92B7F59D-12FA-4FC9-B3ED-0FCC69CBCCF3">
+        <File Id="TanitExe" Source="$(var.BinDir)\tanit.exe" KeyPath="yes">
+          <!-- The shortcut is "TANIT.lnk" again. Releases 0.30.1 and earlier advertised their
+               shortcut, and an advertised shortcut is removed with its feature, by file name: when
+               the old product is removed after this one is installed (afterInstallExecute), its
+               ShortcutRemove deletes "TANIT.lnk" and nothing recreates it. So upgrading
+               straight from 0.30.1 or older can leave no Start menu entry until the user reinstalls
+               or repairs. We accept that: those releases are many versions old. Later releases
+               write a non-advertised shortcut of this name, which the old removal does not touch,
+               and an update keeps it in place. 0.42 shipped it as "TANIT CAD"; the RemoveFile
+               below deletes that leftover so an install or upgrade does not leave two entries. -->
+          <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="TANIT"
+              Description="TANIT parametric 3D CAD" WorkingDirectory="INSTALLFOLDER" Advertise="no" />
+        </File>
+        <RemoveFile Id="RemoveStartMenuShortcutCad" Directory="ProgramMenuFolder" Name="TANIT CAD.lnk" On="both" />
+
+        <!-- .sc: TANIT's own format; TANIT is its default app. -->
+        <ProgId Id="Tanit.Design" Description="TANIT Design" Icon="TanitExe" IconIndex="0">
+          <Extension Id="sc" ContentType="application/x-solidcraft">
+            <Verb Id="open" Command="Open" TargetFile="TanitExe" Argument="&quot;%1&quot;" />
+          </Extension>
+        </ProgId>
+        <!-- Linked design files: the same container as .sc, named for what they hold, each with its
+             own document icon (assets/icons/documents). TANIT is their default app. -->
+        <ProgId Id="Tanit.Part" Description="TANIT Part" Icon="PartIcon" IconIndex="0">
+          <Extension Id="scprt" ContentType="application/x-solidcraft-part">
+            <Verb Id="open" Command="Open" TargetFile="TanitExe" Argument="&quot;%1&quot;" />
+          </Extension>
+        </ProgId>
+        <ProgId Id="Tanit.Assembly" Description="TANIT Assembly" Icon="AssemblyIcon" IconIndex="0">
+          <Extension Id="scasm" ContentType="application/x-solidcraft-assembly">
+            <Verb Id="open" Command="Open" TargetFile="TanitExe" Argument="&quot;%1&quot;" />
+          </Extension>
+        </ProgId>
+        <ProgId Id="Tanit.Drawing" Description="TANIT Drawing" Icon="DrawingIcon" IconIndex="0">
+          <Extension Id="scdwg" ContentType="application/x-solidcraft-drawing">
+            <Verb Id="open" Command="Open" TargetFile="TanitExe" Argument="&quot;%1&quot;" />
+          </Extension>
+        </ProgId>
+        <ProgId Id="Tanit.DrawingTemplate" Description="TANIT Drawing Template" Icon="DrawingTemplateIcon" IconIndex="0">
+          <Extension Id="scdwgt" ContentType="application/x-solidcraft-drawing-template">
+            <Verb Id="open" Command="Open" TargetFile="TanitExe" Argument="&quot;%1&quot;" />
+          </Extension>
+        </ProgId>
+        <!-- STEP, IGES and meshes: offered under "Open with", never forced as the default
+             (the rest of their registration is in tanit-registry.wxi). -->
+        <ProgId Id="Tanit.Model" Description="3D model" Icon="TanitExe" IconIndex="0" />
+      </Component>
+
+      <!-- Everything else TANIT registers, under HKMU: HKLM for all users, HKCU just for me.
+           One component per scope, each with a GUID of its own: a component installed in both
+           contexts at once (both kinds of install on one PC) keeps its per-user registry values
+           when the per-user install is removed, which would leave this user's .sc files and
+           tanit:// links pointing at a deleted program. -->
+      <Component Id="TanitRegistryMachine" Guid="A06B316A-99E3-4039-BE4A-F8069E366E14" Condition="NOT $(var.PerUser)">
+        <?include tanit-registry.wxi ?>
+      </Component>
+      <Component Id="TanitRegistryUser" Guid="5227DD37-3297-4A66-9D95-29925E718F38" Condition="$(var.PerUser)">
+        <?include tanit-registry.wxi ?>
+        <!-- The same goes for the Start menu shortcut (part of TanitApp): removed with the
+             per-user install, from the user's own Start menu only. -->
+        <!-- Which version is installed, for the wizard's per-user update (SetPerUserUpgradeProduct). -->
+        <RegistryValue Root="HKMU" Key="Software\TANIT" Name="ProductCode" Value="[ProductCode]" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\TANIT" Name="SortableVersion" Value="$(var.SortableVersion)" Type="string" />
+        <RemoveFile Id="RemoveUserStartMenuShortcut" Directory="ProgramMenuFolder" Name="TANIT.lnk" On="uninstall" />
+      </Component>
+
+      <!-- The document icons the file types above show (several unversioned files: an explicit GUID, WIX0367). -->
+      <Component Id="TanitDocumentIcons" Guid="54FC7788-3450-4DB4-A579-6FFD1D23FBEF" Subdirectory="icons">
+        <File Id="PartIcon" Source="$(var.BinDir)\icons\part.ico" KeyPath="yes" />
+        <File Id="AssemblyIcon" Source="$(var.BinDir)\icons\assembly.ico" />
+        <File Id="DrawingIcon" Source="$(var.BinDir)\icons\drawing.ico" />
+        <File Id="DrawingTemplateIcon" Source="$(var.BinDir)\icons\drawing-template.ico" />
+      </Component>
+
+      <Component Id="TanitCli">
+        <File Id="TanitCliExe" Source="$(var.BinDir)\tanit-cli.exe" KeyPath="yes" />
+      </Component>
+      <!-- The install folder on the PATH, so MCP clients and shells find `tanit-cli` by name;
+           removed again on uninstall. The system PATH for all users, the user's own PATH just for
+           me (writing the system one needs an administrator). -->
+      <Component Id="TanitPathMachine" Guid="66CD3895-5278-433F-B027-62A59524D39B" Condition="NOT $(var.PerUser)">
+        <RegistryValue Root="HKMU" Key="Software\TANIT" Name="CliOnPath" Value="system" Type="string" KeyPath="yes" />
+        <Environment Id="TanitPath" Name="PATH" Value="[INSTALLFOLDER]" Action="set" Part="last" System="yes" Permanent="no" />
+      </Component>
+      <Component Id="TanitPathUser" Guid="5D12FD25-BB5D-4E69-9B71-909EFD8E0BBF" Condition="$(var.PerUser)">
+        <RegistryValue Root="HKMU" Key="Software\TANIT" Name="CliOnPath" Value="user" Type="string" KeyPath="yes" />
+        <Environment Id="TanitUserPath" Name="PATH" Value="[INSTALLFOLDER]" Action="set" Part="last" System="no" Permanent="no" />
+      </Component>
+      <!-- Several unversioned files: an explicit GUID (WIX0367). -->
+      <Component Id="TanitLicences" Guid="E7BED106-2D36-46E9-B73C-C09D3316F544">
+        <File Id="LicenseMit" Source="$(var.BinDir)\LICENSE-MIT" KeyPath="yes" />
+        <File Id="LicenseApache" Source="$(var.BinDir)\LICENSE-APACHE" />
+        <File Id="Notice" Source="$(var.BinDir)\NOTICE" />
+        <File Id="ThirdParty" Source="$(var.BinDir)\THIRD-PARTY-LICENSES.txt" />
+      </Component>
+    </ComponentGroup>
+  </Fragment>
+</Wix>

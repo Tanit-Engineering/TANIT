@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Isometric Solid -->
+  <path d="M32 9L50 19L50 31" stroke="currentColor" />
+  <path d="M32 51L14 41L14 19L32 9" stroke="currentColor" />
+  <path d="M14 19L32 29L50 19" stroke="currentColor" />
+  <path d="M32 29L32 51" stroke="currentColor" />
+  <!-- Certification Checkmark (#2EA043) -->
+  <path d="M37 45L44 52L57 37" stroke="#2EA043" stroke-width="3.8" />
+</svg>

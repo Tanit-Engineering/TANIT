@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <path d="M10 50L38 22L42 26L14 54Z" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round" />
+  <path d="M38 22L44 16L48 20L42 26Z" fill="currentColor" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round" />
+  <path d="M50 6Q50 12 56 12Q50 12 50 18Q50 12 44 12Q50 12 50 6Z" fill="currentColor" />
+  <path d="M31 6Q31 10 35 10Q31 10 31 14Q31 10 27 10Q31 10 31 6Z" fill="currentColor" />
+  <path d="M54 27Q54 31 58 31Q54 31 54 35Q54 31 50 31Q54 31 54 27Z" fill="currentColor" />
+</svg>

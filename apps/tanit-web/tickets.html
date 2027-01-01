@@ -1,0 +1,347 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Tickets · TANIT</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{--bg:#fff;--surface:#F6F8FA;--border:#D0D7DE;--text:#1F2328;--dim:#656D76;--accent:#2EA043;--btn:#1f7a33;--red:#cf222e;--blue:#0969da;--amber:#9a6700;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0D1117;--surface:#161B22;--border:#30363D;--text:#C9D1D9;--dim:#8B949E;--red:#f85149;--blue:#58a6ff;--amber:#d29922;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0D1117;--surface:#161B22;--border:#30363D;--text:#C9D1D9;--dim:#8B949E;--red:#f85149;--blue:#58a6ff;--amber:#d29922;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px));-webkit-text-size-adjust:100%;text-size-adjust:100%}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:15px/1.6 Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);padding:8px;padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+a,button,summary,input,select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.panel,header,footer{background:var(--surface);border:1px solid var(--border);border-radius:14px}
+header{position:sticky;top:calc(8px + env(safe-area-inset-top,0px));z-index:5;display:flex;align-items:center;gap:14px;padding:8px 14px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;margin-right:auto}.logo svg{width:28px;height:28px;fill:var(--accent)}
+nav{display:flex;gap:20px;color:var(--dim);font-weight:500;margin-right:8px}nav a:hover,nav a[aria-current=page]{color:var(--text)}
+.btn{display:inline-block;border:1px solid var(--border);border-radius:10px;padding:8px 16px;font:600 14px Inter,sans-serif;background:var(--bg);color:var(--text);cursor:pointer;text-align:center}
+#theme,#menu{padding:8px;display:grid;place-items:center}#theme svg,#menu svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#menu{display:none}#menu .m2,#menu[aria-expanded=true] .m1{display:none}#menu[aria-expanded=true] .m2{display:inline}
+.btn:hover{border-color:var(--accent)}.primary{background:var(--btn);border-color:var(--btn);color:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+main{max-width:1180px;margin:auto}
+.pg{padding:48px 8px 0}.pg h1{font-size:clamp(30px,4.4vw,44px);line-height:1.08;letter-spacing:-.03em}.pg .lead{color:var(--dim);max-width:65ch;margin:8px 0 0}
+.pghead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--bg)}
+.seg button{white-space:nowrap;font:600 13px Inter,sans-serif;padding:8px 12px;border:0;background:none;color:var(--dim);cursor:pointer}
+.seg button:hover{color:var(--text)}.seg button[aria-pressed=true]{background:var(--btn);color:#fff}
+.seg button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.notice{padding:12px 16px;margin-bottom:8px;border-color:var(--amber);color:var(--dim);font-size:14px}.notice b{color:var(--text)}
+.notice.err{border-color:var(--red)}
+.fine{color:var(--dim);font-size:13px;margin-top:16px;max-width:75ch}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.tools input,.tools select{font:500 14px Inter,sans-serif;color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:8px 12px;min-height:38px}
+.tools input{flex:1 1 220px;min-width:0}.tools input:focus-visible,.tools select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tcount{color:var(--dim);font-size:13px;margin:12px 2px}
+.tk .ttl{display:flex;gap:10px;align-items:center;min-width:0}.tk .ttl span{overflow:hidden;text-overflow:ellipsis}
+.tk .meta{grid-column:1/-1;font-weight:400;font-size:13px;color:var(--dim)}
+.tag{flex:none;font:600 11px/1 Inter,sans-serif;padding:4px 8px;border-radius:99px;border:1px solid currentColor;text-transform:capitalize;color:var(--dim);white-space:nowrap}
+.tag[data-k=bug]{color:var(--red)}.tag[data-k=security]{color:var(--red);font-weight:700}.tag[data-k=feature]{color:var(--blue)}.tag[data-k=open]{color:var(--accent)}.tag[data-k=progress]{color:var(--amber)}
+.manage{margin:16px 0;border:1px solid var(--border);border-radius:10px;background:var(--bg)}.manage summary{padding:10px 14px;cursor:pointer;font-weight:600;font-size:13px;color:var(--dim)}.manage .mb{padding:0 14px 14px;display:grid;gap:8px}.manage input,.manage select,.manage textarea{width:100%;font:500 13px Inter,sans-serif;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:7px 10px}.manage .mmsg{font-size:13px}.btn.danger{color:var(--red);border-color:var(--red)}
+button.tk{display:grid;grid-template-columns:1fr auto;gap:4px 12px;width:100%;margin-bottom:8px;padding:14px 18px;text-align:left;font:600 15px/1.6 Inter,system-ui,sans-serif;color:var(--text);cursor:pointer}
+button.tk:hover{border-color:var(--accent)}button.tk:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tk .pv{grid-column:1/-1;font-weight:400;font-size:14px;color:var(--dim);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+dialog.tdlg{border:1px solid var(--border);border-radius:14px;background:var(--surface);color:var(--text);padding:0;width:min(680px,calc(100% - 16px));max-height:calc(100dvh - 32px);margin:auto;overflow:hidden}
+dialog.tdlg::backdrop{background:rgba(1,4,9,.62)}html:has(dialog[open]){overflow:hidden}
+.dgi{padding:20px 22px 22px;overflow:auto;max-height:calc(100dvh - 34px)}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.dh .row{gap:6px}
+.dgi h2{font-size:22px;margin:0 0 4px;overflow-wrap:anywhere}.dgi .sub{color:var(--dim);font-size:13px}
+.dd{white-space:pre-wrap;overflow-wrap:anywhere;margin:16px 0;padding:14px 16px;background:var(--bg);border:1px solid var(--border);border-radius:10px;max-height:40vh;overflow:auto}
+.dg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 20px;margin-bottom:16px}.dg dt{font-size:12px;color:var(--dim)}.dg dd{font-weight:600;overflow-wrap:anywhere}
+.dgi h3.sh{font-size:14px;margin:0 0 8px}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:16px}
+.shots button.shot{display:block;padding:0;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--bg);cursor:pointer;width:100%}.shots button.shot:hover{border-color:var(--accent)}
+.shots img{display:block;width:100%;height:110px;object-fit:cover}
+.lightbox{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;background:rgba(1,4,9,.9)}.lightbox[hidden]{display:none}
+.lightbox .lb-stage{position:relative;display:flex;align-items:center;justify-content:center;width:100%;max-width:1100px;flex:1;min-height:0}
+.lightbox img{max-width:100%;max-height:78dvh;object-fit:contain;border-radius:10px;border:1px solid var(--border);background:#0d1117}
+.lightbox .lb-nav{position:absolute;top:50%;transform:translateY(-50%);min-width:44px;min-height:44px;border-radius:99px;font-size:20px;line-height:1;padding:0}.lightbox .lb-prev{left:8px}.lightbox .lb-next{right:8px}
+.lightbox .lb-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;width:100%;max-width:1100px;color:#e6edf3;font-size:13px}.lightbox .lb-cap{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:50vw}
+.txts{display:grid;gap:8px;margin-bottom:16px}
+.txtcard{border:1px solid var(--border);border-radius:10px;background:var(--bg);overflow:hidden}
+.txtcard .th{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--border);font-size:13px;color:var(--dim)}
+.txtcard .th b{color:var(--text);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.txtcard .th a{color:var(--blue);font-size:12px;white-space:nowrap}.txtcard .th a:hover{text-decoration:underline}
+.txtcard pre{margin:0;padding:10px 12px;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:240px;overflow:auto;color:var(--text)}
+.files{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.files a,.files button.fbtn{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);font:500 13px Inter,sans-serif;cursor:pointer}.files a:hover,.files button.fbtn:hover{border-color:var(--accent)}
+.mchoice{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(1,4,9,.62)}.mchoice[hidden]{display:none}
+.mchoice .mc{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;width:min(420px,100%);display:grid;gap:12px}.mchoice h3{font-size:17px;margin:0;overflow-wrap:anywhere}.mchoice p{color:var(--dim);font-size:14px;margin:0}
+.cmt{border-left:3px solid var(--accent);background:var(--bg);border-radius:0 10px 10px 0;padding:10px 14px;margin-bottom:8px}
+.cmt .ch{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--dim)}.cmt .ch b{color:var(--text)}
+.cmt p{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:4px}
+.more{display:block;margin:12px auto 0}.more[hidden]{display:none}
+footer{max-width:1180px;margin:88px auto 0;padding:24px;color:var(--dim);font-size:13px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:24px;margin-bottom:24px}.cols b{display:block;color:var(--text);margin-bottom:6px}.cols a{display:block;padding:2px 0}.cols a:hover{color:var(--accent)}
+@media(max-width:980px){
+ nav{display:none}#menu{display:grid}header{gap:8px}
+ nav.open{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:calc(100% + 6px);margin:0;padding:6px;background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:0 12px 32px rgba(1,4,9,.35);max-height:calc(100dvh - 96px);overflow:auto}
+ nav.open a{display:flex;align-items:center;min-height:46px;padding:0 14px;border-radius:10px;font-size:16px}
+ nav.open a:hover,nav.open a[aria-current=page]{background:var(--bg);color:var(--text)}
+}
+@media(max-width:820px){
+ footer{margin-top:56px;padding:20px}.pg{padding-top:28px}.pghead{margin-bottom:14px}
+ .cols{grid-template-columns:1fr 1fr;gap:20px 16px}.cols>div:first-child{grid-column:1/-1}.cols a{display:flex;align-items:center;min-height:44px;padding:0}
+ dialog.tdlg{margin:auto 8px 8px;width:calc(100% - 16px);max-height:calc(100dvh - 16px)}
+ .dgi{padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px))}.dh{flex-wrap:wrap}
+ .tk .ttl span:last-child{white-space:normal}
+}
+@media(pointer:coarse),(max-width:820px){
+ .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+ #theme,#menu{min-width:44px;min-height:44px}.logo{min-height:44px}.seg button{min-height:44px;padding:0 11px}
+ .tools input,.tools select{font-size:16px;min-height:44px}button.tk{padding:14px 16px}.more{min-width:160px}
+}
+</style></head><body>
+<header><a class="logo" href="./landing/index.html"><svg viewBox="0 0 128 128" aria-hidden="true"><circle cx="64" cy="24" r="11"/><polygon points="18,34 26,34 34,44 94,44 102,34 110,34 98,51 30,51"/><polygon points="64,57 24,112 104,112"/></svg>TANIT</a>
+<nav id="nav"><a href="./landing/index.html#preview">Preview</a><a href="./landing/index.html#modules">Modules</a><a href="./landing/index.html#cad">CAD</a><a href="./landing/index.html#build">Build</a><a href="./landing/index.html#community">Community</a><a href="./metrics.html">Metrics</a><a href="./tickets.html" aria-current="page">Tickets</a><a href="./landing/index.html#support">Donate</a></nav>
+<button class="btn" id="theme" type="button"></button><a class="btn primary" href="./landing/index.html#download">Download</a><button class="btn" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="m1" d="M4 7h16M4 12h16M4 17h16"/><path class="m2" d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+<main id="tickets-page" class="pg">
+<div class="pghead"><div><h1>Tickets</h1><p class="lead">Bug reports and feature requests sent from the TANIT app. No GitHub account needed: find yours by title or by its ticket number.</p></div></div>
+<div id="t-note" aria-live="polite"></div>
+<div class="tools"><input type="search" id="t-q" placeholder="Search title, description or ticket number" aria-label="Search tickets"><div class="seg" id="t-types" role="group" aria-label="Filter by type"></div><select id="t-status" aria-label="Filter by status"></select></div>
+<p class="tcount" id="t-count"></p>
+<div id="t-list"></div>
+<button type="button" class="btn more" id="t-more" hidden>Show more</button>
+<dialog class="tdlg" id="t-dlg" aria-labelledby="t-dt"><div class="dgi" id="t-dbody"></div></dialog>
+<p class="fine">The ticket number is the first 8 characters of the report ID. Email addresses, IP addresses, logs and system details stay private and are redacted from public view.</p>
+</main>
+<footer><div class="cols"><div><b>TANIT</b>The unified engineering suite</div>
+<div><b>Product</b><a href="./landing/index.html#download">Download</a><a href="./landing/index.html#modules">Modules</a><a href="./landing/index.html#build">Build from source</a><a href="./metrics.html">Metrics</a><a href="./tickets.html">Tickets</a></div>
+<div><b>Community</b><a href="https://github.com/Tanit-Engineering/TANIT" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/Tanit-Engineering/TANIT/issues" target="_blank" rel="noopener">Issues</a><a href="./landing/index.html#community">Discord and social</a></div>
+<div><b>Project</b><a href="./landing/index.html#support">Donate</a><a href="https://github.com/Tanit-Engineering/TANIT/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contribute</a><a href="https://github.com/Tanit-Engineering/TANIT/blob/main/SECURITY.md" target="_blank" rel="noopener">Security</a></div></div>TANIT is an independent project, not affiliated with or endorsed by Autodesk, Dassault Systèmes, PTC, Siemens, Microsoft or other engineering software vendors. Components keep their own licences; see the notices in the repository.</footer>
+<script>
+(()=>{
+const SUPABASE={url:"https://ooynbkvqxulzpueglhle.supabase.co",key:"sb_publishable_AUmTcO_qZW_wZAH2Qlakgg_XOnIpiby"};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+// Strip sensitive info (emails, IPv4, IPv6, API/bearer tokens, home paths with usernames) before display
+function redact(s){
+ return String(s??"")
+  .replace(/[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}/g,"[email redacted]")
+  .replace(/\b(?:25[0-5]|2[0-4]\d|1?\d?\d)(?:\.(?:25[0-5]|2[0-4]\d|1?\d?\d)){3}\b/g,"[ip redacted]")
+  .replace(/\b(?:[0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}\b/g,"[ip redacted]")
+  .replace(/\b(?:[0-9a-fA-F]{1,4}:){1,7}:[0-9a-fA-F]{0,4}\b/g,m=>m.includes("::")||m.split(":").length>3?"[ip redacted]":m)
+  .replace(/\b(sb_publishable_|sb_secret_|ghp_|gho_|sk-|AKIA)[A-Za-z0-9_\-]{12,}\b/g,"[token redacted]")
+  .replace(/\/(?:home|Users)\/[^\/\s"'\\]+/g,"/home/[user]")
+  .replace(/[A-Za-z]:\\Users\\[^\\\s"']+/g,"C:\\Users\\[user]");
+}
+const live=!!(SUPABASE.url&&SUPABASE.key);
+async function sb(path,opt={}){
+ const headers={apikey:SUPABASE.key,"Content-Type":"application/json"};
+ if(!SUPABASE.key.startsWith("sb_publishable_"))headers.Authorization="Bearer "+SUPABASE.key;
+ const r=await fetch(SUPABASE.url.replace(/\/$/,"")+path,{...opt,headers});
+ if(!r.ok)throw new Error(r.status+" "+(await r.text()).slice(0,220));
+ return r.json();
+}
+const errNote=e=>`<div class="panel notice err"><b>Couldn’t load data.</b> ${esc(e.message||e)}</div>`;
+
+// Theme & mobile menu
+const root=document.documentElement;
+const sys=matchMedia("(prefers-color-scheme: dark)"),isDark=()=>root.dataset.theme?root.dataset.theme=="dark":sys.matches;
+function themeIcon(){const d=isDark(),b=$("theme"),t=`Switch to ${d?"light":"dark"} theme`;b.title=t;b.setAttribute("aria-label",t);
+ b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${d?'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.500 17.500L19 19M19 5l-1.500 1.5M6.500 17.500L5 19"/>':'<path d="M21 13A9 9 0 1111 3a7 7 0 0010 10z"/>'}</svg>`}
+$("theme").onclick=()=>{root.dataset.theme=isDark()?"light":"dark";try{localStorage.setItem("tanit_theme",root.dataset.theme)}catch{}themeIcon()};
+try{const st=localStorage.getItem("tanit_theme");if(st==="light"||st==="dark")root.dataset.theme=st}catch{}
+sys.addEventListener("change",themeIcon);themeIcon();
+const mb=$("menu"),nv=$("nav"),mclose=()=>{nv.classList.remove("open");mb.setAttribute("aria-expanded","false")};
+mb.onclick=()=>mb.setAttribute("aria-expanded",nv.classList.toggle("open"));
+nv.addEventListener("click",e=>{if(e.target.closest("a"))mclose()});
+document.addEventListener("click",e=>{if(!e.target.closest("header"))mclose()});
+addEventListener("keydown",e=>{if(e.key=="Escape")mclose()});
+matchMedia("(min-width:981px)").addEventListener("change",mclose);
+
+/* ---------- Tickets ---------- */
+let T=[],C={},tf={q:"",type:"all",status:"all",shown:25};
+const tkey=t=>{t=(t||"").toLowerCase();return/sec|vuln/.test(t)?"security":/bug|crash|error|issue/.test(t)?"bug":/feat|request|idea|enhance/.test(t)?"feature":"other"};
+const urgencyLabel=u=>({1:"Low",2:"Normal",3:"Elevated",4:"High",5:"Critical"})[Number(u)||2]||"Normal";
+const skey=s=>{s=(s||"open").toLowerCase();return s=="open"?"open":/progress|review|plan|accept/.test(s)?"progress":"closed"};
+const short=t=>String(t.ticket_number||t.id||"").slice(0,8);
+const dayStr=d=>d.toLocaleDateString(undefined,{weekday:"short",year:"numeric",month:"short",day:"numeric"});
+const storageUrl=x=>{
+ x=String(x||"").trim();
+ if(!x)return"";
+ if(/^https:\/\//.test(x)||/^data:image\//.test(x))return x;
+ if(!live||x.includes(".."))return"";
+ return SUPABASE.url.replace(/\/$/,"")+"/storage/v1/object/public/TANIT_report/"+x.replace(/^\/+/,"").split("/").map(encodeURIComponent).join("/");
+};
+const fileExt=u=>{const clean=u.split("?")[0].split("#")[0];const m=clean.match(/\.([a-z0-9]+)$/i);return m?m[1].toLowerCase():""};
+const isImg=(u,mime="")=>/^data:image\//.test(u)||/^image\//.test(mime)||["png","jpg","jpeg","gif","webp","bmp","svg","avif"].includes(fileExt(u));
+const isTxt=(u,mime="")=>/^text\//.test(mime)||mime==="application/json"||["txt","log","md","csv","json"].includes(fileExt(u));
+const fileName=(u,fallback)=>{try{const p=decodeURIComponent(u.split("?")[0].split("/").pop()||"");return p||fallback}catch{return fallback}};
+function isPrivateFile(f,name){
+ const kind=String((f&&f.kind)||"").toLowerCase();
+ const n=String(name||"").toLowerCase();
+ if(kind==="log"||kind==="crash"||n==="log.txt"||n.endsWith(".log")||/^crash-.*\.json$/.test(n))return true;
+ if(f&&typeof f==="object"&&f.public===false)return true;
+ return false;
+}
+function attachmentsOf(t){
+ const seen=new Set(),images=[],texts=[],models=[],others=[];
+ const designPublic=Boolean(t.payload&&t.payload.consent&&t.payload.consent.design_public);
+ const add=(raw,name,mime,fallbackUrl="",meta=null)=>{
+  const label=redact(name||fileName(storageUrl(raw)||"","attachment"));
+  if(isPrivateFile(meta,label))return;
+  const kind=String((meta&&meta.kind)||"").toLowerCase();
+  const isModel=kind==="design"||/\.(tn|sc|solidcraft)$/i.test(label);
+  if(isModel&&!(meta&&meta.public===true)&&!designPublic)return;
+  const u=storageUrl(raw)||fallbackUrl;if(!u||seen.has(u))return;seen.add(u);
+  if(isModel)models.push({url:u,fallback:fallbackUrl,name:label.replace(/\.sc$/i,".tn")});
+  else if(isImg(u,mime))images.push({url:u,fallback:fallbackUrl,name:label});
+  else if(isTxt(u,mime))texts.push({url:u,fallback:fallbackUrl,name:label});
+  else others.push({url:u,fallback:fallbackUrl,name:label});
+ };
+ if(Array.isArray(t.screenshots))t.screenshots.forEach(s=>add(s));
+ if(t.payload&&typeof t.payload=="object"){
+  if(t.payload.file_url)add(t.payload.file_url,t.payload.file_name,t.payload.file_type||"");
+  if(Array.isArray(t.payload.files))for(const f of t.payload.files){
+   if(!f)continue;
+   if(typeof f==="string")add(f);
+   else{
+    const mime=f.content_type||f.type||f.mime||"";
+    const fb=(f.data_base64&&mime)?`data:${mime};base64,${f.data_base64}`:"";
+    add(f.storage_url||f.url||f.storage_path||f.path||"",f.name||"",mime,fb,f);
+   }
+  }
+ }
+ return{images,texts,models,others};
+}
+function filtered(){const q=tf.q.trim().toLowerCase().replace(/^#/,"");return T.filter(t=>(tf.type=="all"||(t.type||"").toLowerCase()==tf.type)&&(tf.status=="all"||(t.status||"open").toLowerCase()==tf.status)&&(!q||redact(t.title||"").toLowerCase().includes(q)||redact(t.description||"").toLowerCase().includes(q)||String(t.id).toLowerCase().startsWith(q)||String(t.ticket_number||"").toLowerCase().startsWith(q)))}
+function renderList(){const all=filtered(),rows=all.slice(0,tf.shown),open=T.filter(t=>skey(t.status)=="open").length;
+ $("t-count").textContent=T.length?`${all.length} of ${T.length} tickets · ${open} open`:"";
+ $("t-list").innerHTML=rows.length?rows.map(t=>{const ty=(t.type||"other"),st=(t.status||"open"),dt=t.created_at?dayStr(new Date(t.created_at)):"",at=attachmentsOf(t),na=at.images.length,nm=at.models.length,nt=at.texts.length+at.others.length,nc=(C[t.id]||[]).length;
+  const isUrg=tkey(ty)==="bug"||tkey(ty)==="security";
+  const urg=isUrg&&Number(t.urgency)>=3?` · ${urgencyLabel(t.urgency)} urgency`:"";
+  const ex=(na?` · ${na} screenshot${na>1?"s":""}`:"")+(nm?` · ${nm} model${nm>1?"s":""}`:"")+(nt?` · ${nt} file${nt>1?"s":""}`:"")+(nc?` · ${nc} note${nc>1?"s":""}`:"");
+  return`<button type="button" class="panel tk" data-id="${esc(t.id)}" aria-haspopup="dialog"><span class="ttl"><span class="tag" data-k="${tkey(ty)}">${esc(ty)}</span><span>${esc(redact(t.title))}</span></span><span class="tag" data-k="${skey(st)}">${esc(st)}</span><span class="pv">${esc(redact(t.description))}</span><span class="meta">#${esc(short(t))} · Created ${esc(dt)}${urg}${ex}</span></button>`}).join(""):`<div class="panel notice">${T.length?"No tickets match these filters.":"No tickets yet."}</div>`;
+ $("t-more").hidden=all.length<=tf.shown}
+function buildFilters(){const ty=[...new Set(T.map(t=>(t.type||"").toLowerCase()).filter(Boolean))],st=[...new Set(T.map(t=>(t.status||"open").toLowerCase()))];
+ $("t-types").innerHTML=["all",...ty].map(k=>`<button type="button" data-k="${esc(k)}" aria-pressed="${k==tf.type}">${k=="all"?"All":esc(k[0].toUpperCase()+k.slice(1))+(k.endsWith("s")?"":"s")}</button>`).join("");
+ $("t-status").innerHTML=`<option value="all">All statuses</option>`+st.map(s=>`<option value="${esc(s)}"${s==tf.status?" selected":""}>${esc(s[0].toUpperCase()+s.slice(1))}</option>`).join("")}
+
+// Never select email, logs, system_info, or repro
+const TF="id,type,title,description,status,app_version,platform,architecture,created_at";
+async function fetchTickets(){
+ const q=c=>`/rest/v1/reports?select=${c}&order=created_at.desc&limit=500`;
+ try{return await sb(q(TF+",ticket_number,urgency,payload"))}catch{try{return await sb(q(TF+",ticket_number,payload"))}catch{try{return await sb(q(TF+",payload"))}catch{return await sb(q(TF))}}}
+}
+async function fetchComments(){
+ try{const m={};(await sb("/rest/v1/public_report_comments?select=id,report_id,author,body,created_at&order=created_at.asc&limit=1000")).forEach(c=>(m[c.report_id]??=[]).push(c));return m}catch{return{}}
+}
+async function loadTickets(){
+ $("t-count").textContent="Loading…";
+ try{[T,C]=await Promise.all([fetchTickets(),fetchComments()]);buildFilters();renderList()}
+ catch(e){$("t-count").textContent="";$("t-note").innerHTML=errNote(e)}
+}
+$("t-q").addEventListener("input",e=>{tf.q=e.target.value;tf.shown=25;renderList()});
+$("t-types").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tf.type=b.dataset.k;tf.shown=25;[...$("t-types").children].forEach(x=>x.setAttribute("aria-pressed",x==b));renderList()});
+$("t-status").addEventListener("change",e=>{tf.status=e.target.value;tf.shown=25;renderList()});
+const dlg=$("t-dlg");
+async function loadTxtPreview(url,el){
+ try{
+  const r=await fetch(url);
+  if(!r.ok)throw new Error("HTTP "+r.status);
+  const txt=await r.text();
+  const limit=20000;
+  el.textContent=redact(txt.length>limit?txt.slice(0,limit)+"\n\n… (truncated)":txt);
+ }catch(e){el.textContent="Preview unavailable. Use Open file to view."}
+}
+function openTicket(id){
+ const t=T.find(x=>String(x.id)==id);if(!t)return;
+ const ty=t.type||"other",st=t.status||"open",d=t.created_at?new Date(t.created_at):null,ago=d?Math.floor((Date.now()-d)/864e5):0;
+ const at=attachmentsOf(t),cm=C[t.id]||[];
+ const isUrg=tkey(ty)==="bug"||tkey(ty)==="security";
+ const F=[["Ticket number","#"+short(t)],["Type",ty],["Status",st],isUrg?["Urgency",urgencyLabel(t.urgency)]:null,["Created",d?d.toLocaleString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric",hour:"numeric",minute:"2-digit"})+(ago>0?` (${ago} day${ago>1?"s":""} ago)`:" (today)"):""],["App version",t.app_version],["Platform",t.platform],["Architecture",t.architecture],["Full ID",t.id]].filter(f=>f&&f[1]);
+ const imgHtml=at.images.length?`<h3 class="sh">Screenshots</h3><div class="shots">${at.images.map((x,i)=>`<button type="button" class="shot" data-shot="${i}" aria-label="View ${esc(x.name||"screenshot "+(i+1))}"><img src="${esc(x.url)}" data-fb="${esc(x.fallback||"")}" alt="${esc(x.name||"Screenshot "+(i+1))}" loading="lazy"></button>`).join("")}</div>`:"";
+ const txtHtml=at.texts.length?`<h3 class="sh">Text attachments</h3><div class="txts">${at.texts.map((x,i)=>`<div class="txtcard"><div class="th"><b title="${esc(x.name)}">${esc(x.name)}</b><a href="${esc(x.url)}" target="_blank" rel="noopener">Open file</a></div><pre id="t-txt-${i}">Loading preview…</pre></div>`).join("")}</div>`:"";
+ const modHtml=at.models.length?`<h3 class="sh">Public model${at.models.length>1?"s":""}</h3><div class="files">${at.models.map((x,i)=>`<button type="button" class="fbtn" data-model="${i}">📦 ${esc(x.name)}</button>`).join("")}</div>`:"";
+ const othHtml=at.others.length?`<h3 class="sh">Files</h3><div class="files">${at.others.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">📎 ${esc(x.name)}</a>`).join("")}</div>`:"";
+ const urgSelect=isUrg?`<select id="tm-urg">${[1,2,3,4,5].map(n=>`<option value="${n}"${Number(t.urgency||2)==n?" selected":""}>Urgency: ${urgencyLabel(n)}</option>`).join("")}</select>`:"";
+ const manageHtml=`<details class="manage"><summary>Manage this ticket (requires the email you submitted)</summary><div class="mb"><input type="email" id="tm-email" placeholder="Email used when submitting this ticket" autocomplete="off"><input type="text" id="tm-title" value="${esc(t.title||"")}" placeholder="Updated title"><textarea id="tm-desc" rows="3" placeholder="Updated description">${esc(t.description||"")}</textarea>${urgSelect}<div class="row"><button type="button" class="btn primary" id="tm-upd">Update ticket</button><button type="button" class="btn danger" id="tm-del">Delete ticket</button></div><div class="mmsg dim" id="tm-msg"></div></div></details>`;
+ $("t-dbody").innerHTML=`<div class="dh"><div class="row"><span class="tag" data-k="${tkey(ty)}">${esc(ty)}</span><span class="tag" data-k="${skey(st)}">${esc(st)}</span></div><div class="row"><button type="button" class="btn" id="t-copy">Copy number</button><button type="button" class="btn" id="t-close">Close</button></div></div><h2 id="t-dt">${esc(redact(t.title))}</h2><p class="sub">#${esc(short(t))}</p><div class="dd">${esc(redact(t.description))}</div>${imgHtml}${modHtml}${txtHtml}${othHtml}<h3 class="sh">Team notes${cm.length?` (${cm.length})`:""}</h3>${cm.length?cm.map(c=>`<div class="cmt"><div class="ch"><b>${esc(c.author||"TANIT team")}</b><span>${esc(c.created_at?new Date(c.created_at).toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short"}):"")}</span></div><p>${esc(redact(c.body))}</p></div>`).join(""):`<p class="dim" style="font-size:14px;margin-bottom:16px">No notes from the team yet.</p>`}<dl class="dg">${F.map(f=>`<div><dt>${f[0]}</dt><dd style="text-transform:${f[0]=="Type"||f[0]=="Status"?"capitalize":"none"}">${esc(f[1])}</dd></div>`).join("")}</dl>${manageHtml}<p class="fine" style="margin:0">Email addresses, IP addresses, logs and system details sent with the report are private and not shown here.</p>`;
+ dlg.querySelectorAll(".shots img").forEach(i=>i.onerror=()=>{const fb=i.getAttribute("data-fb");if(fb&&i.src!==fb){i.src=fb;const idx=Number(i.closest("button.shot")?.dataset.shot);if(at.images[idx])at.images[idx].url=fb;return}i.closest("button.shot")?.remove()});
+ const openLightbox=startIdx=>{
+  const imgs=at.images.filter(Boolean);if(!imgs.length)return;
+  let idx=Math.max(0,Math.min(imgs.length-1,startIdx));
+  let lb=document.getElementById("img-lb");
+  if(!lb){lb=document.createElement("div");lb.id="img-lb";lb.className="lightbox";lb.setAttribute("role","dialog");lb.setAttribute("aria-label","Screenshot viewer");dlg.appendChild(lb)}
+  const render=()=>{
+   const cur=imgs[idx];
+   const multi=imgs.length>1;
+   lb.innerHTML=`<div class="lb-stage">${multi?`<button type="button" class="btn lb-nav lb-prev" id="lb-prev" aria-label="Previous image">‹</button>`:""}<img id="lb-img" src="${esc(cur.url)}" alt="${esc(cur.name||"Screenshot")}">${multi?`<button type="button" class="btn lb-nav lb-next" id="lb-next" aria-label="Next image">›</button>`:""}</div><div class="lb-bar"><span class="lb-cap">${multi?`${idx+1} / ${imgs.length} · `:""}${esc(cur.name||"Screenshot")}</span><div class="row"><a class="btn" href="${esc(cur.url)}" target="_blank" rel="noopener">Open original</a><button type="button" class="btn primary" id="lb-close">Close</button></div></div>`;
+   const im=$("lb-img");if(im&&cur.fallback)im.onerror=()=>{if(im.src!==cur.fallback)im.src=cur.fallback};
+   const prev=$("lb-prev"),next=$("lb-next"),cl=$("lb-close");
+   if(prev)prev.onclick=e=>{e.stopPropagation();idx=(idx-1+imgs.length)%imgs.length;render()};
+   if(next)next.onclick=e=>{e.stopPropagation();idx=(idx+1)%imgs.length;render()};
+   if(cl)cl.onclick=close;
+  };
+  const onKey=e=>{
+   if(lb.hidden)return;
+   if(e.key==="ArrowLeft"){idx=(idx-1+imgs.length)%imgs.length;render()}
+   else if(e.key==="ArrowRight"){idx=(idx+1)%imgs.length;render()}
+   else if(e.key==="Escape"){e.preventDefault();e.stopPropagation();close()}
+  };
+  const close=()=>{lb.hidden=true;document.removeEventListener("keydown",onKey,true)};
+  lb.onclick=e=>{if(e.target===lb||e.target.classList.contains("lb-stage"))close()};
+  let touchStartX=0;
+  lb.ontouchstart=e=>{if(e.touches.length===1)touchStartX=e.touches[0].clientX};
+  lb.ontouchend=e=>{
+   if(e.changedTouches.length===1&&imgs.length>1){
+    const dx=e.changedTouches[0].clientX-touchStartX;
+    if(dx>50){idx=(idx-1+imgs.length)%imgs.length;render()}
+    else if(dx<-50){idx=(idx+1)%imgs.length;render()}
+   }
+  };
+  lb.hidden=false;
+  document.addEventListener("keydown",onKey,true);
+  render();
+ };
+ dlg.querySelectorAll("button.shot").forEach(btn=>btn.onclick=()=>openLightbox(Number(btn.dataset.shot)));
+ dlg.querySelectorAll("[data-model]").forEach(btn=>btn.onclick=()=>{
+  const m=at.models[Number(btn.dataset.model)];if(!m)return;
+  const isHttp=/^https?:\/\//.test(m.url);
+  const appOpen=isHttp?`./app/?open=${encodeURIComponent(m.url)}`:"";
+  let ov=document.getElementById("m-choice");
+  if(!ov){ov=document.createElement("div");ov.id="m-choice";ov.className="mchoice";dlg.appendChild(ov)}
+  ov.hidden=false;
+  ov.innerHTML=`<div class="mc" role="dialog" aria-label="Open model"><h3>${esc(m.name)}</h3><p>Open this public model in TANIT in your browser, or download it to your device.</p><div class="row">${appOpen?`<a class="btn primary" href="${esc(appOpen)}" target="_blank" rel="noopener" id="mc-open">Open in TANIT</a>`:""}<a class="btn${appOpen?"":" primary"}" href="${esc(m.url)}" download="${esc(m.name)}" id="mc-dl">Download</a><button type="button" class="btn" id="mc-cancel">Cancel</button></div></div>`;
+  ov.onclick=e=>{if(e.target===ov)ov.hidden=true};
+  const cancelBtn=document.getElementById("mc-cancel");if(cancelBtn)cancelBtn.onclick=()=>{ov.hidden=true};
+  const openBtn=document.getElementById("mc-open");if(openBtn)openBtn.onclick=()=>{ov.hidden=true};
+  const dlBtn=document.getElementById("mc-dl");if(dlBtn)dlBtn.onclick=()=>{ov.hidden=true};
+ });
+ at.texts.forEach((x,i)=>{const el=$(`t-txt-${i}`);if(el)loadTxtPreview(x.url,el)});
+ const tmMsg=$("tm-msg");
+ $("tm-upd").onclick=async()=>{
+  const em=$("tm-email").value.trim();if(!em){tmMsg.textContent="Enter the email you used when submitting.";return}
+  tmMsg.textContent="Updating…";
+  try{
+   const newUrg=$("tm-urg")?Number($("tm-urg").value):null;
+   const ok=await sb("/rest/v1/rpc/update_report_by_email",{method:"POST",body:JSON.stringify({p_id:t.id,p_email:em,p_title:$("tm-title").value.trim(),p_description:$("tm-desc").value.trim(),p_urgency:newUrg})});
+   if(ok){t.title=$("tm-title").value.trim()||t.title;t.description=$("tm-desc").value.trim()||t.description;if(newUrg!==null)t.urgency=newUrg;renderList();tmMsg.style.color="var(--accent)";tmMsg.textContent="Ticket updated."}
+   else{tmMsg.style.color="var(--red)";tmMsg.textContent="Could not verify that email for this ticket."}
+  }catch(e){tmMsg.style.color="var(--red)";tmMsg.textContent=e.message||"Update failed."}
+ };
+ $("tm-del").onclick=async()=>{
+  const em=$("tm-email").value.trim();if(!em){tmMsg.textContent="Enter the email you used when submitting.";return}
+  if(!confirm("Delete this ticket permanently?"))return;
+  tmMsg.textContent="Deleting…";
+  try{
+   const ok=await sb("/rest/v1/rpc/delete_report_by_email",{method:"POST",body:JSON.stringify({p_id:t.id,p_email:em})});
+   if(ok){T=T.filter(x=>x.id!==t.id);renderList();dlg.close()}
+   else{tmMsg.style.color="var(--red)";tmMsg.textContent="Could not verify that email for this ticket."}
+  }catch(e){tmMsg.style.color="var(--red)";tmMsg.textContent=e.message||"Delete failed."}
+ };
+ $("t-close").onclick=()=>dlg.close();
+ $("t-copy").onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText("#"+short(t));b.textContent="Copied"}catch{b.textContent="Press Ctrl+C on the number"}};
+ dlg.showModal();dlg.querySelector(".dgi").scrollTop=0;
+}
+$("t-list").addEventListener("click",e=>{const b=e.target.closest("button.tk");if(b)openTicket(b.dataset.id)});
+dlg.addEventListener("click",e=>{if(e.target==dlg)dlg.close()});
+$("t-more").addEventListener("click",()=>{tf.shown+=25;renderList()});
+const initialQ=new URLSearchParams(location.search).get("q")||"";
+if(initialQ){tf.q=initialQ;$("t-q").value=initialQ}
+loadTickets();
+})();
+</script>
+</body></html>

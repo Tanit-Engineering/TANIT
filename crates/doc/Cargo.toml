@@ -1,0 +1,71 @@
+[package]
+# Include the ignored inputs staged by scripts/package-inputs.py before cargo package/publish.
+include = ["**"]
+name = "tanit-doc"
+description = "TANIT document model: parameters and expressions, sketches and features on a parametric timeline, incremental evaluation"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+default = ["mesh-convert", "solidcore"]
+# solidcore, the kernel we ship (crates/kernel's `solidcore`); off in the kernel stub build
+# (`cargo xtask kernel-stub`, docs/design/kernel-layer.md §3).
+solidcore = ["tanit-kernel/solidcore"]
+# Convert Mesh's Standard method and its Repair option, which still need solidcore (through
+# tanit-feature-mesh-fit's `mesh-convert`). The workspace dependency leaves it off; the app
+# roots turn it on (through tanit-engine's `mesh-convert`), and the kernel stub build does
+# not, where Convert Mesh refuses those two and keeps its Reconstruct method.
+mesh-convert = ["tanit-feature-mesh-fit/mesh-convert"]
+
+[dependencies]
+tanit-feature-cam = { workspace = true }
+tanit-feature-cell-grid = { workspace = true }
+tanit-feature-fabrication = { workspace = true }
+tanit-feature-frames = { workspace = true }
+tanit-feature-holes = { workspace = true }
+tanit-feature-shaft-spline = { workspace = true }
+tanit-feature-weld = { workspace = true }
+tanit-feature-mesh-fit = { workspace = true }
+tanit-feature-drawing = { workspace = true }
+tanit-feature-plastic = { workspace = true }
+tanit-viewport = { workspace = true }
+tanit-color = { workspace = true }
+tanit-geom = { workspace = true }
+tanit-feature-forms = { workspace = true }
+tanit-feature-sheet-metal = { workspace = true }
+tanit-feature-route = { workspace = true }
+tanit-sketch = { workspace = true }
+cad-values = { workspace = true }
+cad-geom = { workspace = true }
+tanit-kernel = { workspace = true }
+tanit-profile = { workspace = true }
+tanit-render = { workspace = true }
+tanit-derive = { workspace = true }
+tanit-format = { workspace = true }
+tanit-image-orientation = { workspace = true }
+gridcraft-core = { workspace = true }
+gridcraft-model = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true, features = ["raw_value"] }
+thiserror = { workspace = true }
+log = { workspace = true }
+sha2 = { workspace = true }
+web-time = { workspace = true }
+# New object ids (#1017): 128 bits from the operating system's random source; `js` is the
+# browser's source in the wasm build.
+getrandom = { version = "0.2", features = ["js"] }
+
+[dev-dependencies]
+# CpuClock: a test that bounds how long work takes counts the thread's CPU time, which a busy
+# machine doesn't stretch.
+tanit-testkit = { workspace = true }
+# Counts what reading a saved model back allocates (tests/saved_model_decode.rs).
+dhat = "0.3.3"
+
+# Lists the format change files (build.rs).
+[build-dependencies]
+tanit-format = { workspace = true }

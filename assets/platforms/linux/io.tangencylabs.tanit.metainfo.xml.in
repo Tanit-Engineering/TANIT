@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- AppStream metadata (software centres, Flathub). Template: package.sh substitutes @VERSION@
+     and @DATE@ from Cargo.toml and the build date. -->
+<component type="desktop-application">
+  <id>io.tangencylabs.tanit</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT OR Apache-2.0</project_license>
+  <name>TANIT</name>
+  <summary>Independent parametric 3D CAD</summary>
+  <summary xml:lang="ru">Независимая параметрическая 3D САПР</summary>
+  <developer id="io.github.bherbruck">
+    <name>TANIT contributors</name>
+  </developer>
+  <description>
+    <p>
+      TANIT is an open-source parametric 3D CAD application written in Rust. Sketch on a
+      plane, constrain and dimension the sketch, turn profiles into solids on a feature
+      timeline, and change a parameter to watch the timeline rebuild.
+    </p>
+    <p xml:lang="ru">
+      TANIT — открытая параметрическая 3D САПР, написанная на Rust. Рисуйте эскиз на
+      плоскости, задавайте в нём ограничения и размеры, превращайте профили в тела на
+      шкале операций и меняйте параметр, чтобы увидеть, как шкала перестраивается.
+    </p>
+    <ul>
+      <li>Sketches with a constraint solver and parameter-driven dimensions</li>
+      <li xml:lang="ru">Эскизы с решателем ограничений и размерами, управляемыми параметрами</li>
+      <li>Extrude, revolve, sweep, loft, fillet, chamfer, shell, holes and patterns</li>
+      <li xml:lang="ru">Выдавливание, вращение, сдвиг, лофт, скругление, фаска, оболочка, отверстия и массивы</li>
+      <li>Components and joints, sheet metal, and a plastic-enclosure subset</li>
+      <li xml:lang="ru">Компоненты и сопряжения, листовой металл и набор функций для пластиковых корпусов</li>
+      <li>STEP and IGES import and export; 3MF, STL and OBJ</li>
+      <li xml:lang="ru">Импорт и экспорт STEP и IGES; 3MF, STL и OBJ</li>
+      <li>Every action is a command, scriptable from a CLI, a JSON control channel and an MCP server</li>
+      <li xml:lang="ru">Каждое действие — это команда, которую можно вызывать из CLI, через управляющий канал JSON и сервер MCP</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.tangencylabs.tanit.desktop</launchable>
+  <icon type="stock">io.tangencylabs.tanit</icon>
+  <url type="homepage">https://docs.solidcraft.io/</url>
+  <url type="bugtracker">https://github.com/bherbruck/solidcraft/issues</url>
+  <url type="help">https://docs.solidcraft.io/</url>
+  <categories>
+    <category>Graphics</category>
+    <category>3DGraphics</category>
+    <category>Engineering</category>
+  </categories>
+  <keywords>
+    <keyword>cad</keyword>
+    <keyword xml:lang="ru">сапр</keyword>
+    <keyword>3d</keyword>
+    <keyword>parametric</keyword>
+    <keyword xml:lang="ru">параметрический</keyword>
+    <keyword>sketch</keyword>
+    <keyword xml:lang="ru">эскиз</keyword>
+    <keyword>tanit</keyword>
+  </keywords>
+  <releases>
+    <release version="@VERSION@" date="@DATE@"/>
+  </releases>
+</component>

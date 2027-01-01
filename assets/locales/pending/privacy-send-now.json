@@ -1,0 +1,7 @@
+{
+  "en": {
+    "prefs.privacy.send_now": "Send now",
+    "prefs.privacy.send_done": "Usage statistics sent.",
+    "prefs.privacy.send_failed": "Could not send usage statistics now."
+  }
+}

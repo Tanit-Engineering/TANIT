@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Template: packaging/macos/package.sh substitutes @VERSION@ and @SHORT_VERSION@ as in
+     Info.plist.in. Quick Look previews: a design's model in 3D, or its picture (apps/tanit-quicklook/src/preview.rs). -->
+<plist version="1.0">
+<dict>
+  <key>CFBundleDevelopmentRegion</key>
+  <string>en</string>
+  <key>CFBundleDisplayName</key>
+  <string>TANIT Preview</string>
+  <key>CFBundleName</key>
+  <string>TANIT Preview</string>
+  <key>CFBundleExecutable</key>
+  <string>tanit-preview-extension</string>
+  <key>CFBundleIdentifier</key>
+  <string>tn.tanitengineering.tanit.preview</string>
+  <key>CFBundleInfoDictionaryVersion</key>
+  <string>6.0</string>
+  <key>CFBundlePackageType</key>
+  <string>XPC!</string>
+  <key>CFBundleShortVersionString</key>
+  <string>@SHORT_VERSION@</string>
+  <key>CFBundleVersion</key>
+  <string>@SHORT_VERSION@</string>
+  <key>TANITVersion</key>
+  <string>@VERSION@</string>
+  <key>LSMinimumSystemVersion</key>
+  <string>11.0</string>
+  <key>NSExtension</key>
+  <dict>
+    <key>NSExtensionPointIdentifier</key>
+    <string>com.apple.quicklook.preview</string>
+    <key>NSExtensionPrincipalClass</key>
+    <string>TANITPreviewController</string>
+    <key>NSExtensionAttributes</key>
+    <dict>
+      <key>QLSupportedContentTypes</key>
+      <array><string>tn.tanitengineering.tanit.design</string><string>tn.tanitengineering.tanit.part</string><string>tn.tanitengineering.tanit.assembly</string></array>
+      <!-- A view-controller preview (the model turns with the pointer), not a data-based one. -->
+      <key>QLIsDataBasedPreview</key>
+      <false/>
+      <key>QLSupportsSearchableItems</key>
+      <false/>
+    </dict>
+  </dict>
+</dict>
+</plist>

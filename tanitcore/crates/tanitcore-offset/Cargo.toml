@@ -1,0 +1,23 @@
+[package]
+name = "tanitcore-offset"
+description = "solidcore's offset layer: offsetting, shelling, thickening and the local operation"
+edition.workspace = true
+license.workspace = true
+# The kernel's crates are released together under one version.
+version = "1.0.1"
+rust-version.workspace = true
+
+[features]
+profile = ["tanitcore-kernel/profile", "tanitcore-sweep/profile", "tanitcore-blend/profile"]
+
+[dependencies]
+tanitcore-kernel = { version = "1.0.1", path = "../tanitcore-kernel" }
+tanitcore-sweep = { version = "1.0.1", path = "../tanitcore-sweep" }
+tanitcore-blend = { version = "1.0.1", path = "../tanitcore-blend" }
+
+[dev-dependencies]
+tanitcore-kernel = { version = "1.0.1", path = "../tanitcore-kernel", features = ["test-support"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+
+[lints]
+workspace = true

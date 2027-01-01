@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Sweep: profile along a path</title>
+  <!-- Left: Profile & Path -->
+  <path d="M6.5 44 L6.5 23 C6.5 18.5 10.5 16.5 14.5 18.2 L23.5 22.2" fill="none" stroke="#2EA043" stroke-width="2" stroke-linecap="round"/>
+  <polygon points="22.5,19 27.5,24 20.5,24.8" fill="#2EA043"/>
+  <ellipse cx="6.5" cy="45" rx="4.5" ry="2.6" fill="#2EA043" fill-opacity="0.35" stroke="#2EA043" stroke-width="1.2"/>
+  <!-- Transition Arrow -->
+  <path d="M28.9 29.9 L31.8 29.9 L31.8 27.6 L35.4 32 L31.8 36.4 L31.8 34.1 L28.9 34.1 Z" fill="#2EA043" stroke="#2EA043" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- Right: Swept Tube -->
+  <ellipse cx="40.5" cy="45" rx="4.5" ry="2.6" fill="#2EA043" stroke="#24292E" stroke-width="1"/>
+  <path d="M36 45 L36 22 C36 15.5 42.5 12.5 48.5 15.5 L59 21 L55.5 28.5 L46.5 23.8 C45.5 23.3 45 24 45 25 L45 45 Z" fill="#2EA043" fill-opacity="0.85" stroke="#24292E" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M38 43 L38 22 C38 17.5 42.5 15.2 46.8 17.2 L55.5 21.5" fill="none" stroke="#F6F8FA" stroke-width="1.2" stroke-linecap="round" opacity="0.85"/>
+  <ellipse cx="57.3" cy="24.8" rx="2.8" ry="4.4" transform="rotate(28 57.3 24.8)" fill="#2EA043" fill-opacity="0.3" stroke="#24292E" stroke-width="1"/>
+</svg>

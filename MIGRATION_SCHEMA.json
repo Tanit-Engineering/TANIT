@@ -1,0 +1,38 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "TANITMigrationExport",
+  "type": "object",
+  "properties": {
+    "version": { "type": "string" },
+    "exported_at": { "type": "string", "format": "date-time" },
+    "icon_replacements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "category": { "type": "string" },
+          "original_asset": { "type": "string" },
+          "replacement_svg": { "type": "string" },
+          "status": { "type": "string" },
+          "notes": { "type": "string" }
+        },
+        "required": ["id", "replacement_svg"]
+      }
+    },
+    "palette_modifications": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "token_name": { "type": "string" },
+          "theme_mode": { "type": "string", "enum": ["light", "dark", "shared"] },
+          "original_hex": { "type": "string" },
+          "new_hex": { "type": "string" }
+        },
+        "required": ["token_name", "new_hex"]
+      }
+    }
+  },
+  "required": ["version", "exported_at", "icon_replacements", "palette_modifications"]
+}

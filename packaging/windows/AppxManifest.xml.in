@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities">
+  <Identity Name="TanitEngineering.TANIT" Publisher="CN=TANIT contributors" Version="@MSI_VERSION@.0" ProcessorArchitecture="@ARCH@" />
+  <Properties>
+    <DisplayName>TANIT</DisplayName>
+    <PublisherDisplayName>TANIT contributors</PublisherDisplayName>
+    <Logo>icons\part.ico</Logo>
+  </Properties>
+  <Resources>
+    <Resource Language="en-us"/>
+  </Resources>
+  <Applications>
+    <Application Id="TANIT" Executable="tanit.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements DisplayName="TANIT" Description="TANIT Parametric CAD" BackgroundColor="transparent" Square150x150Logo="icons\part.ico" Square44x44Logo="icons\part.ico" />
+    </Application>
+  </Applications>
+</Package>

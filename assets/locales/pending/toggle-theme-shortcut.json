@@ -1,0 +1,26 @@
+{
+  "ar": {
+    "cmd.ui.toggle_theme": "تبديل السمة الليلية/النهارية"
+  },
+  "de": {
+    "cmd.ui.toggle_theme": "Nacht-/Tag-Design umschalten"
+  },
+  "en": {
+    "cmd.ui.toggle_theme": "Toggle Night/Day Theme"
+  },
+  "he": {
+    "cmd.ui.toggle_theme": "החלפת ערכת לילה/יום"
+  },
+  "ja": {
+    "cmd.ui.toggle_theme": "ナイト/デイテーマを切り替え"
+  },
+  "ko": {
+    "cmd.ui.toggle_theme": "야간/주간 테마 전환"
+  },
+  "vi": {
+    "cmd.ui.toggle_theme": "Chuyển đổi chủ đề Tối/Sáng"
+  },
+  "zh": {
+    "cmd.ui.toggle_theme": "切换夜间/日间主题"
+  }
+}

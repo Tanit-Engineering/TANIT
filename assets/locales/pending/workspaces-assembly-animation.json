@@ -1,0 +1,56 @@
+{
+  "en": {
+    "ui.assembly": "Assembly",
+    "ui.workspace_animation_tabs": "Coming soon",
+    "ui.workspace_assembly_description": "Components, joints, motion and contact",
+    "ui.workspace_assembly_tabs": "Assemble · Motion"
+  },
+  "en-GB": {
+    "ui.assembly": "Assembly",
+    "ui.workspace_animation_tabs": "Coming soon",
+    "ui.workspace_assembly_description": "Components, joints, motion and contact",
+    "ui.workspace_assembly_tabs": "Assemble · Motion"
+  },
+  "ar": {
+    "ui.assembly": "تجميع",
+    "ui.workspace_animation_tabs": "قريباً",
+    "ui.workspace_assembly_description": "المكونات والمفاصل والحركة والتلامس",
+    "ui.workspace_assembly_tabs": "تجميع · حركة"
+  },
+  "de": {
+    "ui.assembly": "Baugruppe",
+    "ui.workspace_animation_tabs": "Demnächst",
+    "ui.workspace_assembly_description": "Komponenten, Gelenke, Bewegung und Kontakt",
+    "ui.workspace_assembly_tabs": "Baugruppe · Bewegung"
+  },
+  "he": {
+    "ui.assembly": "הרכבה",
+    "ui.workspace_animation_tabs": "בקרוב",
+    "ui.workspace_assembly_description": "רכיבים, מפרקים, תנועה ומגע",
+    "ui.workspace_assembly_tabs": "הרכבה · תנועה"
+  },
+  "ja": {
+    "ui.assembly": "アセンブリ",
+    "ui.workspace_animation_tabs": "近日公開",
+    "ui.workspace_assembly_description": "コンポーネント、ジョイント、モーション、コンタクト",
+    "ui.workspace_assembly_tabs": "アセンブリ・モーション"
+  },
+  "ko": {
+    "ui.assembly": "어셈블리",
+    "ui.workspace_animation_tabs": "출시 예정",
+    "ui.workspace_assembly_description": "구성 요소, 관절, 동작 및 접촉",
+    "ui.workspace_assembly_tabs": "조립 · 동작"
+  },
+  "vi": {
+    "ui.assembly": "Lắp ráp",
+    "ui.workspace_animation_tabs": "Sắp ra mắt",
+    "ui.workspace_assembly_description": "Thành phần, khớp nối, chuyển động và tiếp xúc",
+    "ui.workspace_assembly_tabs": "Lắp ráp · Chuyển động"
+  },
+  "zh": {
+    "ui.assembly": "装配",
+    "ui.workspace_animation_tabs": "即将推出",
+    "ui.workspace_assembly_description": "组件、关节、运动和接触",
+    "ui.workspace_assembly_tabs": "装配 · 运动"
+  }
+}

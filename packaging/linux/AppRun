@@ -1,0 +1,157 @@
+#!/bin/sh
+# TANIT AppImage entry point (packaging/linux/AppRun; installed by package.sh).
+#
+# On Wayland the compositor resolves a window's dock icon by taking the window's
+# app_id (tn.tanitengineering.tanit) and looking up an installed .desktop file.
+# An AppImage installs nothing, so every AppImage run would otherwise show the
+# generic "Wayland" icon. Best-effort desktop integration: on first run
+# (and whenever the AppImage's path changes) install the .desktop entry and the
+# hicolor icons into $XDG_DATA_HOME, refresh the icon cache, point Icon= at the
+# installed PNG, then launch. Only an entry this script generated (marked X-TANIT-Generated)
+# is ever replaced. Every failure here must leave the launch untouched. Opt out with
+# TANIT_NO_DESKTOP_INTEGRATION=1, or for good with an empty
+# file $XDG_DATA_HOME/tanit/no-desktop-integration.
+#
+# The same step puts `tanit-cli` on PATH: a small wrapper script in ~/.local/bin that starts this
+# AppImage in command-line mode (TANIT_APPIMAGE_CLI=1 makes AppRun run the bundled
+# tanit-cli), so MCP clients and shells find it by name.
+
+set -u
+
+APPDIR="$(dirname "$(readlink -f "$0")")"
+DESK_ID=tn.tanitengineering.tanit
+HANDLER_ID=tn.tanitengineering.tanit.workshop-links
+CLI_MARKER="# tanit-cli wrapper written by the TANIT AppImage"
+DESK_MARKER="X-TANIT-Generated=true"
+OLD_DESK_IDS="tn.tanitengineering.tanit tn.tanitengineering.tanit"
+
+# The wrapper in ~/.local/bin: $1 is the AppImage's path, $2 the home folder.
+install_cli() {
+  bin="${XDG_BIN_HOME:-$2/.local/bin}"
+  wrapper="$bin/tanit-cli"
+  if [ -e "$wrapper" ] || [ -L "$wrapper" ]; then
+    [ -f "$wrapper" ] && [ ! -L "$wrapper" ] && grep -qF "$CLI_MARKER" "$wrapper" 2>/dev/null || return 0
+  fi
+  mkdir -p "$bin" 2>/dev/null || return 0
+  tmp="$bin/.tanit-cli.tmp.$$"
+  # shellcheck disable=SC2016
+  printf '#!/bin/sh\n%s\napp="%s"\nif [ ! -f "$app" ]; then\n  echo "tanit-cli: the TANIT AppImage this command starts is no longer at $app; open TANIT once from where it is now to update this command, or delete $0" >&2\n  exit 127\nfi\nTANIT_APPIMAGE_CLI=1 exec "$app" "$@"\n' "$CLI_MARKER" "$1" >"$tmp" 2>/dev/null || { rm -f "$tmp"; return 0; }
+  chmod 755 "$tmp" 2>/dev/null
+  if cmp -s "$tmp" "$wrapper" 2>/dev/null; then
+    rm -f "$tmp"
+  else
+    mv -f "$tmp" "$wrapper" 2>/dev/null || rm -f "$tmp"
+  fi
+}
+
+write_entry() {
+  target="$apps/$1.desktop"
+  if [ ! -f "$target" ] || grep -q "^$DESK_MARKER\$" "$target" 2>/dev/null; then
+    tmp="$apps/.$1.tmp.$$"
+    esc="$(printf '%s' "$appimage" | sed 's/[\\&|]/\\&/g')"
+    icon_png="$icons/256x256/apps/$DESK_ID.png"
+    if [ -f "$icon_png" ]; then
+      icon_esc="$(printf '%s' "$icon_png" | sed 's/[\\&|]/\\&/g')"
+      icon_sed="s|^Icon=.*|Icon=$icon_esc|"
+    else
+      icon_sed='s|^Icon=.*|Icon='"$DESK_ID"'|'
+    fi
+    if { sed -e "s|^Exec=.*|Exec=\"$esc\" $3|" -e '/^TryExec=/d' -e "$icon_sed" "$2" 2>/dev/null; printf '%s\n' "$DESK_MARKER"; } >"$tmp"; then
+      if cmp -s "$tmp" "$target"; then
+        rm -f "$tmp"
+      else
+        if mv -f "$tmp" "$target" 2>/dev/null; then
+          command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database "$apps" >/dev/null 2>&1
+        else
+          rm -f "$tmp"
+        fi
+      fi
+    else
+      rm -f "$tmp"
+      return 1
+    fi
+  fi
+  return 0
+}
+
+integrate() {
+  case "${TANIT_NO_DESKTOP_INTEGRATION:-${SOLIDCRAFT_NO_DESKTOP_INTEGRATION:-}}" in
+    1 | true | yes) return 0 ;;
+  esac
+  appimage="${APPIMAGE:-}"
+  [ -n "$appimage" ] && [ -f "$appimage" ] || return 0
+  appimage="$(readlink -f "$appimage")" || return 0
+  case "$appimage" in
+    *[\"\`\$\\%]* | *'
+'*) return 0 ;;
+  esac
+  home="${HOME:-}"
+  [ -n "$home" ] || return 0
+  data="${XDG_DATA_HOME:-$home/.local/share}"
+  [ -e "$data/tanit/no-desktop-integration" ] && return 0
+  install_cli "$appimage" "$home"
+  src_desktop="$APPDIR/usr/share/applications/$DESK_ID.desktop"
+  src_handler="$APPDIR/usr/share/applications/$HANDLER_ID.desktop"
+  [ -f "$src_desktop" ] || return 0
+
+  apps="$data/applications"
+  if [ -n "${DESKTOPINTEGRATION:-}" ]; then
+    for mine in "$apps/$DESK_ID.desktop" "$apps/$HANDLER_ID.desktop"; do
+      if [ -f "$mine" ] && grep -q '^Exec="' "$mine"; then
+        rm -f "$mine"
+        command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database "$apps" >/dev/null 2>&1
+      fi
+    done
+    return 0
+  fi
+  for other in "$apps"/appimagekit_*.desktop; do
+    if ! { [ -f "$other" ] && grep -qF "$appimage" "$other" 2>/dev/null; }; then
+      continue
+    fi
+    for mine in "$apps/$DESK_ID.desktop" "$apps/$HANDLER_ID.desktop"; do
+      if [ -f "$mine" ] && grep -q '^Exec="' "$mine"; then
+        rm -f "$mine"
+        command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database "$apps" >/dev/null 2>&1
+      fi
+    done
+    return 0
+  done
+
+  src_icons="$APPDIR/usr/share/icons/hicolor"
+  icons="$data/icons/hicolor"
+  if [ -d "$src_icons" ]; then
+    (cd "$src_icons" && find . -type f) | while IFS= read -r rel; do
+      mkdir -p "$icons/$(dirname "$rel")" 2>/dev/null || continue
+      if ! cmp -s "$src_icons/$rel" "$icons/$rel"; then
+        cp "$src_icons/$rel" "$icons/$rel" 2>/dev/null || true
+      fi
+    done
+    if command -v gtk-update-icon-cache >/dev/null 2>&1; then
+      gtk-update-icon-cache -q -t -f "$icons" 2>/dev/null || true
+    elif command -v update-icon-caches >/dev/null 2>&1; then
+      update-icon-caches "$icons" 2>/dev/null || true
+    fi
+  fi
+
+  mkdir -p "$apps" 2>/dev/null || return 0
+  write_entry "$DESK_ID" "$src_desktop" '%F' || return 0
+  if [ -f "$src_handler" ]; then
+    write_entry "$HANDLER_ID" "$src_handler" '--open-url %u' || return 0
+  fi
+
+  for old_id in $OLD_DESK_IDS; do
+    old="$apps/$old_id.desktop"
+    if [ -f "$old" ] && grep -q "^Icon=$old_id\$" "$old" && grep -q '^Exec="' "$old"; then
+      rm -f "$old" "$data"/icons/hicolor/*/apps/"$old_id".png 2>/dev/null
+      command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database "$apps" >/dev/null 2>&1
+    fi
+  done
+}
+
+if [ "${TANIT_APPIMAGE_CLI:-${SOLIDCRAFT_APPIMAGE_CLI:-}}" = 1 ]; then
+  unset TANIT_APPIMAGE_CLI SOLIDCRAFT_APPIMAGE_CLI
+  exec "$APPDIR/usr/bin/tanit-cli" "$@"
+fi
+
+integrate
+exec "$APPDIR/usr/bin/tanit" "$@"

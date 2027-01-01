@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Card Frame -->
+  <path d="M14 10L50 10A4 4 0 0 1 54 14L54 50A4 4 0 0 1 50 54L14 54A4 4 0 0 1 10 50L10 14A4 4 0 0 1 14 10Z" stroke="currentColor" />
+  <!-- Property Values -->
+  <path d="M28 22L45 22" stroke="currentColor" />
+  <path d="M28 32L45 32" stroke="currentColor" />
+  <path d="M28 42L40 42" stroke="currentColor" />
+  <!-- Property Keys (#2EA043) -->
+  <path d="M19 22L21 22" stroke="#2EA043" stroke-width="4" />
+  <path d="M19 32L21 32" stroke="#2EA043" stroke-width="4" />
+  <path d="M19 42L21 42" stroke="#2EA043" stroke-width="4" />
+</svg>

@@ -1,0 +1,75 @@
+[package]
+name = "tanitcore"
+description = "B-rep solid modeling kernel: a pure-Rust port of NVIDIA's SMLib (usd-brep v1.0.1), matched against the C++ to 1e-9"
+edition.workspace = true
+license.workspace = true
+# Tracks the upstream SMLib release it is ported from and matched against (usd-brep v1.0.1).
+version = "1.0.1"
+rust-version.workspace = true
+repository = "https://github.com/tangency-labs/solidcore"
+readme = "README.md"
+keywords = ["cad", "brep", "nurbs", "geometry", "solid-modeling"]
+categories = ["graphics", "mathematics", "science"]
+
+# A few test binaries, one per area, not one per file (#14926): each links the whole kernel.
+autotests = false
+
+# Every file in tests/ not listed below is a module of one area's tests/<area>/main.rs.
+[[test]]
+name = "blend"
+path = "tests/blend/main.rs"
+
+[[test]]
+name = "booleans"
+path = "tests/booleans/main.rs"
+
+[[test]]
+name = "geometry"
+path = "tests/geometry/main.rs"
+
+[[test]]
+name = "offset"
+path = "tests/offset/main.rs"
+
+[[test]]
+name = "sweep"
+path = "tests/sweep/main.rs"
+
+[[test]]
+name = "topology"
+path = "tests/topology/main.rs"
+
+# panic_fuzz installs a process-wide panic hook (`support/panic_fuzz.rs`), so it keeps a
+# process of its own.
+[[test]]
+name = "panic_fuzz"
+path = "tests/panic_fuzz.rs"
+
+[features]
+# The profiler (`tanitcore::profile`): scopes and counters recorded in `Kernel::profiler`,
+# written as JSON Lines. Off, every scope compiles to nothing. Results never depend on it.
+profile = ["tanitcore-kernel/profile", "tanitcore-sweep/profile", "tanitcore-offset/profile", "tanitcore-blend/profile", "tanitcore-forms/profile", "tanitcore-meshfit/profile"]
+# The log of the paths an operation tries (`tanitcore::attempts`); off, it compiles to nothing.
+attempts = ["tanitcore-kernel/attempts"]
+
+[dependencies]
+tanitcore-kernel = { version = "1.0.1", path = "../tanitcore-kernel" }
+tanitcore-sweep = { version = "1.0.1", path = "../tanitcore-sweep" }
+tanitcore-blend = { version = "1.0.1", path = "../tanitcore-blend" }
+tanitcore-forms = { version = "1.0.1", path = "../tanitcore-forms" }
+tanitcore-offset = { version = "1.0.1", path = "../tanitcore-offset" }
+tanitcore-deform = { version = "1.0.1", path = "../tanitcore-deform" }
+tanitcore-hlr = { version = "1.0.1", path = "../tanitcore-hlr" }
+tanitcore-meshfit = { version = "1.0.1", path = "../tanitcore-meshfit" }
+tanitcore-numerics = { version = "0.1.0", path = "../tanitcore-numerics" }
+tanitcore-faceted = { version = "1.0.1", path = "../tanitcore-faceted" }
+tanitcore-develop = { version = "1.0.1", path = "../tanitcore-develop" }
+tanitcore-threads = { version = "1.0.1", path = "../tanitcore-threads" }
+tanitcore-local = { version = "1.0.1", path = "../tanitcore-local" }
+
+[dev-dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+
+[lints]
+workspace = true

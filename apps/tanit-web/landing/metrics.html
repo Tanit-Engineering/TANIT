@@ -1,0 +1,319 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Metrics · TANIT</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{--bg:#fff;--surface:#F6F8FA;--border:#D0D7DE;--text:#1F2328;--dim:#656D76;--accent:#2EA043;--btn:#1f7a33;--red:#cf222e;--blue:#0969da;--amber:#9a6700;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0D1117;--surface:#161B22;--border:#30363D;--text:#C9D1D9;--dim:#8B949E;--red:#f85149;--blue:#58a6ff;--amber:#d29922;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0D1117;--surface:#161B22;--border:#30363D;--text:#C9D1D9;--dim:#8B949E;--red:#f85149;--blue:#58a6ff;--amber:#d29922;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px));-webkit-text-size-adjust:100%;text-size-adjust:100%}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:15px/1.6 Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);padding:8px;padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+a,button,summary,input,select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.panel,header,footer{background:var(--surface);border:1px solid var(--border);border-radius:14px}
+header{position:sticky;top:calc(8px + env(safe-area-inset-top,0px));z-index:5;display:flex;align-items:center;gap:14px;padding:8px 14px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;margin-right:auto}.logo svg{width:28px;height:28px;fill:var(--accent)}
+nav{display:flex;gap:20px;color:var(--dim);font-weight:500;margin-right:8px}nav a:hover,nav a[aria-current=page]{color:var(--text)}
+.btn{display:inline-block;border:1px solid var(--border);border-radius:10px;padding:8px 16px;font:600 14px Inter,sans-serif;background:var(--bg);color:var(--text);cursor:pointer;text-align:center}
+#theme,#menu{padding:8px;display:grid;place-items:center}#theme svg,#menu svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#menu{display:none}#menu .m2,#menu[aria-expanded=true] .m1{display:none}#menu[aria-expanded=true] .m2{display:inline}
+.btn:hover{border-color:var(--accent)}.primary{background:var(--btn);border-color:var(--btn);color:#fff}
+main{max-width:1180px;margin:auto}
+.pg{padding:48px 8px 0}.pg h1{font-size:clamp(30px,4.4vw,44px);line-height:1.08;letter-spacing:-.03em}.pg .lead{color:var(--dim);max-width:65ch;margin:8px 0 0}
+.pghead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--bg)}
+.seg button{white-space:nowrap;font:600 13px Inter,sans-serif;padding:8px 12px;border:0;background:none;color:var(--dim);cursor:pointer}
+.seg button:hover{color:var(--text)}.seg button[aria-pressed=true]{background:var(--btn);color:#fff}
+.seg button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.notice{padding:12px 16px;margin-bottom:8px;border-color:var(--amber);color:var(--dim);font-size:14px}.notice b{color:var(--text)}
+.notice.err{border-color:var(--red)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:8px;margin-bottom:8px}
+.kpi{padding:16px 18px}.kpi small{display:block;color:var(--dim)}.kpi b{display:block;font-size:28px;line-height:1.25;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:8px}
+.card{padding:18px;min-width:0}.card h3{font-size:15px;margin-bottom:14px}.card .dim,.dim{color:var(--dim)}
+.card.wide{grid-column:1/-1}
+.chart{display:block;width:100%;height:auto}.chart text{fill:var(--dim);font:11px Inter,sans-serif}.chart line{stroke:var(--border)}
+.chart .ln{stroke:var(--accent);stroke-width:2;fill:none;stroke-linejoin:round}.chart .fa{fill:var(--accent);opacity:.15;stroke:none}
+.bars{list-style:none;display:grid;gap:10px}
+.bars li{display:grid;grid-template-columns:minmax(70px,32%) 1fr auto;gap:10px;align-items:center;font-size:13px}
+.bars span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bars i{display:block;height:8px;border-radius:6px;background:var(--border);overflow:hidden}
+.bars i::before{content:"";display:block;height:100%;width:var(--w);background:var(--accent)}
+.bars.bad i::before{background:var(--red)}
+.bars em{color:var(--dim);font-style:normal;font-variant-numeric:tabular-nums}
+.donut{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.donut svg{width:140px;height:140px;flex:none;transform:none}.donut .dn{fill:var(--text);font:700 5.5px Inter,sans-serif}
+.leg{list-style:none;display:grid;gap:7px;flex:1 1 150px;min-width:0;font-size:13px}.leg li{display:grid;grid-template-columns:10px 1fr auto;gap:8px;align-items:center}
+.leg i{width:10px;height:10px;border-radius:3px}.leg span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.leg em{font-style:normal;color:var(--dim);font-variant-numeric:tabular-nums}
+.fine{color:var(--dim);font-size:13px;margin-top:16px;max-width:75ch}
+.m-msg{margin-top:32px;font-size:15px;font-weight:500;color:var(--text);max-width:75ch}
+details.info-drop{margin-top:12px;border:1px solid var(--border);border-radius:10px;background:var(--bg);max-width:85ch;overflow:hidden}
+details.info-drop summary{padding:12px 16px;cursor:pointer;font-weight:600;font-size:14px;color:var(--text);user-select:none}
+details.info-drop summary:hover{color:var(--accent)}
+details.info-drop .ib{padding:0 16px 14px;color:var(--dim);font-size:14px;line-height:1.6}
+details.info-drop .ib p{margin-bottom:8px}details.info-drop .ib p:last-child{margin-bottom:0}
+footer{max-width:1180px;margin:88px auto 0;padding:24px;color:var(--dim);font-size:13px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:24px;margin-bottom:24px}.cols b{display:block;color:var(--text);margin-bottom:6px}.cols a{display:block;padding:2px 0}.cols a:hover{color:var(--accent)}
+@media(max-width:980px){
+ nav{display:none}#menu{display:grid}header{gap:8px}
+ nav.open{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:calc(100% + 6px);margin:0;padding:6px;background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:0 12px 32px rgba(1,4,9,.35);max-height:calc(100dvh - 96px);overflow:auto}
+ nav.open a{display:flex;align-items:center;min-height:46px;padding:0 14px;border-radius:10px;font-size:16px}
+ nav.open a:hover,nav.open a[aria-current=page]{background:var(--bg);color:var(--text)}
+}
+@media(max-width:820px){
+ footer{margin-top:56px;padding:20px}#m-range{width:100%}#m-range button{flex:1}
+ .pg{padding-top:28px}.pghead{margin-bottom:14px}
+ .cols{grid-template-columns:1fr 1fr;gap:20px 16px}.cols>div:first-child{grid-column:1/-1}.cols a{display:flex;align-items:center;min-height:44px;padding:0}
+ .chart text{font-size:13px}.donut{flex-direction:column;align-items:stretch;gap:14px}.donut svg{align-self:center}.leg{flex:none}
+}
+@media(pointer:coarse),(max-width:820px){
+ .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+ #theme,#menu{min-width:44px;min-height:44px}.logo{min-height:44px}.seg button{min-height:44px;padding:0 11px}
+}
+</style></head><body>
+<header><a class="logo" href="./index.html"><svg viewBox="0 0 128 128" aria-hidden="true"><circle cx="64" cy="24" r="11"/><polygon points="18,34 26,34 34,44 94,44 102,34 110,34 98,51 30,51"/><polygon points="64,57 24,112 104,112"/></svg>TANIT</a>
+<nav id="nav"><a href="./index.html#preview">Preview</a><a href="./index.html#modules">Modules</a><a href="./index.html#cad">CAD</a><a href="./index.html#build">Build</a><a href="./index.html#community">Community</a><a href="./metrics.html" aria-current="page">Metrics</a><a href="./tickets.html">Tickets</a><a href="./index.html#support">Donate</a></nav>
+<button class="btn" id="theme" type="button"></button><a class="btn primary" href="./index.html#download">Download</a><button class="btn" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="m1" d="M4 7h16M4 12h16M4 17h16"/><path class="m2" d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+<main id="metrics-page" class="pg">
+<div class="pghead"><div><h1>Metrics</h1><p class="lead">Usage statistics reported by TANIT installs.</p></div>
+<div class="seg" id="m-range" role="group" aria-label="Time range"><button type="button" data-r="all" aria-pressed="true" title="All time">Lifetime</button><button type="button" data-r="year" aria-pressed="false" title="Since 1 January">This year</button><button type="button" data-r="90" aria-pressed="false" title="Last 90 days">90d</button><button type="button" data-r="7" aria-pressed="false" title="Last 7 days">7d</button><button type="button" data-r="1" aria-pressed="false" title="Today, UTC">Today</button></div></div>
+<div id="m-note" aria-live="polite"></div>
+<div class="kpis" id="m-kpis"></div>
+<div class="cards" id="m-cards"></div>
+<p class="m-msg">Enabling statistics makes a real difference. Every bit of data helps us build a better TANIT. Thank you for contributing to its development.</p>
+<details class="info-drop"><summary>Why These Statistics Matter</summary><div class="ib"><p>What you see here is everything TANIT collects in terms of application statistics. Nothing is hidden behind the scenes — all collected statistics are presented here, openly and transparently.</p><p>By keeping statistics enabled, you help us develop TANIT. Every reported metric helps us understand how the application is used, identify failures, track latency and performance bottlenecks, and discover which features users rely on most.</p><p>This information allows us to focus our development efforts where they matter most, fix problems faster, improve performance, and make better decisions about TANIT's future.</p></div></details>
+<details class="info-drop"><summary>Metrics installs</summary><div class="ib"><p id="m-foot">Installs are counted by distinct install ID. GitHub downloads are summed across all published releases (Windows, macOS, Linux, and other packages, excluding checksums and signatures). Breakdowns count each install once per version, system or architecture it reported in the range. Histograms count install-days and installs. Ranges longer than 120 days are grouped by month. Days are in UTC.</p></div></details>
+</main>
+<footer><div class="cols"><div><b>TANIT</b>The unified engineering suite</div>
+<div><b>Product</b><a href="./index.html#download">Download</a><a href="./index.html#modules">Modules</a><a href="./index.html#build">Build from source</a><a href="./metrics.html">Metrics</a><a href="./tickets.html">Tickets</a></div>
+<div><b>Community</b><a href="https://github.com/Tanit-Engineering/TANIT" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/Tanit-Engineering/TANIT/issues" target="_blank" rel="noopener">Issues</a><a href="./index.html#community">Discord and social</a></div>
+<div><b>Project</b><a href="./index.html#support">Donate</a><a href="https://github.com/Tanit-Engineering/TANIT/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contribute</a><a href="https://github.com/Tanit-Engineering/TANIT/blob/main/SECURITY.md" target="_blank" rel="noopener">Security</a></div></div>TANIT is an independent project, not affiliated with or endorsed by Autodesk, Dassault Systèmes, PTC, Siemens, Microsoft or other engineering software vendors. Components keep their own licences; see the notices in the repository.</footer>
+<script>
+(()=>{
+const SUPABASE={url:"https://ooynbkvqxulzpueglhle.supabase.co",key:"sb_publishable_AUmTcO_qZW_wZAH2Qlakgg_XOnIpiby"};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nf=new Intl.NumberFormat(),fmt=n=>nf.format(Math.round(n)),cf=new Intl.NumberFormat(undefined,{notation:"compact",maximumFractionDigits:1});
+const mins=m=>m>=60?(m/60).toFixed(m>=6000?0:1)+" h":Math.round(m)+" min";
+const dur=ms=>ms>=3600000?(ms/3600000).toFixed(1)+" h":ms>=60000?(ms/60000).toFixed(1)+" min":ms>=1000?(ms/1000).toFixed(1)+" s":Math.round(ms)+" ms";
+const live=!!(SUPABASE.url&&SUPABASE.key);
+async function sb(path,opt={}){
+ const headers={apikey:SUPABASE.key,"Content-Type":"application/json"};
+ if(!SUPABASE.key.startsWith("sb_publishable_"))headers.Authorization="Bearer "+SUPABASE.key;
+ const r=await fetch(SUPABASE.url.replace(/\/$/,"")+path,{...opt,headers});
+ if(!r.ok)throw new Error(r.status+" "+(await r.text()).slice(0,220));
+ return r.json();
+}
+const demoNote=`<div class="panel notice"><b>Demo data.</b> Set SUPABASE.url and SUPABASE.key to show real numbers.</div>`;
+const errNote=e=>`<div class="panel notice err"><b>Couldn’t load data.</b> ${esc(e.message||e)}</div>`;
+
+// Theme & mobile menu
+const root=document.documentElement;
+const sys=matchMedia("(prefers-color-scheme: dark)"),isDark=()=>root.dataset.theme?root.dataset.theme=="dark":sys.matches;
+function themeIcon(){const d=isDark(),b=$("theme"),t=`Switch to ${d?"light":"dark"} theme`;b.title=t;b.setAttribute("aria-label",t);
+ b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${d?'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.500 17.500L19 19M19 5l-1.500 1.5M6.500 17.500L5 19"/>':'<path d="M21 13A9 9 0 1111 3a7 7 0 0010 10z"/>'}</svg>`}
+$("theme").onclick=()=>{root.dataset.theme=isDark()?"light":"dark";try{localStorage.setItem("tanit_theme",root.dataset.theme)}catch{}themeIcon()};
+try{const st=localStorage.getItem("tanit_theme");if(st==="light"||st==="dark")root.dataset.theme=st}catch{}
+sys.addEventListener("change",themeIcon);themeIcon();
+const mb=$("menu"),nv=$("nav"),mclose=()=>{nv.classList.remove("open");mb.setAttribute("aria-expanded","false")};
+mb.onclick=()=>mb.setAttribute("aria-expanded",nv.classList.toggle("open"));
+nv.addEventListener("click",e=>{if(e.target.closest("a"))mclose()});
+document.addEventListener("click",e=>{if(!e.target.closest("header"))mclose()});
+addEventListener("keydown",e=>{if(e.key=="Escape")mclose()});
+matchMedia("(min-width:981px)").addEventListener("change",mclose);
+
+/* ---------- Metrics ---------- */
+const dayKey=d=>d.toISOString().slice(0,10);
+const RANGES={all:["lifetime"],year:["this year"],90:["90 days"],7:["7 days"],1:["today"]};
+function sinceFor(r){const D=n=>dayKey(new Date(Date.now()-n*864e5));return r=="all"?null:r=="year"?new Date().getUTCFullYear()+"-01-01":r=="1"?D(0):D(+r-1)}
+const granFor=start=>(Date.now()-new Date(start+"T00:00:00Z"))/864e5+1>120?"month":"day";
+function keys(start,gran){const out=[],e=new Date(),t=new Date(start+"T00:00:00Z");
+ if(gran=="month"){let y=t.getUTCFullYear(),mo=t.getUTCMonth();const ey=e.getUTCFullYear(),em=e.getUTCMonth();while(y<ey||(y==ey&&mo<=em)){out.push(y+"-"+String(mo+1).padStart(2,"0"));if(++mo>11){mo=0;y++}}}
+ else for(let d=t;dayKey(d)<=dayKey(e);d=new Date(d.getTime()+864e5))out.push(dayKey(d));
+ return out}
+
+// Flatten nested counts: {key: num} OR {source: {key: num}} OR {source: {key: {kind: num}}}
+function addNested(map,obj){
+ if(!obj||typeof obj!="object")return 0;
+ let tot=0;
+ for(const [src,cmds] of Object.entries(obj)){
+  if(cmds&&typeof cmds==="object"){
+   for(const [cmd,val] of Object.entries(cmds)){
+    if(typeof val==="number"&&val>0){map.set(cmd,(map.get(cmd)||0)+val);tot+=val}
+    else if(val&&typeof val==="object"){
+     let sum=0;
+     for(const v2 of Object.values(val)){const n=Number(v2)||0;if(n>0)sum+=n}
+     if(sum>0){map.set(cmd,(map.get(cmd)||0)+sum);tot+=sum}
+    }
+   }
+  }else if(typeof cmds==="number"&&cmds>0){
+   map.set(src,(map.get(src)||0)+cmds);tot+=cmds;
+  }
+ }
+ return tot;
+}
+function addBucketMs(map,obj){
+ if(!obj||typeof obj!="object")return;
+ const mid={
+  "0-100ms":50,"100ms-1s":500,"1s-10s":5500,"10s+":15000,
+  "<1s":0.5,"1-5s":3,"5-15s":10,"15-60s":37.5,"1-5m":180,"5m+":450,
+  "<10":5,"10-50":30,"50-100":75,"100-500":300,"500-1000":750,"1000-5000":3000,"5000+":7000,
+  "<1":0.5,"1-5":3,"5-15":10,"15-60":37.5,"60-300":180,"300+":450
+ };
+ for(const [k,v] of Object.entries(obj)){
+  if(typeof v==="number"&&v>0)map.set(k,(map.get(k)||0)+v);
+  else if(v&&typeof v==="object"){
+   let est=0;
+   for(const [bk,bn] of Object.entries(v)){
+    const n=Number(bn)||0;
+    if(typeof bn==="number"&&n>0)est+=n*(mid[bk]??1);
+    else if(bn&&typeof bn==="object"){for(const [b2,n2] of Object.entries(bn))est+=(Number(n2)||0)*(mid[b2]??1)}
+   }
+   if(est>0)map.set(k,(map.get(k)||0)+est);
+  }
+ }
+}
+function aggregateMetrics(rows,r){
+ const today=dayKey(new Date()),reqSince=sinceFor(r);
+ const firstSeen=new Map();
+ const allDays=rows.map(x=>String(x.day||"").slice(0,10)).filter(Boolean).sort();
+ for(const x of rows){const id=x.install_id,d=String(x.day||"").slice(0,10);if(!id||!d)continue;const prev=firstSeen.get(id);if(!prev||d<prev)firstSeen.set(id,d)}
+ const total_installs=firstSeen.size,start=reqSince||allDays[0]||today,gran=granFor(start);
+ const bucket=d=>gran=="month"?d.slice(0,7):d;
+ const inRange=rows.filter(x=>{const d=String(x.day||"").slice(0,10);return d&&(!reqSince||d>=reqSince)});
+ const installsBefore=new Set(),newDailyMap=new Map();let new_installs=0;
+ for(const [id,d] of firstSeen){
+  if(reqSince&&d<reqSince)installsBefore.add(id);
+  else{new_installs++;const bk=bucket(d);newDailyMap.set(bk,(newDailyMap.get(bk)||0)+1)}
+ }
+ const activeIds=new Set(),todayIds=new Set(),dailyMap=new Map(),installDayMins=new Map(),installDays=new Map();
+ const dimSets={versions:new Map(),os:new Map(),platform:new Map(),arch:new Map()};
+ const sumMaps={operations:new Map(),tools:new Map(),failed:new Map(),compute:new Map(),dialog:new Map()};
+ const addDim=(map,k,id)=>{if(!k||!id)return;let s=map.get(k);if(!s){s=new Set();map.set(k,s)}s.add(id)};
+ let active_minutes=0,operations_total=0,failed_total=0;
+ for(const x of rows){if(String(x.day||"").slice(0,10)==today&&x.install_id)todayIds.add(x.install_id)}
+ for(const x of inRange){
+  const id=x.install_id,d=String(x.day||"").slice(0,10),bk=bucket(d),m=Number(x.active_minutes)||0;
+  active_minutes+=m;if(id)activeIds.add(id);
+  let dm=dailyMap.get(bk);if(!dm){dm={day:bk,ids:new Set(),minutes:0};dailyMap.set(bk,dm)}
+  if(id)dm.ids.add(id);dm.minutes+=m;
+  if(id){
+   const ik=id+"|"+d;installDayMins.set(ik,(installDayMins.get(ik)||0)+m);
+   let ds=installDays.get(id);if(!ds){ds=new Set();installDays.set(id,ds)}ds.add(d);
+   addDim(dimSets.versions,x.version,id);addDim(dimSets.os,x.os,id);addDim(dimSets.platform,x.platform,id);addDim(dimSets.arch,x.arch,id);
+  }
+  operations_total+=addNested(sumMaps.operations,x.operations);
+  addNested(sumMaps.tools,x.tools);
+  failed_total+=addNested(sumMaps.failed,x.failed);
+  addBucketMs(sumMaps.compute,x.compute_ms);
+  addBucketMs(sumMaps.dialog,x.dialog_s);
+ }
+ const minBins=[["<10 min",0],["10-30 min",0],["30-60 min",0],["1-2 h",0],["2-4 h",0],["4 h+",0]];
+ for(const m of installDayMins.values()){if(m<10)minBins[0][1]++;else if(m<30)minBins[1][1]++;else if(m<60)minBins[2][1]++;else if(m<120)minBins[3][1]++;else if(m<240)minBins[4][1]++;else minBins[5][1]++}
+ const dayBins=[["1 day",0],["2 days",0],["3 days",0],["4-6 days",0],["7-13 days",0],["14+ days",0]];
+ for(const ds of installDays.values()){const n=ds.size;if(n<=1)dayBins[0][1]++;else if(n==2)dayBins[1][1]++;else if(n==3)dayBins[2][1]++;else if(n<=6)dayBins[3][1]++;else if(n<=13)dayBins[4][1]++;else dayBins[5][1]++}
+ const sortDim=map=>[...map.entries()].map(([k,s])=>({k,n:s.size})).sort((a,b)=>b.n-a.n);
+ const sortSum=(map,lim=10)=>[...map.entries()].map(([k,n])=>({k,n})).sort((a,b)=>b.n-a.n).slice(0,lim);
+ return{
+  since:start,gran,total_installs,installs_before:installsBefore.size,
+  new_daily:[...newDailyMap.entries()].map(([day,n])=>({day,n})).sort((a,b)=>a.day.localeCompare(b.day)),
+  active_installs:activeIds.size,new_installs,today_installs:todayIds.size,
+  active_minutes,operations_total,failed_total,
+  daily:[...dailyMap.values()].map(x=>({day:x.day,installs:x.ids.size,minutes:x.minutes})).sort((a,b)=>a.day.localeCompare(b.day)),
+  hist_minutes:minBins.map(([k,n])=>({k,n})),hist_days:dayBins.map(([k,n])=>({k,n})),
+  versions:sortDim(dimSets.versions),os:sortDim(dimSets.os),platform:sortDim(dimSets.platform),arch:sortDim(dimSets.arch),
+  operations:sortSum(sumMaps.operations),tools:sortSum(sumMaps.tools),failed:sortSum(sumMaps.failed),
+  compute:sortSum(sumMaps.compute),dialog:sortSum(sumMaps.dialog)
+ };
+}
+async function fetchMetricsData(r){
+ const rows=await sb("/rest/v1/usage_statistics?select=install_id,day,version,os,arch,platform,active_minutes,operations,tools,failed,compute_ms,dialog_s&order=day.asc&limit=10000");
+ return aggregateMetrics(Array.isArray(rows)?rows:[],r);
+}
+function classifyAssetPlatform(name){
+ const n=String(name||"").toLowerCase();
+ if(n.includes("win")||n.endsWith(".msi")||n.endsWith(".exe"))return"Windows";
+ if(n.includes("mac")||n.includes("darwin")||n.endsWith(".dmg"))return"macOS";
+ if(n.includes("linux")||n.endsWith(".appimage")||n.endsWith(".snap")||n.endsWith(".deb")||n.endsWith(".rpm")||n.endsWith(".flatpak")||n.endsWith(".pkg.tar.zst"))return"Linux";
+ return"Other";
+}
+function isMetadataAsset(name){
+ const n=String(name||"").toLowerCase();
+ return n.includes("sha256")||n.endsWith(".sig")||n.endsWith(".asc")||n.endsWith(".zsync")||n.endsWith(".blockmap")||n.endsWith(".txt");
+}
+async function fetchGithubDownloads(){
+ try{
+  const rows=await sb("/rest/v1/release_downloads?select=tag,asset_name,platform,download_count,updated_at&limit=5000");
+  if(!Array.isArray(rows)||!rows.length)return null;
+  let total=0;
+  const byPlatform=new Map(),byRelease=new Map(),byAsset=new Map();
+  for(const row of rows){
+   const name=row.asset_name||"";
+   const count=Number(row.download_count)||0;
+   if(!name||count<=0||isMetadataAsset(name))continue;
+   const tag=row.tag||"untagged";
+   const plat=row.platform||classifyAssetPlatform(name);
+   total+=count;
+   byPlatform.set(plat,(byPlatform.get(plat)||0)+count);
+   byRelease.set(tag,(byRelease.get(tag)||0)+count);
+   byAsset.set(name,(byAsset.get(name)||0)+count);
+  }
+  if(!total)return null;
+  const sort=map=>[...map.entries()].map(([k,n])=>({k,n})).sort((a,b)=>b.n-a.n);
+  return{total,platforms:sort(byPlatform),releases:sort(byRelease).slice(0,10),assets:sort(byAsset).slice(0,10)};
+ }catch{return null}
+}
+const lbl=k=>k.length==7?k:k.slice(5);
+const CW=480,CH=170,PL=36,PB=22,PT=10,CWI=CW-PL,CHI=CH-PB-PT;
+const gridY=(lo,hi)=>[0,.5,1].map(t=>{const y=PT+CHI-t*CHI;return`<line x1="${PL}" x2="${CW}" y1="${y}" y2="${y}"/><text x="${PL-6}" y="${y+4}" text-anchor="end">${cf.format(lo+(hi-lo)*t)}</text>`}).join("");
+const svg=(l,b)=>`<svg class="chart" viewBox="0 0 ${CW} ${CH}" role="img" aria-label="${esc(l)}">${b}</svg>`;
+function chart(data,key,label,f){const max=Math.max(1,...data.map(x=>x[key])),bw=CWI/data.length;
+ const bars=data.map((x,i)=>{const bh=x[key]/max*CHI;return`<rect x="${(PL+i*bw+bw*.12).toFixed(1)}" y="${(PT+CHI-bh).toFixed(1)}" width="${(bw*.76).toFixed(1)}" height="${x[key]?Math.max(bh,1.5).toFixed(1):0}" rx="2" fill="var(--accent)"><title>${x.day}: ${f(x[key])}</title></rect>`}).join("");
+ const xl=[0,Math.floor((data.length-1)/2),data.length-1].map((i,j)=>`<text x="${PL+i*bw+bw/2}" y="${CH-6}" text-anchor="${j==0?"start":j==2?"end":"middle"}">${lbl(data[i].day)}</text>`).join("");
+ return svg(label,gridY(0,max)+bars+xl)}
+function line(data,key,label,f){const v=data.map(x=>x[key]),lo=Math.min(...v),hi=Math.max(...v),sp=(hi-lo)||1,N=data.length,X=i=>PL+(N>1?i/(N-1):.5)*CWI,Y=x=>PT+CHI-(x-lo)/sp*CHI;
+ const pts=data.map((x,i)=>`${X(i).toFixed(1)},${Y(x[key]).toFixed(1)}`),bw=CWI/N;
+ const hit=data.map((x,i)=>`<rect x="${(X(i)-bw/2).toFixed(1)}" y="${PT}" width="${bw.toFixed(1)}" height="${CHI}" fill="transparent"><title>${x.day}: ${f(x[key])}</title></rect>`).join("");
+ const xl=[0,Math.floor((N-1)/2),N-1].map((i,j)=>`<text x="${X(i)}" y="${CH-6}" text-anchor="${j==0?"start":j==2?"end":"middle"}">${lbl(data[i].day)}</text>`).join("");
+ return svg(label,gridY(lo,hi)+`<polygon class="fa" points="${X(0)},${PT+CHI} ${pts.join(" ")} ${X(N-1)},${PT+CHI}"/><polyline class="ln" points="${pts.join(" ")}"/>`+hit+xl)}
+function hist(items,label,f=fmt){if(!items?.some(x=>x.n))return`<p class="dim">No data yet.</p>`;const max=Math.max(1,...items.map(x=>x.n)),bw=CWI/items.length;
+ const bars=items.map((x,i)=>{const bh=x.n/(max*1.15)*CHI,x0=PL+i*bw+3;return`<rect x="${x0.toFixed(1)}" y="${(PT+CHI-bh).toFixed(1)}" width="${(bw-6).toFixed(1)}" height="${x.n?Math.max(bh,1.5).toFixed(1):0}" rx="3" fill="var(--blue)"><title>${esc(x.k)}: ${f(x.n)}</title></rect><text x="${(x0+(bw-6)/2).toFixed(1)}" y="${(PT+CHI-bh-4).toFixed(1)}" text-anchor="middle">${cf.format(x.n)}</text><text x="${(x0+(bw-6)/2).toFixed(1)}" y="${CH-6}" text-anchor="middle">${esc(x.k)}</text>`}).join("");
+ return svg(label,gridY(0,max).replace(/<text[^>]*>[^<]*<\/text>/g,"")+bars)}
+const PAL=["var(--accent)","var(--blue)","var(--amber)","var(--red)","#a371f7","#39d0d8"];
+function donut(items,label,cols=PAL,f=fmt){if(!items?.some(x=>x.n))return`<p class="dim">No data yet.</p>`;
+ const it=items.slice(0,5),rest=items.slice(5).reduce((a,x)=>a+x.n,0);if(rest)it.push({k:"Other",n:rest});
+ const tot=it.reduce((a,x)=>a+x.n,0)||1;let cum=0;
+ const seg=it.map((x,i)=>{const p=x.n/tot*100,g=it.length>1?Math.min(.5,p/2):0,c=`<circle r="15.9155" cx="21" cy="21" fill="none" stroke="${cols[i%cols.length]}" stroke-width="6" stroke-dasharray="${Math.max(p-g,0).toFixed(2)} ${(100-p+g).toFixed(2)}" stroke-dashoffset="${(25-cum).toFixed(2)}"><title>${esc(x.k)}: ${f(x.n)} (${p.toFixed(1)}%)</title></circle>`;cum+=p;return c}).join("");
+ const leg=it.map((x,i)=>`<li><i style="background:${cols[i%cols.length]}"></i><span title="${esc(x.k)}">${esc(x.k)}</span><em>${f(x.n)} · ${(x.n/tot*100).toFixed(0)}%</em></li>`).join("");
+ return`<div class="donut"><svg viewBox="0 0 42 42" role="img" aria-label="${esc(label)}"><circle r="15.9155" cx="21" cy="21" fill="none" stroke="var(--border)" stroke-width="6"/>${seg}<text class="dn" x="21" y="23" text-anchor="middle">${cf.format(tot)}</text></svg><ul class="leg">${leg}</ul></div>`}
+function list(items,f=fmt,cls=""){if(!items?.length)return`<p class="dim">No data yet.</p>`;const m=Math.max(...items.map(x=>x.n))||1;
+ return`<ul class="bars ${cls}">`+items.map(x=>`<li><span title="${esc(x.k)}">${esc(x.k)}</span><i style="--w:${Math.max(2,x.n/m*100).toFixed(1)}%"></i><em>${f(x.n)}</em></li>`).join("")+`</ul>`}
+const mcard=(t,b,w)=>`<div class="panel card${w?" wide":""}"><h3>${t}</h3>${b}</div>`;
+function renderMetrics(m,gh){const gran=m.gran||"day",unit=gran=="month"?"month":"day",ks=keys(m.since,gran),mm=new Map((m.daily||[]).map(x=>[x.day,x])),
+ d=ks.map(k=>{const x=mm.get(k)||{installs:0,minutes:0};return{day:k,installs:x.installs,minutes:x.minutes,hours:x.minutes/60}}),fr=m.operations_total?m.failed_total/m.operations_total*100:0,RL=RANGES[mRange][0];
+ const nm=new Map((m.new_daily||[]).map(x=>[x.day,x.n]));let run=m.installs_before??Math.max(0,m.total_installs-m.new_installs);d.forEach(x=>{run+=nm.get(x.day)||0;x.total=run});
+ const ok=Math.max(0,m.operations_total-m.failed_total);
+ const K=[["Total installs",fmt(m.total_installs)],[`Active installs, ${RL}`,fmt(m.active_installs)],[`New installs, ${RL}`,fmt(m.new_installs)],["Active today",fmt(m.today_installs)],[`Time in app, ${RL}`,mins(m.active_minutes)],[`Operations run, ${RL}`,fmt(m.operations_total)],["Failure rate",m.operations_total?fr.toFixed(1)+"%":"n/a"]];
+ if(gh)K.push(["GitHub downloads",fmt(gh.total)]);
+ $("m-kpis").innerHTML=K.map(([a,b])=>`<div class="panel kpi"><small>${a}</small><b>${b}</b></div>`).join("");
+ const ts=d.length>1?mcard(`Active installs per ${unit}`,chart(d,"installs",`Active installs per ${unit}`,fmt))+mcard(`Hours in app per ${unit}`,chart(d,"hours",`Hours in app per ${unit}`,v=>v.toFixed(1)+" h"))+mcard("Total installs over time",line(d,"total","Total installs over time",fmt)):"";
+ const ghCards=gh?mcard("GitHub downloads by platform",donut(gh.platforms,"GitHub downloads by platform"))+mcard("Downloads by release",list(gh.releases))+mcard("Top downloaded assets",list(gh.assets)):"";
+ $("m-cards").innerHTML=ts+ghCards+
+  mcard("Time in app per active day",hist(m.hist_minutes,"Histogram of time in app per install per day"))+mcard("Days active per install",hist(m.hist_days,"Histogram of days active per install"))+mcard("Operation outcomes",donut([{k:"Succeeded",n:ok},{k:"Failed",n:m.failed_total||0}],"Operation outcomes",["var(--accent)","var(--red)"]))+
+  mcard("Operating systems",donut(m.os,"Operating systems"))+mcard("Versions",donut(m.versions,"Versions"))+mcard("Architectures",donut(m.arch,"Architectures"))+
+  mcard("Platforms",list(m.platform))+mcard("Top operations",list(m.operations))+mcard("Top tools",list(m.tools))+
+  mcard("Most failed operations",list(m.failed,fmt,"bad"))+mcard("Compute time by operation",list(m.compute,dur))+mcard("Time spent in dialogs",list(m.dialog,s=>dur(s*1000)));
+ $("m-foot").textContent="Installs are counted by distinct install ID. GitHub downloads are summed across all published releases (Windows, macOS, Linux, and other packages, excluding checksums and signatures). Breakdowns count each install once per version, system or architecture it reported in the range. Histograms count install-days and installs. Ranges longer than 120 days are grouped by month. Days are in UTC."}
+let mRange="all",mTok=0,ghCache=null,ghFetched=false;
+async function loadMetrics(){const tok=++mTok;$("m-note").innerHTML=live?"":demoNote;
+ try{
+  const ghPromise=ghFetched?Promise.resolve(ghCache):fetchGithubDownloads().then(x=>{ghFetched=true;ghCache=x;return x});
+  const [m,gh]=await Promise.all([fetchMetricsData(mRange),ghPromise]);
+  if(tok==mTok)renderMetrics(m,gh);
+ }
+ catch(e){if(tok==mTok){$("m-note").innerHTML=errNote(e);$("m-kpis").innerHTML=$("m-cards").innerHTML=""}}}
+$("m-range").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;mRange=b.dataset.r;[...$("m-range").children].forEach(x=>x.setAttribute("aria-pressed",x==b));loadMetrics()});
+loadMetrics();
+})();
+</script>
+</body></html>

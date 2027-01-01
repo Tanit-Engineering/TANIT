@@ -1,0 +1,6 @@
+{
+  "en": {
+    "prefs.studio_look": "Studio Look",
+    "prefs.studio_look_help": "Shade opaque faces with the fixed studio lights, environment softboxes and materials from the reference preview."
+  }
+}

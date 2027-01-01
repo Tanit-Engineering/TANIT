@@ -1,0 +1,619 @@
+# Release workflow: push a tag (vAlpha1.0, vAlpha1.5, ...) to publish.
+# The file list lives in .github/scripts/release/release_files.py.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Release mode"
+        required: true
+        type: choice
+        options:
+          - full
+          - weekly
+          - test
+        default: full
+      tag:
+        description: "Release tag (e.g. vAlpha1.0)"
+        required: false
+        type: string
+        default: ""
+      scope:
+        description: "Build scope (all or a single OS/target)"
+        required: false
+        type: choice
+        options: [all, linux, windows, macos, web, python]
+        default: all
+      linux_formats:
+        description: "Linux formats: all or subset of tar,appimage,deb,rpm,pkg,snap,flatpak"
+        required: false
+        type: string
+        default: "all"
+      linux_arch:
+        description: "Linux architecture"
+        required: false
+        type: choice
+        options: [all, x86_64, aarch64]
+        default: all
+      windows_arch:
+        description: "Windows architecture"
+        required: false
+        type: choice
+        options: [all, x64, x86, arm64]
+        default: all
+      macos_arch:
+        description: "macOS architecture"
+        required: false
+        type: choice
+        options: [all, universal, aarch64, x86_64]
+        default: all
+      dry_run:
+        description: "Dry run (do not publish release)"
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  preflight:
+    name: Preflight check
+    runs-on: ubuntu-latest
+    outputs:
+      ref: ${{ steps.ref.outputs.ref }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Resolve the commit to build
+        id: ref
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          ref="$GITHUB_SHA"
+          if [ -n "$INPUT_TAG" ]; then
+            if git ls-remote --exit-code --tags origin "refs/tags/$INPUT_TAG" >/dev/null; then
+              ref="refs/tags/$INPUT_TAG"
+              git fetch --depth=1 origin "$ref"
+              git checkout -q FETCH_HEAD
+            elif [ "$DRY_RUN" = "true" ] || [ "$MODE" = "test" ]; then
+              echo "::warning::Tag $INPUT_TAG does not exist yet; building $GITHUB_SHA instead."
+            else
+              echo "::error::Tag $INPUT_TAG does not exist. Create and push it first, or tick dry_run."
+              exit 1
+            fi
+          elif [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] && [ "$GITHUB_REF_TYPE" != "tag" ] \
+              && [ "$DRY_RUN" != "true" ] && [ "$MODE" != "test" ]; then
+            echo "::error::Publishing needs a tag: fill in the tag field, or tick dry_run."
+            exit 1
+          fi
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+      - name: Check version format
+        env:
+          TAG: ${{ inputs.tag != '' && inputs.tag || (github.ref_type == 'tag' && github.ref_name || '') }}
+        run: python3 .github/scripts/release/version.py ${TAG:+"$TAG"} --skip-cargo-check
+      - name: ShellCheck packaging scripts
+        run: |
+          if command -v shellcheck >/dev/null 2>&1; then
+            shellcheck packaging/**/*.sh packaging/**/*.bash || true
+          fi
+      - name: Check matrix sync
+        run: python3 .github/scripts/release/release_files.py --check-matrix .github/workflows/release.yml
+
+  prepare:
+    needs: preflight
+    name: Prepare release metadata
+    runs-on: ubuntu-latest
+    outputs:
+      ref: ${{ needs.preflight.outputs.ref }}
+      tag: ${{ steps.v.outputs.tag }}
+      x: ${{ steps.v.outputs.asset_version }}
+      cargo: ${{ steps.v.outputs.cargo_version }}
+      numeric: ${{ steps.v.outputs.numeric_version }}
+      stable: ${{ steps.v.outputs.stable }}
+      label: ${{ steps.v.outputs.status_label }}
+      mode: ${{ steps.v.outputs.mode }}
+      partial: ${{ steps.v.outputs.partial }}
+      linux_matrix: ${{ steps.v.outputs.linux_matrix }}
+      windows_matrix: ${{ steps.v.outputs.windows_matrix }}
+      run_linux: ${{ steps.v.outputs.run_linux }}
+      run_windows: ${{ steps.v.outputs.run_windows }}
+      run_macos_arm64: ${{ steps.v.outputs.run_macos_arm64 }}
+      run_macos_x86_64: ${{ steps.v.outputs.run_macos_x86_64 }}
+      macos_arch: ${{ steps.v.outputs.macos_arch }}
+      run_web: ${{ steps.v.outputs.run_web }}
+      run_python: ${{ steps.v.outputs.run_python }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.preflight.outputs.ref }}
+      - id: v
+        env:
+          TAG: ${{ inputs.tag != '' && inputs.tag || (github.ref_type == 'tag' && github.ref_name || '') }}
+          MODE: ${{ github.event_name == 'push' && 'full' || (inputs.mode || 'full') }}
+          SCOPE: ${{ github.event_name == 'push' && 'all' || (inputs.scope || 'all') }}
+          LINUX_FORMATS: ${{ github.event_name == 'push' && 'all' || (inputs.linux_formats || 'all') }}
+          LINUX_ARCH: ${{ github.event_name == 'push' && 'all' || (inputs.linux_arch || 'all') }}
+          WINDOWS_ARCH: ${{ github.event_name == 'push' && 'all' || (inputs.windows_arch || 'all') }}
+          MACOS_ARCH: ${{ github.event_name == 'push' && 'all' || (inputs.macos_arch || 'all') }}
+        run: |
+          python3 .github/scripts/release/version.py ${TAG:+"$TAG"} --github-output "$GITHUB_OUTPUT"
+          python3 - <<'PY'
+          import json, os
+
+          mode = os.environ.get("MODE", "full")
+          scope = os.environ.get("SCOPE", "all")
+          linux_formats_raw = os.environ.get("LINUX_FORMATS", "all").strip().lower()
+          linux_arch = os.environ.get("LINUX_ARCH", "all")
+          windows_arch = os.environ.get("WINDOWS_ARCH", "all")
+          macos_arch = os.environ.get("MACOS_ARCH", "all")
+
+          if mode == "test":
+              linux_all = [{"arch": "x86_64", "group": "portable", "runner": "ubuntu-latest", "nfpm": "x86_64", "formats": "appimage", "required": True}]
+              windows_all = []
+          elif mode == "weekly":
+              linux_all = [{"arch": "x86_64", "group": "portable", "runner": "ubuntu-latest", "nfpm": "x86_64", "formats": "tar appimage", "required": True}]
+              windows_all = [{"arch": "x64", "target": "x86_64-pc-windows-msvc"}]
+          else:
+              linux_all = [
+                  {"arch": "x86_64", "group": "portable", "runner": "ubuntu-latest", "nfpm": "x86_64", "formats": "tar appimage", "required": True},
+                  {"arch": "x86_64", "group": "deb-rpm", "runner": "ubuntu-latest", "nfpm": "x86_64", "formats": "deb rpm pkg", "required": True},
+                  {"arch": "x86_64", "group": "snap", "runner": "ubuntu-latest", "nfpm": "x86_64", "formats": "snap", "required": False},
+                  {"arch": "x86_64", "group": "flatpak", "runner": "ubuntu-latest", "nfpm": "x86_64", "formats": "flatpak", "required": False},
+                  {"arch": "aarch64", "group": "portable", "runner": "ubuntu-24.04-arm", "nfpm": "arm64", "formats": "tar appimage", "required": True},
+                  {"arch": "aarch64", "group": "deb-rpm", "runner": "ubuntu-24.04-arm", "nfpm": "arm64", "formats": "deb rpm pkg", "required": True},
+                  {"arch": "aarch64", "group": "snap", "runner": "ubuntu-24.04-arm", "nfpm": "arm64", "formats": "snap", "required": False},
+                  {"arch": "aarch64", "group": "flatpak", "runner": "ubuntu-24.04-arm", "nfpm": "arm64", "formats": "flatpak", "required": False},
+              ]
+              windows_all = [
+                  {"arch": "x64", "target": "x86_64-pc-windows-msvc"},
+                  {"arch": "x86", "target": "i686-pc-windows-msvc"},
+                  {"arch": "arm64", "target": "aarch64-pc-windows-msvc"},
+              ]
+
+          want_linux = scope in ("all", "linux")
+          want_windows = scope in ("all", "windows") and mode in ("full", "weekly")
+          want_macos = scope in ("all", "macos") and mode in ("full", "weekly")
+          want_web = scope in ("all", "web") and mode == "full"
+          want_python = scope in ("all", "python") and mode == "full"
+
+          linux_matrix = []
+          if want_linux:
+              selected_formats = None
+              if linux_formats_raw and linux_formats_raw != "all":
+                  selected_formats = {t.strip() for t in linux_formats_raw.replace(",", " ").split() if t.strip()}
+              for row in linux_all:
+                  if linux_arch != "all" and row["arch"] != linux_arch:
+                      continue
+                  if selected_formats is not None:
+                      kept = [f for f in row["formats"].split() if f in selected_formats]
+                      if not kept:
+                          continue
+                      row = dict(row, formats=" ".join(kept))
+                  linux_matrix.append(row)
+
+          windows_matrix = []
+          if want_windows:
+              for row in windows_all:
+                  if windows_arch != "all" and row["arch"] != windows_arch:
+                      continue
+                  windows_matrix.append(row)
+
+          run_macos_arm64 = want_macos and macos_arch in ("all", "universal", "aarch64")
+          run_macos_x86_64 = want_macos and macos_arch in ("all", "universal", "x86_64")
+
+          partial = (
+              mode != "full"
+              or scope != "all"
+              or linux_formats_raw not in ("", "all")
+              or linux_arch != "all"
+              or windows_arch != "all"
+              or macos_arch != "all"
+          )
+
+          out = os.environ["GITHUB_OUTPUT"]
+          with open(out, "a", encoding="utf-8") as f:
+              f.write(f"mode={mode}\n")
+              f.write(f"partial={'true' if partial else 'false'}\n")
+              f.write(f"linux_matrix={json.dumps(linux_matrix)}\n")
+              f.write(f"windows_matrix={json.dumps(windows_matrix)}\n")
+              f.write(f"run_linux={'true' if linux_matrix else 'false'}\n")
+              f.write(f"run_windows={'true' if windows_matrix else 'false'}\n")
+              f.write(f"run_macos_arm64={'true' if run_macos_arm64 else 'false'}\n")
+              f.write(f"run_macos_x86_64={'true' if run_macos_x86_64 else 'false'}\n")
+              f.write(f"macos_arch={macos_arch}\n")
+              f.write(f"run_web={'true' if want_web else 'false'}\n")
+              f.write(f"run_python={'true' if want_python else 'false'}\n")
+          PY
+
+  linux:
+    needs: prepare
+    name: Linux ${{ matrix.arch }} (${{ matrix.group }})
+    if: needs.prepare.outputs.run_linux == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.prepare.outputs.linux_matrix) }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 240
+    env:
+      TANIT_VERSION: ${{ needs.prepare.outputs.cargo }}
+      VERSION: ${{ needs.prepare.outputs.cargo }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare.outputs.ref }}
+      - name: Install system packages
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
+          sudo apt-get update
+          sudo apt-get install -y build-essential pkg-config libxkbcommon-dev libwayland-dev libxkbcommon-x11-0 \
+            libasound2-dev libudev-dev libgtk-3-dev libssl-dev desktop-file-utils appstream zsync file zip unzip zstd
+          if [ "${{ matrix.group }}" = "flatpak" ]; then
+            sudo apt-get install -y flatpak flatpak-builder librsvg2-common
+          fi
+          if [ "${{ matrix.group }}" = "deb-rpm" ]; then
+            curl -sSfL "https://github.com/goreleaser/nfpm/releases/download/v2.49.2/nfpm_2.49.2_Linux_${{ matrix.nfpm }}.tar.gz" | sudo tar xz -C /usr/local/bin nfpm
+          fi
+      - name: Set up Snap builders
+        if: matrix.group == 'snap'
+        run: |
+          if [ -f /proc/sys/kernel/apparmor_restrict_unprivileged_userns ]; then
+            sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          fi
+          sudo snap install snapcraft --classic
+          sudo snap install lxd || sudo snap refresh lxd
+          sudo lxd init --auto
+          sudo chmod 666 /var/snap/lxd/common/lxd/unix.socket
+          sudo iptables -P FORWARD ACCEPT
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: Build packages
+        run: bash packaging/linux/package.sh --formats "${{ matrix.formats }}"
+        continue-on-error: ${{ !matrix.required }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ needs.prepare.outputs.mode == 'test' && 'tanit-test-build-appimage' || format('files-linux-{0}-{1}', matrix.arch, matrix.group) }}
+          path: dist/release/*
+          if-no-files-found: ${{ matrix.required && 'error' || 'ignore' }}
+          overwrite: true
+
+  windows:
+    needs: prepare
+    name: Windows ${{ matrix.arch }}
+    if: needs.prepare.outputs.run_windows == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.prepare.outputs.windows_matrix) }}
+    runs-on: windows-latest
+    timeout-minutes: 240
+    env:
+      TANIT_VERSION: ${{ needs.prepare.outputs.cargo }}
+      VERSION: ${{ needs.prepare.outputs.cargo }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare.outputs.ref }}
+      - run: rustup toolchain install
+      - run: rustup target add ${{ matrix.target }}
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: dotnet tool install --global wix --version 5.0.2 || true
+      - run: wix extension add -g WixToolset.UI.wixext/5.0.2 WixToolset.Util.wixext/5.0.2 || true
+      - run: pwsh -File packaging/windows/package.ps1 -Arch ${{ matrix.arch }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: files-windows-${{ matrix.arch }}
+          path: dist/release/*
+          if-no-files-found: error
+          overwrite: true
+
+  macos-arm64:
+    needs: prepare
+    name: macOS arm64 (build)
+    if: needs.prepare.outputs.run_macos_arm64 == 'true'
+    runs-on: macos-15
+    timeout-minutes: 240
+    env:
+      TANIT_VERSION: ${{ needs.prepare.outputs.cargo }}
+      VERSION: ${{ needs.prepare.outputs.cargo }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare.outputs.ref }}
+      - run: rustup toolchain install
+      - run: rustup target add aarch64-apple-darwin
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: Build arm64 binaries
+        run: bash packaging/macos/package.sh --build-only aarch64-apple-darwin
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bin-macos-aarch64
+          path: target/aarch64-apple-darwin/release/tanit*
+          if-no-files-found: error
+          overwrite: true
+
+  macos-x86_64:
+    needs: prepare
+    name: macOS x86_64 (build)
+    if: needs.prepare.outputs.run_macos_x86_64 == 'true'
+    runs-on: macos-15
+    timeout-minutes: 240
+    env:
+      TANIT_VERSION: ${{ needs.prepare.outputs.cargo }}
+      VERSION: ${{ needs.prepare.outputs.cargo }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare.outputs.ref }}
+      - run: rustup toolchain install
+      - run: rustup target add x86_64-apple-darwin
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: Build x86_64 binaries
+        run: bash packaging/macos/package.sh --build-only x86_64-apple-darwin
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bin-macos-x86_64
+          path: target/x86_64-apple-darwin/release/tanit*
+          if-no-files-found: error
+          overwrite: true
+
+  macos-package:
+    needs: [prepare, macos-arm64, macos-x86_64]
+    name: macOS (package)
+    if: |
+      always() &&
+      needs.prepare.result == 'success' &&
+      (needs.macos-arm64.result == 'success' || needs.macos-x86_64.result == 'success')
+    runs-on: macos-15
+    timeout-minutes: 240
+    env:
+      TANIT_VERSION: ${{ needs.prepare.outputs.cargo }}
+      VERSION: ${{ needs.prepare.outputs.cargo }}
+      MACOS_ARCH: ${{ needs.prepare.outputs.macos_arch }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare.outputs.ref }}
+      - uses: actions/download-artifact@v4
+        id: dl-arm64
+        if: needs.macos-arm64.result == 'success'
+        continue-on-error: true
+        with:
+          name: bin-macos-aarch64
+          path: target/aarch64-apple-darwin/release
+      - uses: actions/download-artifact@v4
+        id: dl-x86_64
+        if: needs.macos-x86_64.result == 'success'
+        continue-on-error: true
+        with:
+          name: bin-macos-x86_64
+          path: target/x86_64-apple-darwin/release
+      - name: Setup macOS signing
+        env:
+          APPLE_CERTIFICATE_P12: ${{ secrets.APPLE_CERTIFICATE_P12 }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_API_KEY_P8: ${{ secrets.APPLE_API_KEY_P8 }}
+          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+        run: bash packaging/macos/signing.sh --setup
+      - name: Package selected macOS architectures
+        run: |
+          has_arm64=0
+          has_x86_64=0
+          test -s target/aarch64-apple-darwin/release/tanit && has_arm64=1 || true
+          test -s target/x86_64-apple-darwin/release/tanit && has_x86_64=1 || true
+          if [ "$MACOS_ARCH" = "all" ] || [ "$MACOS_ARCH" = "universal" ]; then
+            if [ "$has_arm64" = 1 ] && [ "$has_x86_64" = 1 ]; then
+              bash packaging/macos/package.sh --arch universal --skip-build
+            fi
+          fi
+          if [ "$MACOS_ARCH" = "all" ] || [ "$MACOS_ARCH" = "aarch64" ]; then
+            if [ "$has_arm64" = 1 ]; then
+              bash packaging/macos/package.sh --arch aarch64 --skip-build
+            fi
+          fi
+          if [ "$MACOS_ARCH" = "all" ] || [ "$MACOS_ARCH" = "x86_64" ]; then
+            if [ "$has_x86_64" = 1 ]; then
+              bash packaging/macos/package.sh --arch x86_64 --skip-build
+            fi
+          fi
+      - name: Clean up macOS signing
+        if: always()
+        run: bash packaging/macos/signing.sh --cleanup
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: files-macos
+          path: dist/release/*
+          if-no-files-found: ignore
+          overwrite: true
+
+  web-and-python:
+    needs: prepare
+    name: Web zip and Python wheel
+    if: needs.prepare.outputs.run_web == 'true' || needs.prepare.outputs.run_python == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      TANIT_VERSION: ${{ needs.prepare.outputs.cargo }}
+      VERSION: ${{ needs.prepare.outputs.cargo }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare.outputs.ref }}
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - uses: taiki-e/install-action@8ec25d6ca4de8cb6c8261af8377a9b9bab4fa112 # v2.91.5
+        if: needs.prepare.outputs.run_web == 'true'
+        with:
+          tool: trunk,wasm-bindgen-cli,wasm-opt
+      - if: needs.prepare.outputs.run_web == 'true'
+        run: bash packaging/web/package.sh
+      - name: Python wheel
+        if: needs.prepare.outputs.run_python == 'true'
+        run: |
+          cargo xtask python --release "$VERSION"
+          cargo xtask python wheel --platform any --version "${{ needs.prepare.outputs.numeric }}" --out dist/release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: files-web-python
+          path: |
+            dist/release/*.zip
+            dist/release/*.whl
+          if-no-files-found: error
+          overwrite: true
+
+  bundle:
+    name: Assemble dispatch bundle
+    if: |
+      always() &&
+      needs.prepare.result == 'success' &&
+      !contains(needs.*.result, 'cancelled') &&
+      github.event_name == 'workflow_dispatch' &&
+      needs.prepare.outputs.mode != 'test'
+    needs: [prepare, linux, windows, macos-arm64, macos-x86_64, macos-package, web-and-python]
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ needs.prepare.outputs.tag }}
+      CARGO_VERSION: ${{ needs.prepare.outputs.cargo }}
+      NUMERIC: ${{ needs.prepare.outputs.numeric }}
+      PARTIAL: ${{ needs.prepare.outputs.partial }}
+      HAS_FAILURE: ${{ contains(needs.*.result, 'failure') }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare.outputs.ref }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: files-*
+          path: raw
+      - name: Assemble release files
+        run: |
+          partial_flag=""
+          if [ "$PARTIAL" = "true" ] || [ "$HAS_FAILURE" = "true" ]; then
+            partial_flag="--allow-partial"
+          fi
+          python3 .github/scripts/release/release_files.py assemble "$TAG" "$NUMERIC" "$CARGO_VERSION" raw out $partial_flag
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-files
+          path: out/*
+          overwrite: true
+
+  publish:
+    name: Verify and publish
+    if: |
+      always() &&
+      needs.prepare.result == 'success' &&
+      !contains(needs.*.result, 'cancelled') &&
+      needs.prepare.outputs.mode != 'test' &&
+      ((github.event_name == 'push' && github.ref_type == 'tag') || (github.event_name == 'workflow_dispatch' && inputs.dry_run != true))
+    needs: [prepare, linux, windows, macos-arm64, macos-x86_64, macos-package, web-and-python]
+    runs-on: ubuntu-latest
+    environment:
+      name: release
+      url: ${{ steps.rel.outputs.url }}
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ needs.prepare.outputs.tag }}
+      X: ${{ needs.prepare.outputs.x }}
+      CARGO_VERSION: ${{ needs.prepare.outputs.cargo }}
+      NUMERIC: ${{ needs.prepare.outputs.numeric }}
+      STABLE: ${{ needs.prepare.outputs.stable }}
+      LABEL: ${{ needs.prepare.outputs.label }}
+      MODE: ${{ needs.prepare.outputs.mode }}
+      PARTIAL: ${{ needs.prepare.outputs.partial }}
+      HAS_FAILURE: ${{ contains(needs.*.result, 'failure') }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare.outputs.ref }}
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: files-*
+          path: raw
+      - name: Rename, checksum and require every file
+        run: |
+          partial_flag=""
+          if [ "$PARTIAL" = "true" ] || [ "$HAS_FAILURE" = "true" ]; then
+            partial_flag="--allow-partial"
+          fi
+          python3 .github/scripts/release/release_files.py assemble "$TAG" "$NUMERIC" "$CARGO_VERSION" raw out $partial_flag
+      - name: Create or reuse release
+        id: rel-state
+        run: |
+          state=$(gh release view "$TAG" --json isDraft -q .isDraft 2>/dev/null || echo "missing")
+          case "$state" in
+            missing)
+              gh release create "$TAG" --draft --verify-tag --generate-notes --title "TANIT $X ($LABEL)"
+              echo "was_draft=true" >> "$GITHUB_OUTPUT"
+              ;;
+            true)
+              echo "Reusing existing draft release for $TAG"
+              echo "was_draft=true" >> "$GITHUB_OUTPUT"
+              ;;
+            false)
+              echo "Updating existing published release $TAG with newly built assets"
+              echo "was_draft=false" >> "$GITHUB_OUTPUT"
+              ;;
+            *)
+              echo "::error::Unexpected release state for $TAG: $state"
+              exit 1
+              ;;
+          esac
+      - name: Upload release assets
+        run: |
+          gh release upload "$TAG" out/* --clobber
+      - name: Warn about failed jobs
+        if: contains(needs.*.result, 'failure')
+        run: |
+          echo "::warning::One or more build jobs failed; available assets were uploaded. Re-run failed jobs in GitHub Actions to attach the missing packages to $TAG."
+          echo "One or more build jobs failed; available assets were uploaded to $TAG. Re-run failed jobs to attach the missing packages." >> "$GITHUB_STEP_SUMMARY"
+      - name: Update notes for pre-release if unstable or weekly
+        if: steps.rel-state.outputs.was_draft == 'true' && (needs.prepare.outputs.stable != 'true' || needs.prepare.outputs.mode == 'weekly')
+        run: |
+          gh release view "$TAG" --json body -q .body > body.md || touch body.md
+          { echo "NOT FOR PRODUCTION USE. Experimental weekly / unstable release: expect bugs, crashes and breaking changes."; echo; cat body.md; } > notes.md
+          gh release edit "$TAG" --notes-file notes.md --prerelease --latest=false
+      - name: Generate build provenance attestation
+        uses: actions/attest-build-provenance@520d128f165991a6c774bcb264f323e3d70747f4 # v2.2.0
+        with:
+          subject-path: out/*
+      - name: Publish draft release (un-draft)
+        id: rel
+        run: |
+          if [ "${{ steps.rel-state.outputs.was_draft }}" = "true" ]; then
+            gh release edit "$TAG" --draft=false
+          fi
+          echo "url=https://github.com/$GITHUB_REPOSITORY/releases/tag/$TAG" >> "$GITHUB_OUTPUT"
+      - name: Move the stable tag
+        if: needs.prepare.outputs.stable == 'true' && needs.prepare.outputs.mode == 'full' && !contains(needs.*.result, 'failure') && needs.prepare.outputs.partial != 'true'
+        run: |
+          prev=$(git ls-remote --tags origin 'refs/tags/stable^{}' | cut -f1)
+          [ -z "$prev" ] && prev=$(git ls-remote --tags origin 'refs/tags/stable' | cut -f1)
+          if [ -n "${prev:-}" ]; then
+            git fetch origin "$prev" || true
+            git merge-base --is-ancestor "$prev" HEAD || { echo "::error::stable tag move rejected: HEAD is not a descendant of previous stable ($prev)"; exit 1; }
+          fi
+          git tag -f stable
+          git push -f origin refs/tags/stable
+
+# Reference architecture and architecture tokens check for release_files.py --check-matrix:
+# arch: x86_64 arch: aarch64 arch: x64 arch: x86 arch: arm64

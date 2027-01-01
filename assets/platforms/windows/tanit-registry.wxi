@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  TANIT's registry values, included by tanit.wxs once per install scope (its
+  TanitRegistryMachine and TanitRegistryUser components). HKMU is HKLM for all users and
+  HKCU just for me.
+-->
+<Include xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <!-- Compatibility shim (docs/compatibility.md): designs saved as .solidcraft (before .sc)
+       open as the same ProgId. Registered by hand: a
+       second Extension under one ProgId would write its open verb twice (WIX0091). -->
+  <RegistryValue Root="HKMU" Key="Software\Classes\.solidcraft" Value="Tanit.Design" Type="string" />
+  <RegistryValue Root="HKMU" Key="Software\Classes\.solidcraft" Name="Content Type" Value="application/x-solidcraft" Type="string" />
+  <RegistryValue Root="HKMU" Key="Software\Classes\Tanit.Model\shell\open\command" Value="&quot;[#TanitExe]&quot; &quot;%1&quot;" Type="string" />
+  <RegistryValue Root="HKMU" Key="Software\Classes\.step\OpenWithProgids" Name="Tanit.Model" Value="" Type="string" />
+  <RegistryValue Root="HKMU" Key="Software\Classes\.stp\OpenWithProgids" Name="Tanit.Model" Value="" Type="string" />
+  <RegistryValue Root="HKMU" Key="Software\Classes\.igs\OpenWithProgids" Name="Tanit.Model" Value="" Type="string" />
+  <RegistryValue Root="HKMU" Key="Software\Classes\.iges\OpenWithProgids" Name="Tanit.Model" Value="" Type="string" />
+  <RegistryValue Root="HKMU" Key="Software\Classes\.3mf\OpenWithProgids" Name="Tanit.Model" Value="" Type="string" />
+  <RegistryValue Root="HKMU" Key="Software\Classes\.stl\OpenWithProgids" Name="Tanit.Model" Value="" Type="string" />
+
+  <!-- tanit:// links (a Workshop page's Open in TANIT button, docs/workshop-links.md):
+       the browser starts the app with the link as its open-url argument. The app looks the item up
+       in the signed Workshop index and asks before it opens or installs anything. -->
+  <RegistryValue Root="HKMU" Key="Software\Classes\tanit" Value="URL:TANIT" Type="string" />
+  <RegistryValue Root="HKMU" Key="Software\Classes\tanit" Name="URL Protocol" Value="" Type="string" />
+  <RegistryValue Root="HKMU" Key="Software\Classes\tanit\DefaultIcon" Value="&quot;[#TanitExe]&quot;,0" Type="string" />
+  <RegistryValue Root="HKMU" Key="Software\Classes\tanit\shell\open\command" Value="&quot;[#TanitExe]&quot; --open-url &quot;%1&quot;" Type="string" />
+
+  <!-- "Open with" app list and the Run dialog (Win+R "tanit"). -->
+  <RegistryValue Root="HKMU" Key="Software\Classes\Applications\tanit.exe" Name="FriendlyAppName" Value="TANIT" Type="string" />
+  <RegistryValue Root="HKMU" Key="Software\Classes\Applications\tanit.exe\shell\open\command" Value="&quot;[#TanitExe]&quot; &quot;%1&quot;" Type="string" />
+  <RegistryValue Root="HKMU" Key="Software\Classes\Applications\tanit.exe\SupportedTypes" Name=".sc" Value="" Type="string" />
+  <RegistryValue Root="HKMU" Key="Software\Classes\Applications\tanit.exe\SupportedTypes" Name=".solidcraft" Value="" Type="string" />
+  <RegistryValue Root="HKMU" Key="Software\Classes\Applications\tanit.exe\SupportedTypes" Name=".scprt" Value="" Type="string" />
+  <RegistryValue Root="HKMU" Key="Software\Classes\Applications\tanit.exe\SupportedTypes" Name=".scasm" Value="" Type="string" />
+  <RegistryValue Root="HKMU" Key="Software\Classes\Applications\tanit.exe\SupportedTypes" Name=".scdwg" Value="" Type="string" />
+  <RegistryValue Root="HKMU" Key="Software\Classes\Applications\tanit.exe\SupportedTypes" Name=".scdwgt" Value="" Type="string" />
+  <RegistryValue Root="HKMU" Key="Software\Classes\Applications\tanit.exe\SupportedTypes" Name=".step" Value="" Type="string" />
+  <RegistryValue Root="HKMU" Key="Software\Classes\Applications\tanit.exe\SupportedTypes" Name=".stp" Value="" Type="string" />
+  <RegistryValue Root="HKMU" Key="Software\Classes\Applications\tanit.exe\SupportedTypes" Name=".igs" Value="" Type="string" />
+  <RegistryValue Root="HKMU" Key="Software\Classes\Applications\tanit.exe\SupportedTypes" Name=".iges" Value="" Type="string" />
+  <RegistryValue Root="HKMU" Key="Software\Classes\Applications\tanit.exe\SupportedTypes" Name=".3mf" Value="" Type="string" />
+  <RegistryValue Root="HKMU" Key="Software\Classes\Applications\tanit.exe\SupportedTypes" Name=".stl" Value="" Type="string" />
+  <RegistryValue Root="HKMU" Key="Software\Microsoft\Windows\CurrentVersion\App Paths\tanit.exe" Value="[#TanitExe]" Type="string" />
+  <RegistryValue Root="HKMU" Key="Software\TANIT" Name="InstallDir" Value="[INSTALLFOLDER]" Type="string" KeyPath="yes" />
+</Include>

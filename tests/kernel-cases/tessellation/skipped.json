@@ -1,0 +1,1018 @@
+[
+ {
+  "source": "tangency-labs/tanit#15",
+  "why": "UI only: no geometry or mesh in the report"
+ },
+ {
+  "source": "tangency-labs/tanit#48",
+  "why": "UI only: no geometry or mesh in the report"
+ },
+ {
+  "source": "tangency-labs/tanit#63",
+  "why": "other area: import (mesh-body conversion and mesh-to-solid reconstruction, not a tessellation artefact)"
+ },
+ {
+  "source": "tangency-labs/tanit#78",
+  "why": "UI only: no geometry or mesh in the report"
+ },
+ {
+  "source": "tangency-labs/tanit#79",
+  "why": "UI only: no geometry or mesh in the report"
+ },
+ {
+  "source": "tangency-labs/tanit#92",
+  "why": "UI only: no geometry or mesh in the report"
+ },
+ {
+  "source": "tangency-labs/tanit#95",
+  "why": "UI only: no geometry or mesh in the report"
+ },
+ {
+  "source": "tangency-labs/tanit#125",
+  "why": "UI only: no geometry or mesh in the report"
+ },
+ {
+  "source": "tangency-labs/tanit#133",
+  "why": "other area: import (mesh-body conversion and mesh-to-solid reconstruction, not a tessellation artefact)"
+ },
+ {
+  "source": "tangency-labs/tanit#134",
+  "why": "UI only: no geometry or mesh in the report"
+ },
+ {
+  "source": "tangency-labs/tanit#173",
+  "why": "UI only: no geometry or mesh in the report"
+ },
+ {
+  "source": "tangency-labs/tanit#175",
+  "why": "UI only: no geometry or mesh in the report"
+ },
+ {
+  "source": "tangency-labs/tanit#202",
+  "why": "UI only: no geometry or mesh in the report"
+ },
+ {
+  "source": "tangency-labs/tanit#256",
+  "why": "other area: import (mesh-body conversion and mesh-to-solid reconstruction, not a tessellation artefact)"
+ },
+ {
+  "source": "tangency-labs/tanit#301",
+  "why": "UI only: no geometry or mesh in the report"
+ },
+ {
+  "source": "tangency-labs/tanit#335",
+  "why": "other area: fillets"
+ },
+ {
+  "source": "tangency-labs/tanit#346",
+  "why": "other area: import (mesh-body conversion and mesh-to-solid reconstruction, not a tessellation artefact)"
+ },
+ {
+  "source": "tangency-labs/tanit#352",
+  "why": "other area: sweeps (projection of faces split by hidden seams is a sketch-projection feature, not a mesh defect)"
+ },
+ {
+  "source": "tangency-labs/tanit#358",
+  "why": "other area: import (mesh-body conversion and mesh-to-solid reconstruction, not a tessellation artefact)"
+ },
+ {
+  "source": "tangency-labs/tanit#472",
+  "why": "feature: Patch fills non-planar edge loops with one smooth face (#250); not a tessellation defect"
+ },
+ {
+  "source": "tangency-labs/tanit#550",
+  "why": "other area: sheet-metal"
+ },
+ {
+  "source": "tangency-labs/tanit#581",
+  "why": "UI only: no geometry or mesh in the report"
+ },
+ {
+  "source": "tangency-labs/tanit#615",
+  "why": "other area: booleans (a mesh body is not a solid for a cut; the refusal is by design)"
+ },
+ {
+  "source": "tangency-labs/tanit#620",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#623",
+  "why": "other area: booleans"
+ },
+ {
+  "source": "tangency-labs/tanit#636",
+  "why": "UI only: no geometry or mesh in the report"
+ },
+ {
+  "source": "tangency-labs/tanit#642",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#650",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#654",
+  "why": "other area: booleans"
+ },
+ {
+  "source": "tangency-labs/tanit#658",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#667",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#673",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#706",
+  "why": "UI only: no geometry or mesh in the report"
+ },
+ {
+  "source": "tangency-labs/tanit#714",
+  "why": "performance or caching only: no wrong geometry, nothing graded by shape"
+ },
+ {
+  "source": "tangency-labs/tanit#720",
+  "why": "UI only: no geometry or mesh in the report"
+ },
+ {
+  "source": "tangency-labs/tanit#742",
+  "why": "performance or caching only: no wrong geometry, nothing graded by shape"
+ },
+ {
+  "source": "tangency-labs/tanit#744",
+  "why": "other area: import (mesh-body conversion and mesh-to-solid reconstruction, not a tessellation artefact)"
+ },
+ {
+  "source": "tangency-labs/tanit#756",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#762",
+  "why": "feature: surface.ruled strips off an edge chain, no defect"
+ },
+ {
+  "source": "tangency-labs/tanit#766",
+  "why": "feature: surface.unstitch and surface.reverse_normal commands, no defect"
+ },
+ {
+  "source": "tangency-labs/tanit#775",
+  "why": "other area: fillets"
+ },
+ {
+  "source": "tangency-labs/tanit#796",
+  "why": "other area: fillets"
+ },
+ {
+  "source": "tangency-labs/tanit#797",
+  "why": "other area: import (mesh-body conversion and mesh-to-solid reconstruction, not a tessellation artefact)"
+ },
+ {
+  "source": "tangency-labs/tanit#800",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#802",
+  "why": "display-plan / display-quality plumbing for the viewport; the kernel's measured mesh and B-rep are not affected"
+ },
+ {
+  "source": "tangency-labs/tanit#803",
+  "why": "display-plan / display-quality plumbing for the viewport; the kernel's measured mesh and B-rep are not affected"
+ },
+ {
+  "source": "tangency-labs/tanit#805",
+  "why": "display-plan / display-quality plumbing for the viewport; the kernel's measured mesh and B-rep are not affected"
+ },
+ {
+  "source": "tangency-labs/tanit#806",
+  "why": "display-plan / display-quality plumbing for the viewport; the kernel's measured mesh and B-rep are not affected"
+ },
+ {
+  "source": "tangency-labs/tanit#813",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#829",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#837",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#842",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#849",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#856",
+  "why": "implements the unstitch and reverse-normal commands of #766; a feature, not a defect"
+ },
+ {
+  "source": "tangency-labs/tanit#870",
+  "why": "re-records a robustness golden after the tessellation plans; no geometry of its own"
+ },
+ {
+  "source": "tangency-labs/tanit#878",
+  "why": "a Windows-only robustness golden (seed 0) differing during render integration; no geometry of its own"
+ },
+ {
+  "source": "tangency-labs/tanit#900",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#906",
+  "why": "other area: fillets"
+ },
+ {
+  "source": "tangency-labs/tanit#914",
+  "why": "performance or caching only: no wrong geometry, nothing graded by shape"
+ },
+ {
+  "source": "tangency-labs/tanit#916",
+  "why": "performance or caching only: no wrong geometry, nothing graded by shape"
+ },
+ {
+  "source": "tangency-labs/tanit#917",
+  "why": "performance or caching only: no wrong geometry, nothing graded by shape"
+ },
+ {
+  "source": "tangency-labs/tanit#936",
+  "why": "other area: fillets"
+ },
+ {
+  "source": "tangency-labs/tanit#940",
+  "why": "re-records robustness goldens after the body mesh moved back to the reference mesher; no recipe of its own"
+ },
+ {
+  "source": "tangency-labs/tanit#961",
+  "why": "other area: booleans"
+ },
+ {
+  "source": "tangency-labs/tanit#974",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#983",
+  "why": "GPU/viewport drawing only (depth, highlight, shaders): the B-rep and its mesh are right"
+ },
+ {
+  "source": "tangency-labs/tanit#1003",
+  "why": "other area: booleans"
+ },
+ {
+  "source": "tangency-labs/tanit#1004",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#1012",
+  "why": "GPU/viewport drawing only (depth, highlight, shaders): the B-rep and its mesh are right"
+ },
+ {
+  "source": "tangency-labs/tanit#1019",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#1022",
+  "why": "UI only: no geometry or mesh in the report"
+ },
+ {
+  "source": "tangency-labs/tanit#1038",
+  "why": "performance only: a small hole takes 7.5 s while meshing its intersection edges; no wrong geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#1046",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#1087",
+  "why": "diagnostic feature: sampled G0/G1/G2 seam reports; no defect"
+ },
+ {
+  "source": "tangency-labs/tanit#1098",
+  "why": "GPU startup crash: the tessellation shader fails to compile on D3D12 with FXC"
+ },
+ {
+  "source": "tangency-labs/tanit#1099",
+  "why": "GPU startup crash fix: CPU fallback for the tessellation pipeline"
+ },
+ {
+  "source": "tangency-labs/tanit#1113",
+  "why": "other area: fillets"
+ },
+ {
+  "source": "tangency-labs/tanit#1142",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#1152",
+  "why": "other area: import"
+ },
+ {
+  "source": "tangency-labs/tanit#1157",
+  "why": "the fix for #882 (one unmeshed fillet strip of an owner's design): no small synthetic recipe with a closed-form answer"
+ },
+ {
+  "source": "tangency-labs/tanit#1163",
+  "why": "display-plan / display-quality plumbing for the viewport; the kernel's measured mesh and B-rep are not affected"
+ },
+ {
+  "source": "tangency-labs/tanit#1200",
+  "why": "other area: import (mesh-body conversion and mesh-to-solid reconstruction, not a tessellation artefact)"
+ },
+ {
+  "source": "tangency-labs/tanit#1213",
+  "why": "other area: fillets"
+ },
+ {
+  "source": "tangency-labs/tanit#1218",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#1223",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#1237",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#1252",
+  "why": "other area: crashes"
+ },
+ {
+  "source": "tangency-labs/tanit#1259",
+  "why": "other area: import (mesh-body conversion and mesh-to-solid reconstruction, not a tessellation artefact)"
+ },
+ {
+  "source": "tangency-labs/tanit#1267",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#1272",
+  "why": "UI only: no geometry or mesh in the report"
+ },
+ {
+  "source": "tangency-labs/tanit#1287",
+  "why": "display-plan / display-quality plumbing for the viewport; the kernel's measured mesh and B-rep are not affected"
+ },
+ {
+  "source": "tangency-labs/tanit#1289",
+  "why": "other area: threads"
+ },
+ {
+  "source": "tangency-labs/tanit#1291",
+  "why": "other area: fillets"
+ },
+ {
+  "source": "tangency-labs/tanit#1300",
+  "why": "other area: threads"
+ },
+ {
+  "source": "tangency-labs/tanit#1307",
+  "why": "performance or caching only: no wrong geometry, nothing graded by shape"
+ },
+ {
+  "source": "tangency-labs/tanit#1309",
+  "why": "performance only: point-in-trim tests skip runs of segments; same meshes as before"
+ },
+ {
+  "source": "tangency-labs/tanit#1313",
+  "why": "UI only: no geometry or mesh in the report"
+ },
+ {
+  "source": "tangency-labs/tanit#1319",
+  "why": "display-plan / display-quality plumbing for the viewport; the kernel's measured mesh and B-rep are not affected"
+ },
+ {
+  "source": "tangency-labs/tanit#1320",
+  "why": "display-plan / display-quality plumbing for the viewport; the kernel's measured mesh and B-rep are not affected"
+ },
+ {
+  "source": "tangency-labs/tanit#1327",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#1332",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#1339",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#1345",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#1346",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#1348",
+  "why": "other area: import (mesh-body conversion and mesh-to-solid reconstruction, not a tessellation artefact)"
+ },
+ {
+  "source": "tangency-labs/tanit#1358",
+  "why": "UI only: no geometry or mesh in the report"
+ },
+ {
+  "source": "tangency-labs/tanit#1364",
+  "why": "other area: booleans"
+ },
+ {
+  "source": "tangency-labs/tanit#1368",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#1374",
+  "why": "other area: import"
+ },
+ {
+  "source": "tangency-labs/tanit#1385",
+  "why": "UI only: no geometry or mesh in the report"
+ },
+ {
+  "source": "tangency-labs/tanit#1400",
+  "why": "other area: import"
+ },
+ {
+  "source": "tangency-labs/tanit#1425",
+  "why": "display-quality refinement as you zoom (viewport only); the kernel's B-rep and measured mesh are not affected"
+ },
+ {
+  "source": "tangency-labs/tanit#1434",
+  "why": "GPU/viewport drawing only (depth, highlight, shaders): the B-rep and its mesh are right"
+ },
+ {
+  "source": "tangency-labs/tanit#1442",
+  "why": "report with no description, only a screenshot of an unnamed part: nothing to rebuild"
+ },
+ {
+  "source": "tangency-labs/tanit#1454",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#1455",
+  "why": "other area: booleans"
+ },
+ {
+  "source": "tangency-labs/tanit#1459",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#1460",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#1461",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#1462",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#1464",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#1468",
+  "why": "other area: import"
+ },
+ {
+  "source": "tangency-labs/tanit#1477",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#1492",
+  "why": "UI only: no geometry or mesh in the report"
+ },
+ {
+  "source": "tangency-labs/tanit#1493",
+  "why": "other area: import"
+ },
+ {
+  "source": "tangency-labs/tanit#1494",
+  "why": "other area: shell"
+ },
+ {
+  "source": "tangency-labs/tanit#1512",
+  "why": "other area: import"
+ },
+ {
+  "source": "tangency-labs/tanit#1553",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#1579",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#1605",
+  "why": "other area: import"
+ },
+ {
+  "source": "tangency-labs/tanit#1640",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#1651",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#1652",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#1654",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#1655",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#1656",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#1658",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#1677",
+  "why": "UI only: no geometry or mesh in the report"
+ },
+ {
+  "source": "tangency-labs/tanit#1693",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#1694",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#1695",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#1696",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#1698",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#1699",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#1700",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#1721",
+  "why": "other area: import"
+ },
+ {
+  "source": "tangency-labs/tanit#1722",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#1723",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#1724",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#1726",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#1739",
+  "why": "GPU depth fighting between the origin gizmo and a face (fixed by #1768); no B-rep cause"
+ },
+ {
+  "source": "tangency-labs/tanit#1742",
+  "why": "other area: import"
+ },
+ {
+  "source": "tangency-labs/tanit#1743",
+  "why": "UI only: no geometry or mesh in the report"
+ },
+ {
+  "source": "tangency-labs/tanit#1768",
+  "why": "GPU/viewport drawing only (depth, highlight, shaders): the B-rep and its mesh are right"
+ },
+ {
+  "source": "tangency-labs/tanit#1773",
+  "why": "GPU/viewport drawing only (depth, highlight, shaders): the B-rep and its mesh are right"
+ },
+ {
+  "source": "tangency-labs/tanit#1776",
+  "why": "performance or caching only: no wrong geometry, nothing graded by shape"
+ },
+ {
+  "source": "tangency-labs/tanit#1799",
+  "why": "other area: sheet-metal"
+ },
+ {
+  "source": "tangency-labs/tanit#1812",
+  "why": "empty description; it only edits the boolean property-test harness, no geometry stated"
+ },
+ {
+  "source": "tangency-labs/tanit#1902",
+  "why": "UI only: no geometry or mesh in the report"
+ },
+ {
+  "source": "tangency-labs/tanit#1907",
+  "why": "UI only: no geometry or mesh in the report"
+ },
+ {
+  "source": "tangency-labs/tanit#1910",
+  "why": "other area: booleans"
+ },
+ {
+  "source": "tangency-labs/tanit#1912",
+  "why": "UI only: no geometry or mesh in the report"
+ },
+ {
+  "source": "tangency-labs/tanit#1978",
+  "why": "UI only: no geometry or mesh in the report"
+ },
+ {
+  "source": "tangency-labs/tanit#1983",
+  "why": "other area: booleans"
+ },
+ {
+  "source": "tangency-labs/tanit#2015",
+  "why": "UI only: no geometry or mesh in the report"
+ },
+ {
+  "source": "tangency-labs/tanit#2034",
+  "why": "other area: booleans"
+ },
+ {
+  "source": "tangency-labs/tanit#2054",
+  "why": "UI only: no geometry or mesh in the report"
+ },
+ {
+  "source": "tangency-labs/tanit#2056",
+  "why": "UI only: no geometry or mesh in the report"
+ },
+ {
+  "source": "tangency-labs/tanit#2057",
+  "why": "UI only: no geometry or mesh in the report"
+ },
+ {
+  "source": "tangency-labs/tanit#2067",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#2086",
+  "why": "UI only: no geometry or mesh in the report"
+ },
+ {
+  "source": "tangency-labs/tanit#2095",
+  "why": "timing of a thread's faceted cut in a kernel profile; no geometry defect"
+ },
+ {
+  "source": "tangency-labs/tanit#2102",
+  "why": "UI only: no geometry or mesh in the report"
+ },
+ {
+  "source": "tangency-labs/tanit#2115",
+  "why": "other area: threads"
+ },
+ {
+  "source": "tangency-labs/tanit#2130",
+  "why": "GPU/UI only: the face hover highlight flickers while panning on a touchpad"
+ },
+ {
+  "source": "tangency-labs/tanit#2134",
+  "why": "UI only: no geometry or mesh in the report"
+ },
+ {
+  "source": "tangency-labs/tanit#2153",
+  "why": "GPU display only: zebra analysis flickers on horizontal faces of a bolted flange while the camera rotates; the B-rep is a plain extruded and patterned flange"
+ },
+ {
+  "source": "tangency-labs/tanit#2156",
+  "why": "other area: booleans"
+ },
+ {
+  "source": "tangency-labs/tanit#2191",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#2235",
+  "why": "other area: import (mesh-body conversion and mesh-to-solid reconstruction, not a tessellation artefact)"
+ },
+ {
+  "source": "tangency-labs/tanit#2325",
+  "why": "UI only: no geometry or mesh in the report"
+ },
+ {
+  "source": "tangency-labs/tanit#2367",
+  "why": "other area: threads"
+ },
+ {
+  "source": "tangency-labs/tanit#2482",
+  "why": "other area: import (mesh-body conversion and mesh-to-solid reconstruction, not a tessellation artefact)"
+ },
+ {
+  "source": "tangency-labs/tanit#2487",
+  "why": "UI only: no geometry or mesh in the report"
+ },
+ {
+  "source": "tangency-labs/tanit#2488",
+  "why": "other area: fillets"
+ },
+ {
+  "source": "tangency-labs/tanit#2508",
+  "why": "other area: import"
+ },
+ {
+  "source": "tangency-labs/tanit#2513",
+  "why": "UI only: no geometry or mesh in the report"
+ },
+ {
+  "source": "tangency-labs/tanit#2526",
+  "why": "other area: threads"
+ },
+ {
+  "source": "tangency-labs/tanit#2560",
+  "why": "UI only: the Save as Mesh button stays disabled until bodies are selected"
+ },
+ {
+  "source": "tangency-labs/tanit#2568",
+  "why": "UI only: no geometry or mesh in the report"
+ },
+ {
+  "source": "tangency-labs/tanit#2603",
+  "why": "UI only: no geometry or mesh in the report"
+ },
+ {
+  "source": "tangency-labs/tanit#2662",
+  "why": "test-coverage audit of mutants in the tessellator; no geometry defect"
+ },
+ {
+  "source": "tangency-labs/tanit#2675",
+  "why": "UI only: no geometry or mesh in the report"
+ },
+ {
+  "source": "tangency-labs/tanit#2698",
+  "why": "other area: import (mesh-body conversion and mesh-to-solid reconstruction, not a tessellation artefact)"
+ },
+ {
+  "source": "tangency-labs/tanit#2769",
+  "why": "feature request: an option to export a finer STL (the Save as Mesh dialog has no tolerance); not a defect"
+ },
+ {
+  "source": "tangency-labs/tanit#2780",
+  "why": "UI only: no geometry or mesh in the report"
+ },
+ {
+  "source": "tangency-labs/tanit#2809",
+  "why": "other area: import"
+ },
+ {
+  "source": "tangency-labs/tanit#2811",
+  "why": "performance or caching only: no wrong geometry, nothing graded by shape"
+ },
+ {
+  "source": "tangency-labs/tanit#2846",
+  "why": "feature request: a chord-tolerance option for Save as Mesh; the default export is not wrong geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#2865",
+  "why": "performance or caching only: no wrong geometry, nothing graded by shape"
+ },
+ {
+  "source": "tangency-labs/tanit#2867",
+  "why": "performance or caching only: no wrong geometry, nothing graded by shape"
+ },
+ {
+  "source": "tangency-labs/tanit#2868",
+  "why": "other area: threads"
+ },
+ {
+  "source": "tangency-labs/tanit#2880",
+  "why": "UI only: no geometry or mesh in the report"
+ },
+ {
+  "source": "tangency-labs/tanit#2895",
+  "why": "performance or caching only: no wrong geometry, nothing graded by shape"
+ },
+ {
+  "source": "tangency-labs/tanit#2922",
+  "why": "performance or caching only: no wrong geometry, nothing graded by shape"
+ },
+ {
+  "source": "tangency-labs/tanit#2924",
+  "why": "performance or caching only: no wrong geometry, nothing graded by shape"
+ },
+ {
+  "source": "tangency-labs/tanit#2947",
+  "why": "other area: booleans"
+ },
+ {
+  "source": "tangency-labs/tanit#2948",
+  "why": "other area: booleans"
+ },
+ {
+  "source": "tangency-labs/tanit#3001",
+  "why": "other area: import (mesh-body conversion and mesh-to-solid reconstruction, not a tessellation artefact)"
+ },
+ {
+  "source": "tangency-labs/tanit#3012",
+  "why": "other area: import (mesh-body conversion and mesh-to-solid reconstruction, not a tessellation artefact)"
+ },
+ {
+  "source": "tangency-labs/tanit#3020",
+  "why": "other area: booleans"
+ },
+ {
+  "source": "tangency-labs/tanit#3047",
+  "why": "other area: import"
+ },
+ {
+  "source": "tangency-labs/tanit#3059",
+  "why": "GPU/viewport drawing only (depth, highlight, shaders): the B-rep and its mesh are right"
+ },
+ {
+  "source": "tangency-labs/tanit#3071",
+  "why": "mesher unit case on a hand-built rational B-spline patch; no command builds that face (it came from an imported purchased part), so no synthetic recipe shows the self-crossing sliver"
+ },
+ {
+  "source": "tangency-labs/tanit#3072",
+  "why": "the fix for #3071 (self-crossing sliver face): no command-level repro, see #3071"
+ },
+ {
+  "source": "tangency-labs/tanit#3127",
+  "why": "performance or caching only: no wrong geometry, nothing graded by shape"
+ },
+ {
+  "source": "tangency-labs/tanit#3142",
+  "why": "UI only: no geometry or mesh in the report"
+ },
+ {
+  "source": "tangency-labs/tanit#3178",
+  "why": "performance or caching only: no wrong geometry, nothing graded by shape"
+ },
+ {
+  "source": "tangency-labs/tanit#3207",
+  "why": "performance or caching only: no wrong geometry, nothing graded by shape"
+ },
+ {
+  "source": "tangency-labs/tanit#3208",
+  "why": "other area: import"
+ },
+ {
+  "source": "tangency-labs/tanit#3249",
+  "why": "not a tessellation defect: inspect.interference/clearance skip mesh bodies (feature gap for imported mesh bodies)"
+ },
+ {
+  "source": "tangency-labs/tanit#3258",
+  "why": "not a tessellation defect: lists mesh bodies as unchecked in inspect.interference/clearance"
+ },
+ {
+  "source": "tangency-labs/tanit#3311",
+  "why": "other area: threads"
+ },
+ {
+  "source": "tangency-labs/tanit#3368",
+  "why": "other area: booleans"
+ },
+ {
+  "source": "tangency-labs/tanit#3369",
+  "why": "other area: fillets"
+ },
+ {
+  "source": "tangency-labs/tanit#3370",
+  "why": "other area: fillets"
+ },
+ {
+  "source": "tangency-labs/tanit#3400",
+  "why": "other area: fillets"
+ },
+ {
+  "source": "tangency-labs/tanit#3410",
+  "why": "other area: booleans"
+ },
+ {
+  "source": "tangency-labs/tanit#3437",
+  "why": "other area: fillets"
+ },
+ {
+  "source": "tangency-labs/tanit#3480",
+  "why": "UI only: no geometry or mesh in the report"
+ },
+ {
+  "source": "tangency-labs/tanit#3503",
+  "why": "UI only: no geometry or mesh in the report"
+ },
+ {
+  "source": "tangency-labs/tanit#3504",
+  "why": "UI only: no geometry or mesh in the report"
+ },
+ {
+  "source": "tangency-labs/tanit#3528",
+  "why": "other area: booleans"
+ },
+ {
+  "source": "tangency-labs/tanit#3616",
+  "why": "UI only: no geometry or mesh in the report"
+ },
+ {
+  "source": "tangency-labs/tanit#3699",
+  "why": "UI only: the extrude preview direction"
+ },
+ {
+  "source": "tangency-labs/tanit#3700",
+  "why": "other area: import (mesh-body conversion and mesh-to-solid reconstruction, not a tessellation artefact)"
+ },
+ {
+  "source": "tangency-labs/tanit#3712",
+  "why": "adds chord tolerance and facet angle options to Save as Mesh; no geometry defect"
+ },
+ {
+  "source": "tangency-labs/tanit#3722",
+  "why": "UI only: no geometry or mesh in the report"
+ },
+ {
+  "source": "tangency-labs/tanit#3755",
+  "why": "UI only: no geometry or mesh in the report"
+ },
+ {
+  "source": "tangency-labs/tanit#3847",
+  "why": "other area: threads"
+ },
+ {
+  "source": "tangency-labs/tanit#3849",
+  "why": "other area: threads"
+ },
+ {
+  "source": "tangency-labs/tanit#3873",
+  "why": "UI only: no geometry or mesh in the report"
+ },
+ {
+  "source": "tangency-labs/tanit#3899",
+  "why": "other area: crashes (a non-affine matrix reaches only the kernel's transform_matrix API; no command passes a matrix and solid.scale already refuses a zero factor, so no recipe reaches it)"
+ },
+ {
+  "source": "tangency-labs/tanit#3906",
+  "why": "performance or caching only: no wrong geometry, nothing graded by shape"
+ },
+ {
+  "source": "tangency-labs/tanit#3922",
+  "why": "other area: fillets"
+ },
+ {
+  "source": "tangency-labs/tanit#3924",
+  "why": "other area: import"
+ },
+ {
+  "source": "tangency-labs/tanit#3925",
+  "why": "other area: import"
+ },
+ {
+  "source": "tangency-labs/tanit#3942",
+  "why": "other area: import (mesh-body conversion and mesh-to-solid reconstruction, not a tessellation artefact)"
+ },
+ {
+  "source": "tangency-labs/tanit#3981",
+  "why": "performance or caching only: no wrong geometry, nothing graded by shape"
+ },
+ {
+  "source": "tangency-labs/tanit#4021",
+  "why": "other area: import"
+ },
+ {
+  "source": "tangency-labs/tanit#4105",
+  "why": "UI only: no geometry or mesh in the report"
+ },
+ {
+  "source": "tangency-labs/tanit#4127",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#4154",
+  "why": "rendering pipeline (CPU/GPU renderer, lighting, materials); no B-rep or mesh geometry"
+ },
+ {
+  "source": "tangency-labs/tanit#2450",
+  "why": "display only: Section Analysis draws a white line along the edge of a circular-pattern of a revolve; the report has no revolve profile or section plane, and the solid itself is not claimed wrong"
+ }
+]

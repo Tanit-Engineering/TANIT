@@ -1,0 +1,669 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>TANIT, the unified engineering suite</title>
+<meta name="claude:search" content="Landing page for TANIT, an open-source engineering suite. A background animation takes the TANIT logo from sketch to extrude, cut, drawing, thermal simulation, data plot, PCB and version control. It also has a donation panel, live Metrics and Tickets pages, a preview where visitors can try TANIT or download it for each platform, module status, build instructions and community links.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{--bg:#fff;--surface:#F6F8FA;--border:#D0D7DE;--text:#1F2328;--dim:#656D76;--accent:#2EA043;--btn:#1f7a33;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0D1117;--surface:#161B22;--border:#30363D;--text:#C9D1D9;--dim:#8B949E;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0D1117;--surface:#161B22;--border:#30363D;--text:#C9D1D9;--dim:#8B949E;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:15px/1.6 Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);padding:8px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.panel,header,footer{background:var(--surface);border:1px solid var(--border);border-radius:14px}
+header{position:sticky;top:calc(8px + env(safe-area-inset-top,0px));z-index:5;display:flex;align-items:center;gap:14px;padding:8px 14px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;margin-right:auto}.logo svg{width:28px;height:28px;fill:var(--accent)}
+nav{display:flex;gap:20px;color:var(--dim);font-weight:500;margin-right:8px}nav a:hover{color:var(--text)}
+.btn{display:inline-block;border:1px solid var(--border);border-radius:10px;padding:8px 16px;font:600 14px Inter,sans-serif;background:var(--bg);color:var(--text);cursor:pointer;text-align:center}
+#theme{padding:8px;display:grid;place-items:center}#theme svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.btn:hover{border-color:var(--accent)}.primary{background:var(--btn);border-color:var(--btn);color:#fff}
+.btn:disabled{color:var(--dim);cursor:default;border-style:dashed;border-color:var(--border)}
+main{max-width:1180px;margin:auto}
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:500px;display:flex;align-items:center;padding:56px 8px}
+h1{font-size:clamp(34px,5.4vw,60px);line-height:1.08;letter-spacing:-.03em}
+.hero p{color:var(--dim);font-size:18px;max-width:54ch;margin:20px 0 28px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.status{list-style:none;padding:14px 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 28px}.status li{display:grid;grid-template-columns:1fr auto;gap:4px 8px}.status span{color:var(--dim)}.status progress{grid-column:1/-1;grid-row:2;width:100%;height:6px;accent-color:var(--accent)}
+.hero>.copy{max-width:680px}
+.bg{position:absolute;z-index:-1;top:50%;right:-3%;width:min(680px,100%);aspect-ratio:1;transform:translateY(-50%);opacity:.6;pointer-events:none;color:var(--text)}
+.bg canvas{display:block;width:100%;height:100%;-webkit-mask-image:radial-gradient(closest-side,#000 72%,transparent);mask-image:radial-gradient(closest-side,#000 72%,transparent)}
+@media(max-width:820px){.bg{opacity:.3}}
+.window{padding:8px;display:flex;flex-direction:column;gap:8px}
+.bar{display:flex;justify-content:space-between;align-items:center;font-weight:600;padding-left:6px}
+#slot{position:relative;aspect-ratio:16/9;min-height:300px;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--bg) linear-gradient(var(--border) 1px,transparent 1px) 0 0/100% 32px}
+.boot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;text-align:center;background:inherit}
+.boot .row{justify-content:center}.boot svg{width:96px;height:96px;flex:none;fill:var(--accent);overflow:visible}.boot svg *{transform-box:fill-box;transform-origin:center}
+.boot.busy{padding:0;background:#0d1117}.loader{width:480px;height:480px;flex:none;transform:scale(.62);margin:-92px}
+@media(prefers-reduced-motion:reduce){.boot *,.flowlogo *{animation:none!important}}
+#slot>*{position:absolute;inset:0;width:100%;height:100%;border:0}
+#dlp{z-index:4;overflow:auto;background:var(--bg);padding:16px;display:flex;flex-direction:column;gap:10px}#dlp[hidden]{display:none}.dlhead{justify-content:space-between;align-items:center}#dlp h2{font-size:20px;margin:0}#dlp .lead{margin:0}#dlp .grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}#dlp .grid>div{padding:14px}#dlp .dl>div{gap:8px}
+.window.full{position:fixed;inset:0;z-index:20;border-radius:0;padding:calc(8px + env(safe-area-inset-top,0px)) 8px calc(8px + env(safe-area-inset-bottom,0px))}
+.full #slot{flex:1;aspect-ratio:auto;min-height:0}
+section{padding:88px 8px 0}h2{font-size:clamp(24px,3.5vw,36px);letter-spacing:-.02em;line-height:1.2;margin-bottom:8px}
+.lead{color:var(--dim);max-width:65ch;margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px}
+.grid>div{padding:22px}.grid h3{font-size:17px}.grid p{color:var(--dim);margin-top:6px}
+.dl>div{display:flex;flex-direction:column;gap:14px}.dl svg{width:30px;height:30px;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.dl p{margin:0;flex:1}.dl .mine{border-color:var(--accent)}
+.mine h3::after{content:"Your system";font-size:11px;color:var(--accent);margin-left:8px}
+pre{overflow-x:auto;padding:20px;margin-bottom:16px;font-size:13px}
+footer{max-width:1180px;margin:88px auto 0;padding:24px;color:var(--dim);font-size:13px}footer .row{gap:20px;margin-bottom:12px;color:var(--text);font-weight:600}
+.grid .row{margin-top:16px}
+.cta{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:32px;border-color:var(--accent)}.cta p{color:var(--dim);max-width:52ch}#support{padding-top:12px}
+.next{list-style:none;width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:16px}.next b{display:block;font-size:13px}.next small{color:var(--dim)}
+.next i{display:block;height:6px;margin:6px 0;border-radius:6px;overflow:hidden;background:var(--border)}.next i::before{content:"";display:block;height:100%;width:var(--w);min-width:18px;background:repeating-linear-gradient(115deg,var(--accent) 0 6px,#56d364 6px 12px) 0 0/26.5px 100%;animation:speed .8s linear infinite}
+@keyframes speed{to{background-position:26.5px 0}}@media(prefers-reduced-motion:reduce){.next i::before{animation:none}}
+details{padding:16px 22px;margin-bottom:8px}summary{cursor:pointer;font-weight:600}details p{color:var(--dim);margin-top:8px;max-width:70ch}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:24px;margin-bottom:24px}.cols b{display:block;color:var(--text);margin-bottom:6px}.cols a{display:block;padding:2px 0}.cols a:hover{color:var(--accent)}
+@media(max-width:980px){nav{display:none}}
+@media(max-width:820px){.hero{padding-top:44px}nav{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+html.intro{overflow:hidden}
+#intro{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#0d1117;color:#e6edf3;cursor:pointer;transition:opacity .45s,visibility .45s}
+#intro.done{opacity:0;visibility:hidden;pointer-events:none}
+#intro svg{width:min(320px,78vw);height:auto;overflow:visible}
+#intro .part,#intro .dot,#intro .ring,#intro .solid{transform-box:fill-box;transform-origin:center}
+#intro .line{stroke-dasharray:1;animation:ix-draw .55s ease-out both}
+#intro .part{animation:ix-mate .55s cubic-bezier(.2,.9,.3,1.2) both}
+#intro .trace{stroke-dasharray:1;animation:ix-draw .6s .15s ease-out both}
+#intro .rise{animation:ix-rise .55s .45s steps(16) both}
+#intro .tool{opacity:0;animation:ix-tool .55s .45s steps(16) both}#intro .nozzle{animation:ix-pass .14s .45s 4 alternate both}
+#intro .stress{opacity:0;animation:ix-flash .5s .92s both}
+#intro .depth{transform:translate(calc(var(--i)*.7px),calc(var(--i)*.7px));animation:ix-extrude .35s 1.3s ease-out both}
+#intro .solid{animation:ix-turn .6s 1.3s cubic-bezier(.2,.8,.2,1) both}
+#intro .ring{opacity:0;animation:ix-ring .55s 1.45s ease-out both}
+#intro .dot{animation:ix-pop .25s both}
+#intro b{font:700 26px Inter,system-ui,sans-serif;letter-spacing:.32em;margin-right:-.32em;animation:ix-up .4s 1.35s ease-out both}
+#intro .meter{width:180px;height:3px;background:#21262d;border-radius:3px;overflow:hidden}
+#intro .meter i{display:block;height:100%;background:#2ea043;transform-origin:left;animation:ix-load 2s cubic-bezier(.4,.1,.3,1) both}
+#intro .outline{opacity:0;animation:ix-hide .3s 1.3s both}@keyframes ix-hide{from{opacity:1}}
+@keyframes ix-draw{from{stroke-dashoffset:1}}
+@keyframes ix-mate{from{transform:translate(var(--x),var(--y));opacity:0}}
+@keyframes ix-rise{from{transform:translateY(101px)}}
+@keyframes ix-tool{0%{opacity:1;transform:translateY(101px)}95%{opacity:1}100%{opacity:0;transform:none}}
+@keyframes ix-pass{from{transform:translateX(-42px)}to{transform:translateX(42px)}}
+@keyframes ix-flash{35%,65%{opacity:1}}
+@keyframes ix-extrude{from{transform:none}}
+@keyframes ix-turn{0%{transform:none}45%{transform:scaleX(.82) skewY(-5deg)}}
+@keyframes ix-ring{0%{opacity:.9;transform:scale(.3)}100%{opacity:0;transform:scale(1.35)}}
+@keyframes ix-pop{from{opacity:0;transform:scale(0)}}
+@keyframes ix-up{from{opacity:0;transform:translateY(10px)}}
+@keyframes ix-load{from{transform:scaleX(0)}to{transform:scaleX(.92)}}
+@media(prefers-reduced-motion:reduce){#intro *{animation:none!important}}
+:root{--red:#cf222e;--blue:#0969da;--amber:#9a6700}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--red:#f85149;--blue:#58a6ff;--amber:#d29922}}
+:root[data-theme=dark]{--red:#f85149;--blue:#58a6ff;--amber:#d29922}
+nav a[aria-current=page]{color:var(--text)}
+.pg{padding:48px 8px 0}.pg h1{font-size:clamp(30px,4.4vw,44px)}.pg .lead{margin:8px 0 0}
+.pghead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--bg)}
+.seg button{white-space:nowrap;font:600 13px Inter,sans-serif;padding:8px 12px;border:0;background:none;color:var(--dim);cursor:pointer}
+.seg button:hover{color:var(--text)}.seg button[aria-pressed=true]{background:var(--btn);color:#fff}
+.seg button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.notice{padding:12px 16px;margin-bottom:8px;border-color:var(--amber);color:var(--dim);font-size:14px}.notice b{color:var(--text)}
+.notice.err{border-color:var(--red)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:8px;margin-bottom:8px}
+.kpi{padding:16px 18px}.kpi small{display:block;color:var(--dim)}.kpi b{display:block;font-size:28px;line-height:1.25;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:8px}
+.card{padding:18px;min-width:0}.card h3{font-size:15px;margin-bottom:14px}.card .dim,.dim{color:var(--dim)}
+.card.wide{grid-column:1/-1}
+.chart{display:block;width:100%;height:auto}.chart text{fill:var(--dim);font:11px Inter,sans-serif}.chart line{stroke:var(--border)}
+.bars{list-style:none;display:grid;gap:10px}
+.bars li{display:grid;grid-template-columns:minmax(70px,32%) 1fr auto;gap:10px;align-items:center;font-size:13px}
+.bars span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bars i{display:block;height:8px;border-radius:6px;background:var(--border);overflow:hidden}
+.bars i::before{content:"";display:block;height:100%;width:var(--w);background:var(--accent)}
+.bars.bad i::before{background:var(--red)}
+.bars em{color:var(--dim);font-style:normal;font-variant-numeric:tabular-nums}
+.fine{color:var(--dim);font-size:13px;margin-top:16px;max-width:75ch}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.tools input,.tools select{font:500 14px Inter,sans-serif;color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:8px 12px;min-height:38px}
+.tools input{flex:1 1 220px;min-width:0}.tools input:focus-visible,.tools select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tcount{color:var(--dim);font-size:13px;margin:12px 2px}
+.tk .ttl{display:flex;gap:10px;align-items:center;min-width:0}.tk .ttl span{overflow:hidden;text-overflow:ellipsis}
+.tk .meta{grid-column:1/-1;font-weight:400;font-size:13px;color:var(--dim)}
+.tag{flex:none;font:600 11px/1 Inter,sans-serif;padding:4px 8px;border-radius:99px;border:1px solid currentColor;text-transform:capitalize;color:var(--dim);white-space:nowrap}
+.tag[data-k=bug]{color:var(--red)}.tag[data-k=feature]{color:var(--blue)}.tag[data-k=open]{color:var(--accent)}.tag[data-k=progress]{color:var(--amber)}
+button.tk{display:grid;grid-template-columns:1fr auto;gap:4px 12px;width:100%;margin-bottom:8px;padding:14px 18px;text-align:left;font:600 15px/1.6 Inter,system-ui,sans-serif;color:var(--text);cursor:pointer}
+button.tk:hover{border-color:var(--accent)}button.tk:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tk .pv{grid-column:1/-1;font-weight:400;font-size:14px;color:var(--dim);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+dialog.tdlg{border:1px solid var(--border);border-radius:14px;background:var(--surface);color:var(--text);padding:0;width:min(680px,calc(100% - 16px));max-height:calc(100dvh - 32px);margin:auto;overflow:hidden}
+dialog.tdlg::backdrop{background:rgba(1,4,9,.62)}html:has(dialog[open]){overflow:hidden}
+.dgi{padding:20px 22px 22px;overflow:auto;max-height:calc(100dvh - 34px)}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.dh .row{gap:6px}
+.dgi h2{font-size:22px;margin:0 0 4px;overflow-wrap:anywhere}.dgi .sub{color:var(--dim);font-size:13px}
+.dd{white-space:pre-wrap;overflow-wrap:anywhere;margin:16px 0;padding:14px 16px;background:var(--bg);border:1px solid var(--border);border-radius:10px;max-height:40vh;overflow:auto}
+.dg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 20px;margin-bottom:16px}.dg dt{font-size:12px;color:var(--dim)}.dg dd{font-weight:600;overflow-wrap:anywhere}
+.donut{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.donut svg{width:140px;height:140px;flex:none;transform:none}.donut .dn{fill:var(--text);font:700 5.5px Inter,sans-serif}
+.leg{list-style:none;display:grid;gap:7px;flex:1 1 150px;min-width:0;font-size:13px}.leg li{display:grid;grid-template-columns:10px 1fr auto;gap:8px;align-items:center}
+.leg i{width:10px;height:10px;border-radius:3px}.leg span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.leg em{font-style:normal;color:var(--dim);font-variant-numeric:tabular-nums}
+.chart .ln{stroke:var(--accent);stroke-width:2;fill:none;stroke-linejoin:round}.chart .fa{fill:var(--accent);opacity:.15;stroke:none}
+.dgi h3.sh{font-size:14px;margin:0 0 8px}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:16px}
+.shots a{display:block;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--bg)}.shots a:hover{border-color:var(--accent)}
+.shots img{display:block;width:100%;height:110px;object-fit:cover}
+.cmt{border-left:3px solid var(--accent);background:var(--bg);border-radius:0 10px 10px 0;padding:10px 14px;margin-bottom:8px}
+.cmt .ch{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--dim)}.cmt .ch b{color:var(--text)}
+.cmt p{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:4px}
+.more{display:block;margin:12px auto 0}.more[hidden]{display:none}
+
+/* ===== Mobile and touch ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}
+a,button,summary,input,select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+details.panel{padding:0}details.panel summary{padding:16px 22px}details.panel p{margin:0;padding:0 22px 16px}
+#menu{display:none;padding:8px;place-items:center}#menu svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#menu .m2,#menu[aria-expanded=true] .m1{display:none}#menu[aria-expanded=true] .m2{display:inline}
+@media(max-width:980px){
+ #menu{display:grid}
+ header{gap:8px}
+ nav.open{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:calc(100% + 6px);margin:0;padding:6px;background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:0 12px 32px rgba(1,4,9,.35);max-height:calc(100dvh - 96px);overflow:auto}
+ nav.open a{display:flex;align-items:center;min-height:46px;padding:0 14px;border-radius:10px;font-size:16px}
+ nav.open a:hover,nav.open a[aria-current=page]{background:var(--bg);color:var(--text)}
+}
+@media(max-width:820px){
+ section{padding-top:56px}footer{margin-top:56px;padding:20px}
+ .hero{min-height:420px;padding:36px 8px}.hero p{font-size:16px;margin:16px 0 22px}
+ .cta{padding:20px}.grid>div{padding:18px}details.panel summary{padding:14px 18px}details.panel p{padding:0 18px 14px}
+ #m-range{width:100%}#m-range button{flex:1}
+ .pg{padding-top:28px}.pghead{margin-bottom:14px}
+ pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:16px}
+ .cols{grid-template-columns:1fr 1fr;gap:20px 16px}.cols>div:first-child{grid-column:1/-1}.cols a{display:flex;align-items:center;min-height:44px;padding:0}
+ .chart text{font-size:13px}.donut{flex-direction:column;align-items:stretch;gap:14px}.donut svg{align-self:center}.leg{flex:none}
+ dialog.tdlg{margin:auto 8px 8px;width:calc(100% - 16px);max-height:calc(100dvh - 16px)}
+ .dgi{padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px))}.dh{flex-wrap:wrap}
+ .tk .ttl span:last-child{white-space:normal}
+}
+@media(pointer:coarse),(max-width:820px){
+ .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+ #theme,#menu{min-width:44px;min-height:44px}.logo{min-height:44px}
+ .seg button{min-height:44px;padding:0 11px}
+ .tools input,.tools select{font-size:16px;min-height:44px}
+ button.tk{padding:14px 16px}
+ .more{min-width:160px}
+}
+</style></head><body>
+<div id="intro" role="status" aria-label="Loading TANIT">
+<svg viewBox="-24 -12 176 152" aria-hidden="true"><defs><clipPath id="ix-clip"><rect class="rise" x="-10" y="12" width="148" height="101"/></clipPath><linearGradient id="ix-heat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f6feb"/><stop offset="0.3" stop-color="#39d0d8"/><stop offset="0.5" stop-color="#2ea043"/><stop offset="0.7" stop-color="#e3b341"/><stop offset="0.9" stop-color="#f85149"/></linearGradient></defs>
+<g fill="none" stroke="#1f4d2b" stroke-width="1.4"><path class="trace" pathLength="1" d="M-22 14H26L40 24H53"/><path class="trace" pathLength="1" d="M150 14H102L88 24H75"/><path class="trace" pathLength="1" d="M-22 76H22L38 62L45 76"/><path class="trace" pathLength="1" d="M150 76H106L90 62L83 76"/><path class="trace" pathLength="1" d="M-22 126H14L24 112"/><path class="trace" pathLength="1" d="M150 126H114L104 112"/></g>
+<circle class="ring" cx="64" cy="64" r="66" fill="none" stroke="#7ee787" stroke-width="1.2"/>
+<g class="solid"><g fill="#14582a"><path class="depth" style="--i:7" d="M53 24a11 11 0 1 0 22 0a11 11 0 1 0-22 0ZM18 34H26L34 44H94L102 34H110L98 51H30ZM64 57L24 112H104Z"/><path class="depth" style="--i:6" d="M53 24a11 11 0 1 0 22 0a11 11 0 1 0-22 0ZM18 34H26L34 44H94L102 34H110L98 51H30ZM64 57L24 112H104Z"/><path class="depth" style="--i:5" d="M53 24a11 11 0 1 0 22 0a11 11 0 1 0-22 0ZM18 34H26L34 44H94L102 34H110L98 51H30ZM64 57L24 112H104Z"/><path class="depth" style="--i:4" d="M53 24a11 11 0 1 0 22 0a11 11 0 1 0-22 0ZM18 34H26L34 44H94L102 34H110L98 51H30ZM64 57L24 112H104Z"/><path class="depth" style="--i:3" d="M53 24a11 11 0 1 0 22 0a11 11 0 1 0-22 0ZM18 34H26L34 44H94L102 34H110L98 51H30ZM64 57L24 112H104Z"/><path class="depth" style="--i:2" d="M53 24a11 11 0 1 0 22 0a11 11 0 1 0-22 0ZM18 34H26L34 44H94L102 34H110L98 51H30ZM64 57L24 112H104Z"/><path class="depth" style="--i:1" d="M53 24a11 11 0 1 0 22 0a11 11 0 1 0-22 0ZM18 34H26L34 44H94L102 34H110L98 51H30ZM64 57L24 112H104Z"/></g><path d="M53 24a11 11 0 1 0 22 0a11 11 0 1 0-22 0ZM18 34H26L34 44H94L102 34H110L98 51H30ZM64 57L24 112H104Z" fill="#2ea043" clip-path="url(#ix-clip)"/><path class="stress" d="M53 24a11 11 0 1 0 22 0a11 11 0 1 0-22 0ZM18 34H26L34 44H94L102 34H110L98 51H30ZM64 57L24 112H104Z" fill="url(#ix-heat)"/><g class="outline" fill="none" stroke="#79c0ff" stroke-width=".9"><g class="part" style="--x:0px;--y:-30px"><path class="line" pathLength="1" d="M53 24a11 11 0 1 0 22 0a11 11 0 1 0-22 0Z"/></g><g class="part" style="--x:-44px;--y:0px"><path class="line" pathLength="1" d="M18 34H26L34 44H94L102 34H110L98 51H30Z"/></g><g class="part" style="--x:0px;--y:34px"><path class="line" pathLength="1" d="M64 57L24 112H104Z"/></g></g></g>
+<g class="tool" stroke="#f78166"><path d="M4 12H124" stroke-width=".5"/><path class="nozzle" d="M59 3H69L64 11Z" fill="#f78166"/></g>
+<g fill="#aff5b4"><rect class="dot" style="animation-delay:1.05s" x="2" y="30" width="5" height="5" rx="1"/><rect class="dot" style="animation-delay:1.11s" x="120" y="32" width="5" height="5" rx="1"/><rect class="dot" style="animation-delay:1.17s" x="8" y="96" width="5" height="5" rx="1"/><rect class="dot" style="animation-delay:1.23s" x="116" y="94" width="5" height="5" rx="1"/><rect class="dot" style="animation-delay:1.29s" x="30" y="4" width="5" height="5" rx="1"/><rect class="dot" style="animation-delay:1.35s" x="94" y="2" width="5" height="5" rx="1"/></g></svg>
+<b>TANIT</b><div class="meter"><i></i></div></div>
+<noscript><style>#intro{display:none}</style></noscript>
+<script>
+(()=>{const el=document.getElementById("intro"),root=document.documentElement,t0=performance.now();root.classList.add("intro");
+let done=false;const end=()=>{if(done)return;done=true;el.classList.add("done");root.classList.remove("intro");dispatchEvent(new Event("introdone"));setTimeout(()=>el.remove(),500)};
+const min=matchMedia("(prefers-reduced-motion: reduce)").matches?600:2000;
+addEventListener("load",()=>setTimeout(end,Math.max(0,min-(performance.now()-t0))));
+setTimeout(end,6000);el.onclick=end})();
+</script>
+<header><a class="logo" href="#top"><svg viewBox="0 0 128 128" aria-hidden="true"><circle cx="64" cy="24" r="11"/><polygon points="18,34 26,34 34,44 94,44 102,34 110,34 98,51 30,51"/><polygon points="64,57 24,112 104,112"/></svg>TANIT</a>
+<nav id="nav"><a href="#preview">Preview</a><a href="#modules">Modules</a><a href="#cad">CAD</a><a href="#build">Build</a><a href="#community">Community</a><a href="./metrics.html" target="_blank" rel="noopener">Metrics</a><a href="./tickets.html" target="_blank" rel="noopener">Tickets</a><a href="#support">Donate</a></nav>
+<button class="btn" id="theme"></button><a class="btn primary" href="#download">Download</a><button class="btn" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="m1" d="M4 7h16M4 12h16M4 17h16"/><path class="m2" d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+<main id="top">
+<div class="hero"><div class="copy"><h1>One platform for every engineering discipline</h1>
+<p>TANIT is an open-source suite being built to bring design, simulation, electronics, manufacturing, data and version control into one application.</p>
+<div class="row"><a class="btn primary" id="get" href="#download">Get TANIT</a><a class="btn" href="https://github.com/Tanit-Engineering/TANIT" target="_blank" rel="noopener">View on GitHub</a></div></div>
+<div class="bg" aria-hidden="true"><canvas id="flowcv"></canvas></div></div>
+<ul class="panel status" id="status" aria-label="Module progress"></ul>
+<div class="panel window" id="preview"><div class="bar">TANIT<div class="row"><button class="btn" id="dlb" aria-expanded="false">Download</button><button class="btn" id="full" aria-pressed="false">Full view</button></div></div><div id="slot"><div id="dlp" role="region" aria-label="Download TANIT" hidden><div class="row dlhead"><h2>Download TANIT</h2><button class="btn" id="dlback">Back to preview</button></div><p class="lead" id="dlnote"></p><div class="grid dl" id="dl"></div><p class="lead">Prefer to compile it yourself? <a href="#build" style="text-decoration:underline">Build from source</a>.</p></div></div></div>
+<section id="support"><div class="panel cta"><div><h2>Donations get TANIT built faster</h2><p>Your support pays for more development time: finishing CAD, SIM and DATA sooner, then starting PCB, CAM and VC.</p></div><div class="row"><span id="donate"></span><a class="btn" href="https://github.com/Tanit-Engineering/TANIT/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contribute code</a></div><ul class="next" id="next" aria-label="What donations help build"></ul></div></section>
+<section id="modules"><h2>Six modules, one workspace</h2><p class="lead">One shell, consistent ribbons and panels, and light and dark themes. CAD is nearly complete, SIM and DATA are under way, and PCB, CAM and VC are planned.</p><div class="grid" id="mods"></div></section>
+<section id="cad"><h2>What the CAD module does</h2><p class="lead">95% built, on the SolidCraft foundation.</p><div class="grid" id="feats"></div></section>
+
+<section id="build"><h2>Build from source</h2><p class="lead">Clone the repository, then follow the building guide for your toolchain and platform.</p>
+<pre class="panel"><code>git clone https://github.com/Tanit-Engineering/TANIT.git
+cd TANIT</code></pre>
+<div class="row"><a class="btn primary" href="https://github.com/Tanit-Engineering/TANIT/blob/main/docs/building.md" target="_blank" rel="noopener">Read the building guide</a><a class="btn" href="https://github.com/Tanit-Engineering/TANIT/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contribute</a></div></section>
+<section id="community"><h2>Join the community</h2><p class="lead">Report bugs, propose features, share designs and help build the next module.</p><div class="grid">
+<div class="panel"><h3>GitHub</h3><p>Source code, issues and pull requests.</p><div class="row"><a class="btn primary" href="https://github.com/Tanit-Engineering/TANIT" target="_blank" rel="noopener">Open repository</a><a class="btn" href="https://github.com/Tanit-Engineering/TANIT/issues" target="_blank" rel="noopener">Report an issue</a></div></div>
+<div class="panel"><h3>Discord</h3><p>Ask questions and talk with users and contributors.</p><div class="row" id="discord"></div></div>
+<div class="panel"><h3>Social media</h3><p>Follow releases and development updates.</p><div class="row" id="social"></div></div></div></section>
+
+<section><h2>Questions</h2>
+<details class="panel"><summary>Is TANIT ready to use?</summary><p>CAD is 95% built, SIM 40% and DATA 40%. PCB, CAM and VC are not started. Use the Download button in the preview for available builds.</p></details>
+<details class="panel"><summary>Was TANIT built from scratch?</summary><p>No. TANIT builds on existing engineering projects, including SolidCraft for CAD and GridCraft for DATA.</p></details>
+<details class="panel"><summary>Is it open source?</summary><p>Yes. Code and brand assets have separate licence files in the repository. Check each component’s terms before redistributing.</p></details></section>
+</main>
+<main id="metrics-page" class="pg" hidden>
+<div class="pghead"><div><h1>Metrics</h1><p class="lead">Usage statistics reported by TANIT installs.</p></div>
+<div class="seg" id="m-range" role="group" aria-label="Time range"><button type="button" data-r="all" aria-pressed="true" title="All time">Lifetime</button><button type="button" data-r="year" aria-pressed="false" title="Since 1 January">This year</button><button type="button" data-r="90" aria-pressed="false" title="Last 90 days">90d</button><button type="button" data-r="7" aria-pressed="false" title="Last 7 days">7d</button><button type="button" data-r="1" aria-pressed="false" title="Today, UTC">Today</button></div></div>
+<div id="m-note" aria-live="polite"></div>
+<div class="kpis" id="m-kpis"></div>
+<div class="cards" id="m-cards"></div>
+<p class="fine" id="m-foot"></p>
+</main>
+<main id="tickets-page" class="pg" hidden>
+<div class="pghead"><div><h1>Tickets</h1><p class="lead">Bug reports and feature requests sent from the TANIT app. No GitHub account needed: find yours by title or by its ticket number.</p></div></div>
+<div id="t-note" aria-live="polite"></div>
+<div class="tools"><input type="search" id="t-q" placeholder="Search title, description or ticket number" aria-label="Search tickets"><div class="seg" id="t-types" role="group" aria-label="Filter by type"></div><select id="t-status" aria-label="Filter by status"></select></div>
+<p class="tcount" id="t-count"></p>
+<div id="t-list"></div>
+<button type="button" class="btn more" id="t-more" hidden>Show more</button>
+<dialog class="tdlg" id="t-dlg" aria-labelledby="t-dt"><div class="dgi" id="t-dbody"></div></dialog>
+<p class="fine">The ticket number is the first 8 characters of the report ID. Email addresses, logs and system details stay private and are never shown here.</p>
+</main>
+<footer><div class="cols"><div><b>TANIT</b>The unified engineering suite</div>
+<div><b>Product</b><a href="#download">Download</a><a href="#modules">Modules</a><a href="#build">Build from source</a><a href="./metrics.html" target="_blank" rel="noopener">Metrics</a><a href="./tickets.html" target="_blank" rel="noopener">Tickets</a></div>
+<div><b>Community</b><a href="https://github.com/Tanit-Engineering/TANIT" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/Tanit-Engineering/TANIT/issues" target="_blank" rel="noopener">Issues</a><a href="#community">Discord and social</a></div>
+<div><b>Project</b><a href="#support">Donate</a><a href="https://github.com/Tanit-Engineering/TANIT/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contribute</a><a href="https://github.com/Tanit-Engineering/TANIT/blob/main/SECURITY.md" target="_blank" rel="noopener">Security</a></div></div>TANIT is an independent project, not affiliated with or endorsed by Autodesk, Dassault Systèmes, PTC, Siemens, Microsoft or other engineering software vendors. Components keep their own licences; see the notices in the repository.</footer>
+<script>
+// ===== EDIT HERE =====
+const APP_URL="./app/";   // address of the TANIT web build, loaded in the preview
+const REPO="Tanit-Engineering/TANIT";
+const RELEASES_URL=`https://github.com/${REPO}/releases/latest`;
+const LINKS={win:RELEASES_URL,macArm:RELEASES_URL,macIntel:RELEASES_URL,appimage:RELEASES_URL,snap:RELEASES_URL,web:APP_URL};
+const SOCIAL={discord:"https://discord.com/invite/SftzqYE4c",donate:"https://ko-fi.com/mouradabidi",reddit:"https://www.reddit.com/r/TANIT_Engineering/",x:"",linkedin:"",youtube:"",facebook:""};
+const SUPABASE={url:"https://ooynbkvqxulzpueglhle.supabase.co",key:"sb_publishable_AUmTcO_qZW_wZAH2Qlakgg_XOnIpiby"}; // Supabase project URL and public key
+// =====================
+const $=i=>document.getElementById(i);
+const M=[["CAD","Mechanical design","Parametric 3D modelling and assemblies."],["SIM","Simulation","Meshing, loads, solvers and result views."],["PCB","Electronics","Schematics, board layout, routing and checks."],["CAM","Manufacturing","Operations, tools, toolpaths and verification."],["DATA","Scientific data","Spreadsheets, calculations and 2D and 3D plots."],["VC","Version control","History, comparison, branching and restore."]];
+const DONE={CAD:95,SIM:40,DATA:40}; // percent built
+$("status").innerHTML=M.map(m=>{const p=DONE[m[0]]||0;return`<li><b>${m[0]}</b><progress max="100" value="${p}" aria-label="${m[0]} progress"></progress><span>${p}%</span></li>`}).join("");
+$("next").innerHTML=M.map(m=>{const d=DONE[m[0]]||0;return`<li><b>${m[0]}</b><i style="--w:${d}%" aria-hidden="true"></i><small>${d?100-d+"% left to build":"Waiting to start"}</small></li>`}).join("");
+$("mods").innerHTML=M.map(m=>`<div class="panel"><h3>${m[0]}: ${m[1]}</h3><p>${m[2]}</p><p><b>${DONE[m[0]]?DONE[m[0]]+"% built":"Planned, not started"}</b></p></div>`).join("");
+$("feats").innerHTML=[["Sketches and constraints","Lines, arcs, splines and text, with a constraint solver and driven dimensions."],["Parametric features","Extrude, revolve, sweep, loft, fillet, shell, holes, threads and patterns on an editable timeline."],["Assemblies","Joints, motion studies, contact sets, interference and mass properties."],["Sheet metal","Flanges, hems, fold and unfold, and flat patterns."],["Parameters","Unit-aware expressions and configurations."],["File exchange","STEP, IGES, 3MF, STL, OBJ, glTF and URDF export, where supported."]].map(f=>`<div class="panel"><h3>${f[0]}</h3><p>${f[1]}</p></div>`).join("");
+const I={mon:"M3 4h18v12H3zM8 21h8M12 16v5",lap:"M5 5h14v11H5zM2 20h20",term:"M3 4h18v16H3zM7 9l3 3-3 3M13 15h4",web:"M12 3a9 9 0 100 18 9 9 0 000-18M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"};
+const P=[["win","Windows","Desktop installer","mon"],["macArm","macOS, Apple silicon","For M-series Macs","lap"],["macIntel","macOS, Intel","For Intel Macs","lap"],["appimage","Linux AppImage","Portable, no install","term"],["snap","Linux Snap","Snap package","term"],["web","Web browser","Run it online","web"]];
+const u=navigator.userAgent,touchMac=/Mac/.test(u)&&navigator.maxTouchPoints>1;
+let mine=/Android|iPhone|iPad|CrOS/.test(u)||touchMac?["web"]:/Windows/.test(u)?["win"]:/Mac/.test(u)?["macArm","macIntel"]:/Linux/.test(u)?["appimage","snap"]:[];
+const OS=/Android/.test(u)?"Android":/iPhone/.test(u)?"iPhone":/iPad/.test(u)||touchMac?"iPad":/CrOS/.test(u)?"ChromeOS":/Windows/.test(u)?"Windows":/Mac/.test(u)?"macOS":/Linux/.test(u)?"Linux":"";
+let releaseTag="";
+function renderDownloads(){
+P.sort((a,b)=>mine.includes(b[0])-mine.includes(a[0]));
+$("dl").innerHTML=P.map(([k,n,d,i])=>`<div class="panel ${mine.includes(k)?"mine":""}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${I[i]}"/></svg><h3>${n}</h3><p>${d}</p>${LINKS[k]?`<a class="btn primary" href="${LINKS[k]}" target="_blank" rel="noopener">${k=="web"?"Open TANIT":"Download"}</a>`:`<button class="btn" disabled>Coming soon</button>`}</div>`).join("");
+const name=mine.length==1&&mine[0].startsWith("mac")?(mine[0]=="macArm"?"macOS, Apple silicon":"macOS, Intel"):OS;
+$("dlnote").textContent=(name?`Detected ${name}. `:"")+(releaseTag?`Latest release: ${releaseTag}. `:"")+(Object.values(LINKS).some(Boolean)?"Choose your download below.":"Builds are not published yet. You can build from source today.");
+if(name)$("get").textContent=`Get TANIT for ${name}`;
+}
+renderDownloads();
+// Wire download links from the latest GitHub release
+(async()=>{
+ try{
+  const r=await fetch(`https://api.github.com/repos/${REPO}/releases/latest`,{headers:{Accept:"application/vnd.github+json"}});
+  if(!r.ok)return;
+  const rel=await r.json();
+  if(rel.tag_name)releaseTag=rel.tag_name;
+  const assets=Array.isArray(rel.assets)?rel.assets:[];
+  const pick=pred=>assets.find(a=>pred((a.name||"").toLowerCase()))?.browser_download_url;
+  const isWin=n=>n.includes("win")||n.endsWith(".msi")||n.endsWith(".exe");
+  const isMac=n=>n.includes("mac")||n.includes("darwin")||n.endsWith(".dmg");
+  const isArm=n=>n.includes("arm64")||n.includes("aarch64")||n.includes("m1")||n.includes("m2");
+  const isX64=n=>n.includes("x86_64")||n.includes("x64")||n.includes("amd64")||n.includes("intel");
+  const isUniv=n=>n.includes("universal");
+  const win=pick(n=>n.endsWith(".msi")&&isX64(n))||pick(n=>n.endsWith(".msi")&&!isArm(n)&&!n.includes("x86"))||pick(n=>n.endsWith(".exe")&&isWin(n))||pick(n=>n.endsWith(".zip")&&isWin(n)&&isX64(n))||pick(isWin);
+  const macArm=pick(n=>n.endsWith(".dmg")&&isMac(n)&&isArm(n))||pick(n=>n.endsWith(".dmg")&&isMac(n)&&isUniv(n))||pick(n=>n.endsWith(".zip")&&isMac(n)&&isArm(n))||pick(n=>n.endsWith(".zip")&&isMac(n)&&isUniv(n));
+  const macIntel=pick(n=>n.endsWith(".dmg")&&isMac(n)&&isX64(n))||pick(n=>n.endsWith(".dmg")&&isMac(n)&&isUniv(n))||pick(n=>n.endsWith(".zip")&&isMac(n)&&isX64(n))||pick(n=>n.endsWith(".zip")&&isMac(n)&&isUniv(n));
+  const appimage=pick(n=>n.endsWith(".appimage")&&isX64(n))||pick(n=>n.endsWith(".appimage"));
+  const snap=pick(n=>n.endsWith(".snap")&&isX64(n))||pick(n=>n.endsWith(".snap"));
+  const fallback=rel.html_url||RELEASES_URL;
+  LINKS.win=win||fallback;
+  LINKS.macArm=macArm||fallback;
+  LINKS.macIntel=macIntel||fallback;
+  LINKS.appimage=appimage||fallback;
+  LINKS.snap=snap||fallback;
+  renderDownloads();
+ }catch{}
+})();
+// Chromium browsers can also tell Apple silicon from Intel
+if(OS=="macOS")navigator.userAgentData?.getHighEntropyValues(["architecture"]).then(d=>{if(d.architecture){mine=[d.architecture=="arm"?"macArm":"macIntel"];renderDownloads()}}).catch(()=>{});
+// Preview loading animation, in a shadow root so its styles never leak
+const ANIM="<style>body{margin:0} svg{width:360px;height:360px;overflow:visible}\n.p{fill:#2ea043;animation:p 1.4s ease-in-out infinite both}@keyframes p{0%,100%{opacity:.18}35%{opacity:1}70%{opacity:.18}}\n.bar{animation:bar 1.4s ease-in-out infinite}@keyframes bar{from{transform:translateX(-90px)}to{transform:translateX(220px)}}\n@media (prefers-reduced-motion:reduce){ *{animation:none!important} }<\/style><div style=\"width:480px;height:480px;background:#0d1117;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden\"><div style=\"display:flex;flex-direction:column;align-items:center;gap:28px\"><svg viewBox=\"0 0 128 128\" style=\"width:160px;height:160px\" role=\"img\" aria-label=\"Loading TANIT\"><path class=\"p\" style=\"animation-delay:.36s\" d=\"M53 24a11 11 0 1 0 22 0a11 11 0 1 0-22 0Z\"><\/path><path class=\"p\" style=\"animation-delay:.18s\" d=\"M18 34H26L34 44H94L102 34H110L98 51H30Z\"><\/path><path class=\"p\" style=\"animation-delay:0s\" d=\"M64 57L24 112H104Z\"><\/path><\/svg><div style=\"width:220px;height:4px;border-radius:2px;background:#21262d;overflow:hidden\"><div class=\"bar\" style=\"width:90px;height:4px;background:#2ea043\"><\/div><\/div><div style=\"display:flex;align-items:center;gap:10px;color:#c9d1d9;font:14px system-ui,sans-serif\"><svg viewBox=\"0 0 128 128\" style=\"width:24px;height:24px\" aria-hidden=\"true\"><path class=\"p\" style=\"animation-delay:.36s\" d=\"M53 24a11 11 0 1 0 22 0a11 11 0 1 0-22 0Z\"><\/path><path class=\"p\" style=\"animation-delay:.18s\" d=\"M18 34H26L34 44H94L102 34H110L98 51H30Z\"><\/path><path class=\"p\" style=\"animation-delay:0s\" d=\"M64 57L24 112H104Z\"><\/path><\/svg>Loading workspace<\/div><\/div><\/div>";
+function mount(host){const r=host.shadowRoot||host.attachShadow({mode:"open"});r.innerHTML=ANIM}
+const dlp=$("dlp"),dlb=$("dlb");
+function dlOpen(on){dlp.hidden=!on;dlb.setAttribute("aria-expanded",on);dlb.textContent=on?"Back to preview":"Download";if(on)dlp.scrollTop=0}
+dlb.onclick=()=>dlOpen(dlp.hidden);$("dlback").onclick=()=>dlOpen(false);
+dlp.addEventListener("click",e=>{if(e.target.closest('a[href^="#"]')){if(win.classList.contains("full"))full(false);dlOpen(false)}});
+document.addEventListener("click",e=>{if(e.target.closest('a[href="#download"]')){e.preventDefault();window.goHome&&goHome();win.scrollIntoView({behavior:"smooth",block:"center"});dlOpen(true)}});
+const LOGO=`<svg viewBox="0 0 128 128" aria-hidden="true"><circle class="head" cx="64" cy="24" r="11"/><polygon class="arms" points="18,34 26,34 34,44 94,44 102,34 110,34 98,51 30,51"/><polygon class="body" points="64,57 24,112 104,112"/></svg>`;
+const boot=document.createElement("div");boot.className="boot";boot.setAttribute("aria-live","polite");$("slot").append(boot);
+const scr=h=>boot.innerHTML=LOGO+h;
+const later=`<div class="row"><button class="btn primary" id="dlf">Download TANIT</button></div>`;
+const fail=t=>{boot.classList.remove("busy");scr(`<b>${t}</b>`+later);$("dlf").onclick=()=>dlOpen(true)};
+scr(`<b>Try TANIT here, or download it</b><div class="row"><button class="btn primary" id="yes">Try it here</button><button class="btn" id="dlh">Download</button></div>`);
+$("dlh").onclick=()=>dlOpen(true);
+$("yes").onclick=()=>{boot.classList.add("busy");boot.innerHTML=`<div class="loader" role="status" aria-label="Loading TANIT"></div>`;mount(boot.firstChild);
+if(!APP_URL){setTimeout(()=>fail("The browser version isn’t available yet. You can download TANIT instead."),3000);return}
+const f=document.createElement("iframe"),t0=Date.now(),timer=setTimeout(()=>fail("TANIT didn’t load. Reload to try again."),60000);
+f.title="TANIT";f.allow="fullscreen; clipboard-write";f.onload=()=>{clearTimeout(timer);setTimeout(()=>boot.remove(),Math.max(0,2400-(Date.now()-t0)))};f.src=APP_URL;$("slot").prepend(f)};
+boot.onclick=e=>{if(e.target.closest("a")&&win.classList.contains("full"))full(false)};
+const link=(url,label,cls="")=>url?`<a class="btn ${cls}" href="${url}" target="_blank" rel="noopener">${label}</a>`:`<button class="btn" disabled>${label} (soon)</button>`;
+$("discord").innerHTML=link(SOCIAL.discord,"Join the Discord","primary");
+$("donate").innerHTML=link(SOCIAL.donate,"Donate to speed it up","primary");
+$("social").innerHTML=[["reddit","Reddit"],["x","X"],["linkedin","LinkedIn"],["youtube","YouTube"],["facebook","Facebook"]].map(([k,n])=>link(SOCIAL[k],n)).join("");
+const win=$("preview"),fb=$("full");
+function full(on){win.classList.toggle("full",on);fb.textContent=on?"Exit full view":"Full view";fb.setAttribute("aria-pressed",on);document.body.style.overflow=on?"hidden":"";
+if(on)win.requestFullscreen?.().catch(()=>{});else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
+fb.onclick=()=>full(!win.classList.contains("full"));
+addEventListener("keydown",e=>{if(e.key=="Escape"&&win.classList.contains("full"))full(false)});
+document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&win.classList.contains("full"))full(false)});
+const root=document.documentElement;
+const sys=matchMedia("(prefers-color-scheme: dark)"),isDark=()=>root.dataset.theme?root.dataset.theme=="dark":sys.matches;
+function themeIcon(){const d=isDark(),b=$("theme"),t=`Switch to ${d?"light":"dark"} theme`;b.title=t;b.setAttribute("aria-label",t);
+b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${d?'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.500 17.500L19 19M19 5l-1.5 1.5M6.500 17.500L5 19"/>':'<path d="M21 13A9 9 0 1111 3a7 7 0 0010 10z"/>'}</svg>`}
+$("theme").onclick=()=>{root.dataset.theme=isDark()?"light":"dark";themeIcon()};sys.addEventListener("change",themeIcon);themeIcon();
+</script><script>
+(()=>{
+const cv=document.getElementById("flowcv"),g=cv.getContext("2d"),cs=getComputedStyle(cv),FF="Inter,system-ui,sans-serif",RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const L=(x,y)=>[x-64,62.5-y],ar=p=>p.reduce((s,a,i)=>{const b=p[(i+1)%p.length];return s+a[0]*b[1]-b[0]*a[1]},0)/2,ccw=p=>ar(p)<0?p.slice().reverse():p,
+circ=(c,r,n)=>ccw(Array.from({length:n},(_,i)=>[c[0]+r*Math.cos(i/n*6.2832),c[1]+r*Math.sin(i/n*6.2832)])),
+HC=L(64,24),HO=L(64,99),
+LP=[circ(HC,11,56),ccw([[18,34],[26,34],[34,44],[94,44],[102,34],[110,34],[98,51],[30,51]].map(p=>L(...p))),ccw([[64,57],[24,112],[104,112]].map(p=>L(...p)))],HOLE=circ(HO,5,36),
+AREA=LP.reduce((s,p)=>s+ar(p),0)-ar(HOLE),MASS=AREA*12*2.7e-3;
+const F="yaw pitch k cx cy ox h cut fill pcb sim".split(" "),I=-.62;
+const ST=[[7,2.2,[0,0,1,0,0,0,0,0,0,0,0]],[5,2.6,[I,.95,.95,0,-2,0,12,0,1,0,0]],[5.5,3.2,[I,.95,.95,0,-2,0,12,1,1,0,0]],[7,2.4,[0,0,.8,0,-17,-.12,12,1,0,0,0]],[8,2.4,[I,.95,1.35,0,-20,0,12,1,1,0,1]],[6,1.6,[I,.95,1.35,0,-20,-.2,12,1,1,0,1]],[8,2.4,[-.15,.4,1.12,0,-4,0,1.6,1,1,1,0]],[5,2.4,[0,0,.9,0,0,-.2,0,0,0,0,0]]];
+const TOT=ST.reduce((s,a)=>s+a[0],0),CAP=["Sketch: logo profile, fully dimensioned","Model: boss-extrude 12 mm, aluminium 6061","Model: drill Ø10 through","Drawing: top and front views, orthographic","SIM: steady-state heat conduction, 40 W source","DATA: temperature along the centre line","PCB: 2-layer, 1.6 mm FR-4, QFN-32 and 0603","Version control: 6 commits on main"],TABS=["Sketch","Model","Drawing","SIM","DATA","PCB","VC"],TI=[0,1,1,2,3,4,5,6];
+let W=1,H=1,D=1,S={},TX="#888",BG="#000",AC="#2ea043",fs=11;
+const ease=t=>t*t*(3-2*t),cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mx=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),rgb=(c,a=1)=>`rgba(${c.map(Math.round)},${a})`;
+const P=(x,y,z=0)=>{x-=S.cx;y-=S.cy;const c=Math.cos(S.yaw),s=Math.sin(S.yaw),cp=Math.cos(S.pitch),sp=Math.sin(S.pitch),a=x*c-y*s,b=x*s+y*c,K=S.k*Math.min(W,H)/123;return[W/2+S.ox*W+a*K,H/2-(b*cp+z*sp)*K,z*cp-b*sp]};
+const KK=()=>S.k*Math.min(W,H)/123;
+const path=(ls,z)=>{g.beginPath();for(const l of ls){l.forEach((p,i)=>{const q=P(p[0],p[1],z);i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])});g.closePath()}};
+function poly(pts,z,p=1){let T=0;const d=[];for(let i=1;i<pts.length;i++){d.push(Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));T+=d[i-1]}let rem=T*p,tip=P(pts[0][0],pts[0][1],z);g.beginPath();let q=tip;g.moveTo(q[0],q[1]);for(let i=1;i<pts.length&&rem>0;i++){const f=Math.min(1,rem/d[i-1]),a=pts[i-1],b=pts[i];q=P(a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,z);g.lineTo(q[0],q[1]);rem-=d[i-1]}g.stroke();return q}
+const txt=(s,x,y,sz,al=1,ctr=1,col=TX)=>{g.globalAlpha=al;g.font=`${sz}px ${FF}`;g.textAlign=ctr?"center":"left";g.textBaseline="middle";g.lineWidth=3;g.strokeStyle=BG;g.lineJoin="round";g.strokeText(s,x,y);g.fillStyle=col;g.fillText(s,x,y);g.globalAlpha=1};
+function dim(ax,a,b,c,s,al){if(al<=0)return;let A=[...a],B=[...b];if(ax=="x"){A[1]=B[1]=c}else if(ax=="y"){A[0]=B[0]=c}else{A[0]+=c;B[0]+=c}const pa=P(...a),pb=P(...b),A2=P(...A),B2=P(...B);g.globalAlpha=al*.8;g.strokeStyle=TX;g.lineWidth=1;g.beginPath();g.moveTo(pa[0],pa[1]);g.lineTo(A2[0],A2[1]);g.moveTo(pb[0],pb[1]);g.lineTo(B2[0],B2[1]);g.moveTo(A2[0],A2[1]);g.lineTo(B2[0],B2[1]);for(const q of[A2,B2]){g.moveTo(q[0]-3,q[1]+3);g.lineTo(q[0]+3,q[1]-3)}g.stroke();txt(s,(A2[0]+B2[0])/2,(A2[1]+B2[1])/2-fs*.1,fs,al)}
+// thermal solver: body plate, 1 mm cells, SOR, real units
+const GW=81,GH=56,N=GW*GH,M=new Uint8Array(N),SR=new Uint8Array(N),Tg=new Float32Array(N).fill(25);let nsrc=0,sweeps=0,res=1;
+for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){const x=i+.5-40,y=57+j+.5,k=j*GW+i;M[k]=Math.abs(x)<40*(y-57)/55&&Math.hypot(x,y-99)>5?1:0;SR[k]=M[k]&&Math.hypot(x,y-80)<6?1:0;nsrc+=SR[k]}
+const QS=40/(nsrc*.012*167);
+function sweep(n,w){for(let s=0;s<n;s++){let m=0;for(let j=0;j<GH-1;j++)for(let i=0;i<GW;i++){const k=j*GW+i;if(!M[k])continue;let sum=0,c=0;if(i&&M[k-1]){sum+=Tg[k-1];c++}if(i<GW-1&&M[k+1]){sum+=Tg[k+1];c++}if(j&&M[k-GW]){sum+=Tg[k-GW];c++}if(M[k+GW]){sum+=Tg[k+GW];c++}const v=Tg[k]+w*((sum+(SR[k]?QS:0))/c-Tg[k]);m=Math.max(m,Math.abs(v-Tg[k]));Tg[k]=v}res=m;sweeps++}}
+const TEX=document.createElement("canvas");TEX.width=GW;TEX.height=GH;const tg=TEX.getContext("2d"),ID=tg.createImageData(GW,GH),CM=[[31,111,235],[57,208,216],[46,160,67],[227,179,65],[248,81,73]],ramp=t=>{t=cl(t)*4;const i=Math.min(3,t|0);return mx(CM[i],CM[i+1],t-i)};
+let Tmax=25;
+function heat(a){Tmax=25;for(let k=0;k<N;k++)if(M[k]&&Tg[k]>Tmax)Tmax=Tg[k];const sp=Math.max(.5,Tmax-25);for(let k=0;k<N;k++){let v=M[k]?Tg[k]:NaN;if(!M[k]){const c=[k-1,k+1,k-GW,k+GW].find(q=>q>=0&&q<N&&M[q]);if(c!==undefined)v=Tg[c]}const o=k*4;if(v!==v){ID.data[o+3]=0;continue}const c=ramp((v-25)/sp);ID.data[o]=c[0];ID.data[o+1]=c[1];ID.data[o+2]=c[2];ID.data[o+3]=255}tg.putImageData(ID,0,0);
+const p0=P(-40,5.5,S.h),px=P(-39,5.5,S.h),py=P(-40,4.5,S.h);g.save();path([LP[2],HOLE],S.h);g.clip("evenodd");g.globalAlpha=a;g.setTransform(D*(px[0]-p0[0]),D*(px[1]-p0[1]),D*(py[0]-p0[0]),D*(py[1]-p0[1]),D*p0[0],D*p0[1]);g.imageSmoothingEnabled=true;g.drawImage(TEX,0,0);g.restore()}
+const STEEL=[150,165,182],PCBG=[22,104,62];
+function solid(){const sp=Math.sin(S.pitch),sn=Math.sin(S.yaw),cn=Math.cos(S.yaw),top=mx(STEEL,PCBG,S.pcb),W_=[];
+const addW=(lp,z0,z1,inv,out)=>{for(let i=0;i<lp.length;i++){const a=lp[i],b=lp[(i+1)%lp.length],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy);let nx=dy/l,ny=-dx/l;if(inv){nx=-nx;ny=-ny}const bn=nx*sn+ny*cn,an=nx*cn-ny*sn;if(bn<0&&sp>.01){const q=[P(a[0],a[1],z0),P(b[0],b[1],z0),P(b[0],b[1],z1),P(a[0],a[1],z1)];out.push([q[0][2]+q[2][2],q,cl(.5-.3*bn-.12*an,.3,.95)])}}};
+const fw=ws=>{ws.sort((a,b)=>a[0]-b[0]);for(const w of ws){g.fillStyle=rgb(mx(top,[0,0,0],1-w[2]*.9),S.fill);g.beginPath();w[1].forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.fill()}};
+if(S.h>.05&&S.fill>.01){const ws=[];LP.forEach(l=>addW(l,0,S.h,0,ws));fw(ws)}
+const hc=S.cut>.003;g.lineJoin="round";
+if(S.fill>.01){path(hc?[...LP,HOLE]:LP,S.h);g.fillStyle=rgb(top,S.fill);g.fill("evenodd")}
+if(hc&&S.h>.05){g.save();path([HOLE],S.h);g.clip();if(S.cut<.995){path([HOLE],S.h*(1-S.cut));g.fillStyle=rgb(mx(top,[0,0,0],.55),S.fill);g.fill()}const ws=[];addW(HOLE,S.h*(1-S.cut),S.h,1,ws);fw(ws);g.restore()}
+if(S.sim>.01)heat(S.sim);
+g.strokeStyle=S.fill>.5?rgb(mx(top,[255,255,255],.35),.9):TX;g.globalAlpha=S.fill>.5?1:.85;g.lineWidth=1;path(hc?[...LP,HOLE]:LP,S.h);g.stroke();g.globalAlpha=1}
+// PCB data (mm, local coords: x, y-up)
+const UC=L(64,80),pin=(side,i)=>{const o=1.75-i*.5;return side==0?[UC[0]-2.8,UC[1]+o]:side==1?[UC[0]+2.8,UC[1]+o]:side==2?[UC[0]+o*-1,UC[1]-2.8]:[UC[0]-o,UC[1]+2.8]},J=L(64,108.3),
+C=[[-10,-15.5],[-10,-19.5],[10,-15.5],[10,-19.5],[0,38.5],[0,33.5]],
+dog=(a,b)=>{const s=Math.sign(b[0]-a[0]),dy=Math.abs(b[1]-a[1]),m=[b[0]-s*dy,a[1]];return[a,[m[0],a[1]],[b[0]-0,b[1]-0]]},
+vp=(i)=>pin(0,i),
+TRC=[dog(pin(0,1),[-9.25,-15.5]),dog(pin(0,6),[-9.25,-19.5]),dog(pin(1,1),[9.25,-15.5]),dog(pin(1,6),[9.25,-19.5]),
+[[-1.75,-20.5],[-1.75,-24],[-9.5,-31.75],[-9.5,-39.3],[-2.54,-45.8]],[[1.75,-20.5],[1.75,-24],[9.5,-31.75],[9.5,-39.3],[2.54,-45.8]],
+[[-.75,38.5],[-.75,36],[.75,36],[.75,34.3]]],
+ANT=[-1,1].map(s=>{const p=[[0,15],[8*s,15]];for(let k=0;k<7;k++)p.push([(10+k*3.5)*s,k%2?12.5:17.5]);return p});
+function pcb(tl){const h=S.h,a=cl(S.pcb);if(a<.02)return;const c1=cl((tl-.8)/1),c2=cl((tl-1.6)/3.4),cu="rgb(222,170,70)";g.globalAlpha=a;
+const rc=(x,y,w,hh,col)=>{g.fillStyle=col;g.beginPath();[[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([p,q],i)=>{const r=P(x+p*w/2,y+q*hh/2,h);i?g.lineTo(r[0],r[1]):g.moveTo(r[0],r[1])});g.fill()};
+const ring=(c,r0,r1,col)=>{g.fillStyle=col;path([circ(c,r1,28),circ(c,r0,28)],h);g.fill("evenodd")};
+const K=KK();g.lineCap="round";g.lineJoin="round";g.strokeStyle=cu;g.globalAlpha=a*c2;g.lineWidth=Math.max(1,.3*K);for(const t of TRC)poly(t,h,1);for(const t of ANT)poly(t,h,c2);g.lineWidth=Math.max(1,.4*K);
+ring(HO,5,6.4,cu);g.globalAlpha=a*c1;
+for(const k of[0,1,2,3]){const x=C[k][0];for(const s of[-1,1])rc(x+s*.75,C[k][1],.8,.95,cu);rc(x,C[k][1],1.6,.8,k<2?"#8a6a4a":"#2a2d33")}
+for(const k of[4,5])for(const s of[-.75,.75]){const v=k==4?[C[k][0]+s,C[k][1]]:[C[k][0],C[k][1]+s*.1+s];rc(v[0],v[1],.8,.95,cu)}rc(0,38.5,1.6,.8,"#e6edf3");
+rc(UC[0],UC[1],3.2,3.2,"#9aa3ad");for(let s=0;s<4;s++)for(let i=0;i<8;i++){const q=pin(s,i);rc(q[0],q[1],s<2?.7:.25,s<2?.25:.7,cu)}rc(UC[0],UC[1],5,5,"#14171b");rc(UC[0]-1.8,UC[1]+1.8,.6,.6,"#aab4c0");
+for(const x of[-2.54,0,2.54]){ring([J[0]+x,J[1]],.5,.95,cu)}
+for(const v of[[-9.5,-35],[9.5,-35]])ring(v,.2,.5,cu);
+g.globalAlpha=1;if(tl>5.6){const al=cl((tl-5.6)/.6);txt("DRC passed: 0 errors, track 0.25 mm, clearance 0.2 mm",W/2,H*.9,fs,al*.9)}}
+// stage overlays
+const SKD=[["x",[-46,28.5,0],[46,28.5,0],56,"92"],["x",[-40,-49.5,0],[40,-49.5,0],-57,"80"],["y",[-11,49.5,0],[-40,-49.5,0],-52,"99"],["y",[0,5.5,0],[40,-49.5,0],52,"55"],["x",[-11,38.5,0],[11,38.5,0],38.5,"Ø22"]];
+const VC=[["a3f1c9e","Sketch: logo outline, 5 dimensions"],["5b02d7a","Boss-extrude 12 mm"],["c81e44f","Drill Ø10 through"],["0d97b3a","Drawing: top and front views"],["e42a6c1","SIM: thermal, 40 W, converged"],["7f3b5d0","PCB: QFN-32, 0603, 2 layers"]];
+function legend(lo,hi,x,y,h,w){const gr=g.createLinearGradient(0,y+h,0,y);CM.forEach((c,i)=>gr.addColorStop(i/4,rgb(c)));g.fillStyle=gr;g.fillRect(x,y,w,h);txt(hi.toFixed(1),x+w/2,y-fs,fs);txt(lo.toFixed(1)+" °C",x+w/2,y+h+fs,fs)}
+function over(i,tl,dur){const f=cl((tl-.2)/.5)*cl((dur-tl)/.5),u=W/640;
+if(i==0){const p=cl(tl/4.2),sk=cl((tl-.2)/.4);g.strokeStyle="#58a6ff";g.lineWidth=2;g.lineCap="round";g.globalAlpha=1;let tip;[[0,.22],[.22,.62],[.62,1]].forEach(([a,b],j)=>{const q=cl((p-a)/(b-a));if(q>0){const l=LP[j].concat([LP[j][0]]);tip=poly(l,0,q)}});
+if(p<1&&tip){g.fillStyle="#58a6ff";g.beginPath();g.arc(tip[0],tip[1],3.5,0,6.3);g.fill()}
+if(p>=1){g.fillStyle=AC;LP.forEach(l=>l.forEach((v,k)=>{if(k%(l.length>10?14:1))return;const q=P(v[0],v[1],0);g.fillRect(q[0]-2,q[1]-2,4,4)}))}
+SKD.forEach((d,k)=>dim(d[0],d[1],d[2],d[3],d[4],cl((tl-4.4-k*.35)/.4)*cl((dur-tl)/.5)));if(tl>6.1)txt("Fully defined",W*.14,H*.86,fs,cl((tl-6.1)/.4)*cl((dur-tl)/.5),1,AC)}
+if(i==1){const a=cl(S.h/12)*cl((dur-tl)/.5);dim("z",[46,28.5,0],[46,28.5,S.h],7,"12",a);if(tl>2.4)txt("Boss-extrude: 12 mm, "+(AREA/100).toFixed(1)+" cm² profile",W/2,H*.12,fs,cl((tl-2.4)/.5)*cl((dur-tl)/.5))}
+if(i==2){const z=S.h*(1-S.cut);if(S.cut>.01&&S.cut<.995){const a=P(HO[0],HO[1],z),b=P(HO[0],HO[1],z+22);g.globalAlpha=.9;g.strokeStyle="#f78166";g.lineWidth=10*KK();g.lineCap="butt";g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();g.globalAlpha=1}
+if(tl>4.2)dim("x",[-5,HO[1],12],[5,HO[1],12],HO[1]-9,"Ø10",cl((tl-4.2)/.4)*cl((dur-tl)/.5))}
+if(i==3){const k=KK(),fy=-71.5,fa=cl((tl-1.2)/1.2),gs=cl((tl-2.4)/.5);g.strokeStyle=TX;g.globalAlpha=.4*fa;g.lineWidth=1;g.setLineDash([8,4,2,4]);for(const q of[HO,HC]){const a=P(q[0],q[1]-9,0),b=P(q[0],q[1]+9,0);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()}g.setLineDash([3,3]);
+for(const [x,y] of[[-46,28.5],[46,28.5],[-5,-36.5],[5,-36.5]]){const a=P(x,y,0),b=P(x,fy,0);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()}g.setLineDash([]);
+g.globalAlpha=fa;g.strokeStyle=TX;g.lineWidth=1.4;const r=[P(-46,fy,0),P(46,fy,0),P(46,fy-12,0),P(-46,fy-12,0)];g.beginPath();r.forEach((q,j)=>j?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.stroke();g.setLineDash([4,3]);g.beginPath();for(const x of[-5,5]){const a=P(x,fy,0),b=P(x,fy-12,0);g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1])}g.stroke();g.setLineDash([]);
+SKD.forEach((d,k)=>dim(d[0],d[1],d[2],d[3],d[4],cl((tl-3-k*.3)/.4)*cl((dur-tl)/.5)));dim("x",[-5,HO[1],0],[5,HO[1],0],HO[1]-9,"Ø10",gs);dim("y",[46,fy,0],[46,fy-12,0],56,"12",gs);
+const bw=W*.3,bh=H*.1,x0=W*.66,y0=H*.8;g.globalAlpha=fa*cl((dur-tl)/.5);g.strokeRect(W*.04,H*.06,W*.92,H*.85);g.strokeRect(x0,y0,bw,bh);g.beginPath();g.moveTo(x0,y0+bh/2);g.lineTo(x0+bw,y0+bh/2);g.stroke();const q=fs*.85;txt("TANIT-001 logo plate",x0+6,y0+bh*.25,q,fa,0);txt("Al 6061-T6, 12 mm",x0+6,y0+bh*.75,q,fa,0);txt(MASS.toFixed(0)+" g",x0+bw-6,y0+bh*.75,q,fa,0);g.textAlign="right";g.globalAlpha=1}
+if(i==4||i==5){const k=KK(),ps=P(0,0,0);for(let x=-39;x<=39;x+=3){const a=P(x,-49.5,S.h),b=P(x,-47.5,S.h);g.strokeStyle="#1f6feb";g.globalAlpha=f;g.lineWidth=1.5;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()}
+g.strokeStyle="#fff";g.globalAlpha=f*.9;g.lineWidth=1.4;path([circ(L(64,80),6,28)],S.h);g.stroke();g.globalAlpha=1;
+if(i==4){legend(25,Tmax,W*.9,H*.22,H*.34,10*u);txt("k 167 W/m·K, q 40 W, base ",W*.04,H*.9,fs,f,0);txt("sweep "+sweeps+", residual "+res.toExponential(1)+" K",W*.04,H*.94,fs,f,0)}
+else{const x0=W*.58,x1=W*.96,y0=H*.2,y1=H*.52,pr=cl((tl-1)/3),hi=Math.ceil(Tmax+1),X=y=>x0+(y-57)/55*(x1-x0),Y=t=>y1-(t-25)/(hi-25)*(y1-y0),a=f;g.globalAlpha=a;g.strokeStyle=TX;g.lineWidth=1;g.strokeRect(x0,y0,x1-x0,y1-y0);g.globalAlpha=.2*a;g.beginPath();for(let t=25;t<=hi;t+=(hi-25)>12?5:2){g.moveTo(x0,Y(t));g.lineTo(x1,Y(t))}g.stroke();g.globalAlpha=a;for(let t=25;t<=hi;t+=(hi-25)>12?5:2)txt(t+"",x0-fs*.9,Y(t),fs*.85,a);for(const y of[60,80,100])txt(y+"",X(y),y1+fs,fs*.85,a);txt("y (mm)",(x0+x1)/2,y1+fs*2.4,fs*.9,a);txt("T on x = 64 mm, °C",(x0+x1)/2,y0-fs,fs,a);
+g.strokeStyle=AC;g.lineWidth=2;g.lineJoin="round";g.beginPath();let pen=false,tipv=null;const lim=Math.floor(pr*(GH-1));for(let j=0;j<=lim;j++){const k=j*GW+40;if(!M[k]){pen=false;continue}const px=X(57+j+.5),py=Y(Tg[k]);pen?g.lineTo(px,py):g.moveTo(px,py);pen=true;tipv=[px,py,j]}g.stroke();if(tipv){g.fillStyle=AC;g.beginPath();g.arc(tipv[0],tipv[1],3.5,0,6.3);g.fill();const q=P(0,5.5-tipv[2]-.5,S.h);g.beginPath();g.arc(q[0],q[1],4,0,6.3);g.fill()}
+if(tl>4.2)txt("T max "+Tmax.toFixed(1)+" °C, rise "+(Tmax-25).toFixed(1)+" K",(x0+x1)/2,y1+fs*4.2,fs,cl((tl-4.2)/.5)*f)}}
+if(i==6)pcb(tl);
+if(i==7){const bx=W*.55;VC.forEach((c,k)=>{const a=cl((tl-.4-k*.5)/.4)*cl((dur-tl)/.5),y=H*.24+k*H*.085;g.globalAlpha=a;if(k){g.strokeStyle=AC;g.lineWidth=2;g.beginPath();g.moveTo(bx,y-H*.085);g.lineTo(bx,y);g.stroke()}g.fillStyle=k==5?AC:BG;g.strokeStyle=AC;g.lineWidth=2;g.beginPath();g.arc(bx,y,6,0,6.3);g.fill();g.stroke();g.globalAlpha=1;txt(c[0],bx+16,y,fs,a,0,AC);txt(c[1],bx+16+fs*5.5,y,fs,a,0)});if(tl>3.6)txt("github.com/Tanit-Engineering/TANIT",bx,H*.8,fs,cl((tl-3.6)/.5)*cl((dur-tl)/.5),0)}}
+const SP=3;let clk=0,last=0,cur=-1,vis=true,once=false;
+function frame(now){const dt=last?Math.min(.05,(now-last)/1000):0;last=now;clk=RM?17:(clk+dt*SP)%TOT;let i=0,a=0;while(i<ST.length-1&&clk>=a+ST[i][0]){a+=ST[i][0];i++}const tl=clk-a,n=ST.length,pv=ST[(i+n-1)%n][2],cu=ST[i][2],e=ease(cl(tl/ST[i][1]));F.forEach((k,m)=>S[k]=pv[m]+(cu[m]-pv[m])*e);
+if(i!=cur){if(i==4){Tg.fill(25);sweeps=0}cur=i}if(!RM){if(i==4)sweep(6*SP,1.6);if(i==5)sweep(40*SP,1.9)}
+const c=cs.color;TX=c;BG=cs.getPropertyValue("--bg").trim()||"#fff";AC=cs.getPropertyValue("--accent").trim()||"#2ea043";fs=Math.max(9,11*W/640);
+g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,W,H);g.globalAlpha=1;
+// ground grid, 10 mm
+g.strokeStyle=TX;g.lineWidth=1;g.globalAlpha=.12*(1-S.pcb*.7)*(1-S.sim*.6);g.beginPath();for(let v=-60;v<=60;v+=10){let p=P(v,-60,0),q=P(v,60,0);g.moveTo(p[0],p[1]);g.lineTo(q[0],q[1]);p=P(-60,v,0);q=P(60,v,0);g.moveTo(p[0],p[1]);g.lineTo(q[0],q[1])}g.stroke();g.globalAlpha=1;
+if(i==0||i==7){g.globalAlpha=.25;g.strokeStyle=AC;path(LP,0);g.stroke();g.globalAlpha=1}
+solid();over(i,tl,ST[i][0]);
+g.globalAlpha=1;txt(CAP[i],W*.04,H*.06,fs*1.05,1,0);
+const tw=W/TABS.length*.92,t0=W*.04;TABS.forEach((t,k)=>{const x=W/2-(TABS.length*tw)/2+tw*(k+.5),on=TI[i]==k;txt(t,x,H*.965,fs*.95,on?1:.55,1,on?AC:TX);if(on){g.fillStyle=AC;g.fillRect(x-tw*.3,H*.985,tw*.6,2)}})}
+function rs(){const r=cv.getBoundingClientRect();W=r.width||1;H=r.height||1;D=Math.min(devicePixelRatio||1,2);cv.width=W*D;cv.height=H*D;if(RM)frame(1)}
+new ResizeObserver(rs).observe(cv);rs();
+new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(cv);
+if(!RM)requestAnimationFrame(function L(t){if(vis&&!document.hidden)frame(t);else last=0;requestAnimationFrame(L)});
+})();
+
+</script>
+<script>
+// ===== Metrics and Tickets pages =====
+(()=>{
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nf=new Intl.NumberFormat(),fmt=n=>nf.format(Math.round(n)),cf=new Intl.NumberFormat(undefined,{notation:"compact",maximumFractionDigits:1});
+const mins=m=>m>=60?(m/60).toFixed(m>=6000?0:1)+" h":Math.round(m)+" min";
+const dur=ms=>ms>=3600000?(ms/3600000).toFixed(1)+" h":ms>=60000?(ms/60000).toFixed(1)+" min":ms>=1000?(ms/1000).toFixed(1)+" s":Math.round(ms)+" ms";
+const live=!!(SUPABASE.url&&SUPABASE.key);
+async function sb(path,opt={}){const headers={apikey:SUPABASE.key,"Content-Type":"application/json"};if(!SUPABASE.key.startsWith("sb_publishable_"))headers.Authorization="Bearer "+SUPABASE.key;const r=await fetch(SUPABASE.url.replace(/\/$/,"")+path,{...opt,headers});
+ if(!r.ok)throw new Error(r.status+" "+(await r.text()).slice(0,160));return r.json()}
+const demoNote=`<div class="panel notice"><b>Demo data.</b> Set SUPABASE.url and SUPABASE.key in the EDIT HERE block to show real numbers.</div>`;
+const errNote=e=>`<div class="panel notice err"><b>Couldn’t load data.</b> ${esc(e.message||e)}</div>`;
+
+/* ---------- Metrics ---------- */
+const dayKey=d=>d.toISOString().slice(0,10);
+const RANGES={all:["lifetime"],year:["this year"],90:["90 days"],7:["7 days"],1:["today"]};
+function sinceFor(r){const D=n=>dayKey(new Date(Date.now()-n*864e5));return r=="all"?null:r=="year"?new Date().getUTCFullYear()+"-01-01":r=="1"?D(0):D(+r-1)}
+const granFor=start=>(Date.now()-new Date(start+"T00:00:00Z"))/864e5+1>120?"month":"day";
+function keys(start,gran){const out=[],e=new Date(),t=new Date(start+"T00:00:00Z");
+ if(gran=="month"){let y=t.getUTCFullYear(),mo=t.getUTCMonth();const ey=e.getUTCFullYear(),em=e.getUTCMonth();while(y<ey||(y==ey&&mo<=em)){out.push(y+"-"+String(mo+1).padStart(2,"0"));if(++mo>11){mo=0;y++}}}
+ else for(let d=t;dayKey(d)<=dayKey(e);d=new Date(d.getTime()+864e5))out.push(dayKey(d));
+ return out}
+function aggregateMetrics(rows,r){
+ const today=dayKey(new Date());
+ const reqSince=sinceFor(r);
+ const firstSeen=new Map();
+ const allDays=rows.map(x=>String(x.day||"").slice(0,10)).filter(Boolean).sort();
+ for(const x of rows){
+  const id=x.install_id,d=String(x.day||"").slice(0,10);
+  if(!id||!d)continue;
+  const prev=firstSeen.get(id);
+  if(!prev||d<prev)firstSeen.set(id,d);
+ }
+ const total_installs=firstSeen.size;
+ const start=reqSince||allDays[0]||today;
+ const gran=granFor(start);
+ const bucket=d=>gran=="month"?d.slice(0,7):d;
+ const inRange=rows.filter(x=>{const d=String(x.day||"").slice(0,10);return d&&(!reqSince||d>=reqSince)});
+ const installsBefore=new Set(),newDailyMap=new Map();
+ let new_installs=0;
+ for(const [id,d] of firstSeen){
+  if(reqSince&&d<reqSince)installsBefore.add(id);
+  else{new_installs++;const bk=bucket(d);newDailyMap.set(bk,(newDailyMap.get(bk)||0)+1)}
+ }
+ const activeIds=new Set(),todayIds=new Set();
+ const dailyMap=new Map(),installDayMins=new Map(),installDays=new Map();
+ const dimSets={versions:new Map(),os:new Map(),platform:new Map(),arch:new Map()};
+ const sumMaps={operations:new Map(),tools:new Map(),failed:new Map(),compute:new Map(),dialog:new Map()};
+ const addDim=(map,k,id)=>{if(!k||!id)return;let s=map.get(k);if(!s){s=new Set();map.set(k,s)}s.add(id)};
+ const addObj=(map,obj)=>{if(!obj||typeof obj!="object")return 0;let tot=0;for(const [k,v] of Object.entries(obj)){const n=Number(v)||0;if(n<=0)continue;map.set(k,(map.get(k)||0)+n);tot+=n}return tot};
+ let active_minutes=0,operations_total=0,failed_total=0;
+ for(const x of rows){
+  const id=x.install_id,d=String(x.day||"").slice(0,10);
+  if(d==today&&id)todayIds.add(id);
+ }
+ for(const x of inRange){
+  const id=x.install_id,d=String(x.day||"").slice(0,10),bk=bucket(d);
+  const m=Number(x.active_minutes)||0;
+  active_minutes+=m;
+  if(id)activeIds.add(id);
+  let dm=dailyMap.get(bk);if(!dm){dm={day:bk,ids:new Set(),minutes:0};dailyMap.set(bk,dm)}
+  if(id)dm.ids.add(id);dm.minutes+=m;
+  if(id){
+   const ik=id+"|"+d;installDayMins.set(ik,(installDayMins.get(ik)||0)+m);
+   let ds=installDays.get(id);if(!ds){ds=new Set();installDays.set(id,ds)}ds.add(d);
+   addDim(dimSets.versions,x.version,id);
+   addDim(dimSets.os,x.os,id);
+   addDim(dimSets.platform,x.platform,id);
+   addDim(dimSets.arch,x.arch,id);
+  }
+  operations_total+=addObj(sumMaps.operations,x.operations);
+  addObj(sumMaps.tools,x.tools);
+  failed_total+=addObj(sumMaps.failed,x.failed);
+  addObj(sumMaps.compute,x.compute_ms);
+  addObj(sumMaps.dialog,x.dialog_s);
+ }
+ const minBins=[["<10 min",0],["10-30 min",0],["30-60 min",0],["1-2 h",0],["2-4 h",0],["4 h+",0]];
+ for(const m of installDayMins.values()){
+  if(m<10)minBins[0][1]++;else if(m<30)minBins[1][1]++;else if(m<60)minBins[2][1]++;else if(m<120)minBins[3][1]++;else if(m<240)minBins[4][1]++;else minBins[5][1]++;
+ }
+ const dayBins=[["1 day",0],["2 days",0],["3 days",0],["4-6 days",0],["7-13 days",0],["14+ days",0]];
+ for(const ds of installDays.values()){
+  const n=ds.size;
+  if(n<=1)dayBins[0][1]++;else if(n==2)dayBins[1][1]++;else if(n==3)dayBins[2][1]++;else if(n<=6)dayBins[3][1]++;else if(n<=13)dayBins[4][1]++;else dayBins[5][1]++;
+ }
+ const sortDim=map=>[...map.entries()].map(([k,s])=>({k,n:s.size})).sort((a,b)=>b.n-a.n);
+ const sortSum=(map,lim=10)=>[...map.entries()].map(([k,n])=>({k,n})).sort((a,b)=>b.n-a.n).slice(0,lim);
+ const daily=[...dailyMap.values()].map(x=>({day:x.day,installs:x.ids.size,minutes:x.minutes})).sort((a,b)=>a.day.localeCompare(b.day));
+ const new_daily=[...newDailyMap.entries()].map(([day,n])=>({day,n})).sort((a,b)=>a.day.localeCompare(b.day));
+ return{
+  since:start,gran,total_installs,installs_before:installsBefore.size,new_daily,
+  active_installs:activeIds.size,new_installs,today_installs:todayIds.size,
+  active_minutes,operations_total,failed_total,daily,
+  hist_minutes:minBins.map(([k,n])=>({k,n})),
+  hist_days:dayBins.map(([k,n])=>({k,n})),
+  versions:sortDim(dimSets.versions),os:sortDim(dimSets.os),platform:sortDim(dimSets.platform),arch:sortDim(dimSets.arch),
+  operations:sortSum(sumMaps.operations),tools:sortSum(sumMaps.tools),failed:sortSum(sumMaps.failed),
+  compute:sortSum(sumMaps.compute),dialog:sortSum(sumMaps.dialog)
+ };
+}
+async function fetchMetricsData(r){
+ const rows=await sb("/rest/v1/usage_statistics?select=install_id,day,version,os,arch,platform,active_minutes,operations,tools,failed,compute_ms,dialog_s&order=day.asc&limit=10000");
+ return aggregateMetrics(Array.isArray(rows)?rows:[],r);
+}
+function demoMetrics(r){let s=11;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+ const since=sinceFor(r)||dayKey(new Date(Date.now()-540*864e5)),gran=granFor(since),ks=keys(since,gran),N=ks.length,mo=gran=="month";
+ const ACT={all:2300,year:1700,90:720,7:310,1:72}[r],NEW={all:2400,year:1900,90:360,7:40,1:6}[r],TOT=2400;
+ const daily=ks.map((k,i)=>{const inst=Math.round((mo?420+i/Math.max(N-1,1)*700:38+i/Math.max(N-1,1)*40)*(.85+rnd()*.3));return{day:k,installs:inst,minutes:Math.round(inst*(30+rnd()*40)*(mo?6:1))}});
+ const w=ks.map(()=>.5+rnd()),ws=w.reduce((a,x)=>a+x,0);let left=NEW;const nd=ks.map((k,i)=>{const n=i==N-1?left:Math.round(NEW*w[i]/ws);left-=n;return{day:k,n:Math.max(0,n)}});
+ const newi=nd.reduce((a,x)=>a+x.n,0),minutes=daily.reduce((a,x)=>a+x.minutes,0),ops=Math.round(minutes*.9);
+ const kI=f=>Math.round(f*ACT/420),kO=f=>Math.round(f*ops/48200),LI=a=>a.map(([k,v])=>({k,n:kI(v)})),LO=a=>a.map(([k,v])=>({k,n:kO(v)}));
+ return{since,gran,total_installs:TOT,installs_before:Math.max(0,TOT-newi),new_daily:nd,active_installs:ACT,new_installs:newi,today_installs:72,active_minutes:minutes,operations_total:ops,failed_total:Math.round(ops*.019),daily,
+ hist_minutes:LI([["<10 min",70],["10-30 min",120],["30-60 min",160],["1-2 h",110],["2-4 h",60],["4 h+",20]]),hist_days:LI([["1 day",150],["2 days",90],["3 days",60],["4-6 days",70],["7-13 days",40],["14+ days",20]]),
+ versions:LI([["0.9.2",260],["0.9.1",120],["0.9.0",40]]),os:LI([["Windows",250],["macOS",110],["Linux",60]]),platform:LI([["win32",250],["darwin",110],["linux",60]]),arch:LI([["x64",330],["arm64",90]]),
+ operations:LO([["extrude",9400],["sketch",8800],["fillet",5200],["revolve",3100],["hole",2600]]),tools:LO([["line",12100],["circle",6400],["rectangle",5900],["dimension",4100],["trim",2200]]),
+ failed:LO([["fillet",310],["shell",190],["loft",140],["sweep",90],["thread",60]]),compute:LO([["fillet",5.2e6],["loft",3.8e6],["shell",2.9e6],["extrude",1.7e6]]),dialog:LO([["Extrude",5400],["Fillet",3100],["Hole",2200],["Export",900]])}}
+const lbl=k=>k.length==7?k:k.slice(5);
+const CW=480,CH=170,PL=36,PB=22,PT=10,CWI=CW-PL,CHI=CH-PB-PT;
+const gridY=(lo,hi)=>[0,.5,1].map(t=>{const y=PT+CHI-t*CHI;return`<line x1="${PL}" x2="${CW}" y1="${y}" y2="${y}"/><text x="${PL-6}" y="${y+4}" text-anchor="end">${cf.format(lo+(hi-lo)*t)}</text>`}).join("");
+const svg=(l,b)=>`<svg class="chart" viewBox="0 0 ${CW} ${CH}" role="img" aria-label="${esc(l)}">${b}</svg>`;
+function chart(data,key,label,f){const max=Math.max(1,...data.map(x=>x[key])),bw=CWI/data.length;
+ const bars=data.map((x,i)=>{const bh=x[key]/max*CHI;return`<rect x="${(PL+i*bw+bw*.12).toFixed(1)}" y="${(PT+CHI-bh).toFixed(1)}" width="${(bw*.76).toFixed(1)}" height="${x[key]?Math.max(bh,1.5).toFixed(1):0}" rx="2" fill="var(--accent)"><title>${x.day}: ${f(x[key])}</title></rect>`}).join("");
+ const xl=[0,Math.floor((data.length-1)/2),data.length-1].map((i,j)=>`<text x="${PL+i*bw+bw/2}" y="${CH-6}" text-anchor="${j==0?"start":j==2?"end":"middle"}">${lbl(data[i].day)}</text>`).join("");
+ return svg(label,gridY(0,max)+bars+xl)}
+function line(data,key,label,f){const v=data.map(x=>x[key]),lo=Math.min(...v),hi=Math.max(...v),sp=(hi-lo)||1,N=data.length,X=i=>PL+(N>1?i/(N-1):.5)*CWI,Y=x=>PT+CHI-(x-lo)/sp*CHI;
+ const pts=data.map((x,i)=>`${X(i).toFixed(1)},${Y(x[key]).toFixed(1)}`),bw=CWI/N;
+ const hit=data.map((x,i)=>`<rect x="${(X(i)-bw/2).toFixed(1)}" y="${PT}" width="${bw.toFixed(1)}" height="${CHI}" fill="transparent"><title>${x.day}: ${f(x[key])}</title></rect>`).join("");
+ const xl=[0,Math.floor((N-1)/2),N-1].map((i,j)=>`<text x="${X(i)}" y="${CH-6}" text-anchor="${j==0?"start":j==2?"end":"middle"}">${lbl(data[i].day)}</text>`).join("");
+ return svg(label,gridY(lo,hi)+`<polygon class="fa" points="${X(0)},${PT+CHI} ${pts.join(" ")} ${X(N-1)},${PT+CHI}"/><polyline class="ln" points="${pts.join(" ")}"/>`+hit+xl)}
+function hist(items,label,f=fmt){if(!items?.some(x=>x.n))return`<p class="dim">No data yet.</p>`;const max=Math.max(1,...items.map(x=>x.n)),bw=CWI/items.length;
+ const bars=items.map((x,i)=>{const bh=x.n/(max*1.15)*CHI,x0=PL+i*bw+3;return`<rect x="${x0.toFixed(1)}" y="${(PT+CHI-bh).toFixed(1)}" width="${(bw-6).toFixed(1)}" height="${x.n?Math.max(bh,1.5).toFixed(1):0}" rx="3" fill="var(--blue)"><title>${esc(x.k)}: ${f(x.n)}</title></rect><text x="${(x0+(bw-6)/2).toFixed(1)}" y="${(PT+CHI-bh-4).toFixed(1)}" text-anchor="middle">${cf.format(x.n)}</text><text x="${(x0+(bw-6)/2).toFixed(1)}" y="${CH-6}" text-anchor="middle">${esc(x.k)}</text>`}).join("");
+ return svg(label,gridY(0,max).replace(/<text[^>]*>[^<]*<\/text>/g,"")+bars)}
+const PAL=["var(--accent)","var(--blue)","var(--amber)","var(--red)","#a371f7","#39d0d8"];
+function donut(items,label,cols=PAL,f=fmt){if(!items?.some(x=>x.n))return`<p class="dim">No data yet.</p>`;
+ const it=items.slice(0,5),rest=items.slice(5).reduce((a,x)=>a+x.n,0);if(rest)it.push({k:"Other",n:rest});
+ const tot=it.reduce((a,x)=>a+x.n,0)||1;let cum=0;
+ const seg=it.map((x,i)=>{const p=x.n/tot*100,g=it.length>1?Math.min(.5,p/2):0,c=`<circle r="15.9155" cx="21" cy="21" fill="none" stroke="${cols[i%cols.length]}" stroke-width="6" stroke-dasharray="${Math.max(p-g,0).toFixed(2)} ${(100-p+g).toFixed(2)}" stroke-dashoffset="${(25-cum).toFixed(2)}"><title>${esc(x.k)}: ${f(x.n)} (${p.toFixed(1)}%)</title></circle>`;cum+=p;return c}).join("");
+ const leg=it.map((x,i)=>`<li><i style="background:${cols[i%cols.length]}"></i><span title="${esc(x.k)}">${esc(x.k)}</span><em>${f(x.n)} · ${(x.n/tot*100).toFixed(0)}%</em></li>`).join("");
+ return`<div class="donut"><svg viewBox="0 0 42 42" role="img" aria-label="${esc(label)}"><circle r="15.9155" cx="21" cy="21" fill="none" stroke="var(--border)" stroke-width="6"/>${seg}<text class="dn" x="21" y="23" text-anchor="middle">${cf.format(tot)}</text></svg><ul class="leg">${leg}</ul></div>`}
+function list(items,f=fmt,cls=""){if(!items?.length)return`<p class="dim">No data yet.</p>`;const m=Math.max(...items.map(x=>x.n))||1;
+ return`<ul class="bars ${cls}">`+items.map(x=>`<li><span title="${esc(x.k)}">${esc(x.k)}</span><i style="--w:${Math.max(2,x.n/m*100).toFixed(1)}%"></i><em>${f(x.n)}</em></li>`).join("")+`</ul>`}
+const mcard=(t,b,w)=>`<div class="panel card${w?" wide":""}"><h3>${t}</h3>${b}</div>`;
+function renderMetrics(m){const gran=m.gran||"day",unit=gran=="month"?"month":"day",ks=keys(m.since,gran),mm=new Map((m.daily||[]).map(x=>[x.day,x])),
+ d=ks.map(k=>{const x=mm.get(k)||{installs:0,minutes:0};return{day:k,installs:x.installs,minutes:x.minutes,hours:x.minutes/60}}),fr=m.operations_total?m.failed_total/m.operations_total*100:0,RL=RANGES[mRange][0];
+ const nm=new Map((m.new_daily||[]).map(x=>[x.day,x.n]));let run=m.installs_before??Math.max(0,m.total_installs-m.new_installs);d.forEach(x=>{run+=nm.get(x.day)||0;x.total=run});
+ const ok=Math.max(0,m.operations_total-m.failed_total);
+ const K=[["Total installs",fmt(m.total_installs)],[`Active installs, ${RL}`,fmt(m.active_installs)],[`New installs, ${RL}`,fmt(m.new_installs)],["Active today",fmt(m.today_installs)],[`Time in app, ${RL}`,mins(m.active_minutes)],[`Operations run, ${RL}`,fmt(m.operations_total)],["Failure rate",m.operations_total?fr.toFixed(1)+"%":"n/a"]];
+ $("m-kpis").innerHTML=K.map(([a,b])=>`<div class="panel kpi"><small>${a}</small><b>${b}</b></div>`).join("");
+ const ts=d.length>1?mcard(`Active installs per ${unit}`,chart(d,"installs",`Active installs per ${unit}`,fmt))+mcard(`Hours in app per ${unit}`,chart(d,"hours",`Hours in app per ${unit}`,v=>v.toFixed(1)+" h"))+mcard("Total installs over time",line(d,"total","Total installs over time",fmt)):"";
+ $("m-cards").innerHTML=ts+
+  mcard("Time in app per active day",hist(m.hist_minutes,"Histogram of time in app per install per day"))+mcard("Days active per install",hist(m.hist_days,"Histogram of days active per install"))+mcard("Operation outcomes",donut([{k:"Succeeded",n:ok},{k:"Failed",n:m.failed_total||0}],"Operation outcomes",["var(--accent)","var(--red)"]))+
+  mcard("Operating systems",donut(m.os,"Operating systems"))+mcard("Versions",donut(m.versions,"Versions"))+mcard("Architectures",donut(m.arch,"Architectures"))+
+  mcard("Platforms",list(m.platform))+mcard("Top operations",list(m.operations))+mcard("Top tools",list(m.tools))+
+  mcard("Most failed operations",list(m.failed,fmt,"bad"))+mcard("Compute time by operation",list(m.compute,dur))+mcard("Time spent in dialogs",list(m.dialog,s=>dur(s*1000)));
+ $("m-foot").textContent="Installs are counted by distinct install ID. Breakdowns count each install once per version, system or architecture it reported in the range. Histograms count install-days and installs. Ranges longer than 120 days are grouped by month. Days are in UTC."}
+let mRange="all",mTok=0;
+async function loadMetrics(){const tok=++mTok;$("m-note").innerHTML=live?"":demoNote;
+ try{const m=live?await fetchMetricsData(mRange):demoMetrics(mRange);if(tok==mTok)renderMetrics(m)}
+ catch(e){if(tok==mTok){$("m-note").innerHTML=errNote(e);$("m-kpis").innerHTML=$("m-cards").innerHTML=""}}}
+$("m-range").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;mRange=b.dataset.r;[...$("m-range").children].forEach(x=>x.setAttribute("aria-pressed",x==b));loadMetrics()});
+
+/* ---------- Tickets ---------- */
+const shotSvg=(c,t)=>"data:image/svg+xml,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><rect width="320" height="200" fill="#0d1117"/><rect width="320" height="22" fill="#161b22"/><rect x="10" y="7" width="8" height="8" rx="4" fill="${c}"/><rect x="14" y="40" width="190" height="130" rx="6" fill="#161b22" stroke="#30363d"/><path d="M40 140l45-70 45 70z" fill="none" stroke="${c}" stroke-width="3"/><rect x="220" y="40" width="86" height="130" rx="6" fill="#161b22" stroke="#30363d"/><text x="228" y="62" fill="#8b949e" font-family="sans-serif" font-size="11">${t}</text></svg>`);
+const demoTickets=()=>{const S=[["bug","Crash when filleting a shelled body","Applying a 2 mm fillet to a body that was shelled first closes the app.\nSteps: 1) extrude a box 2) shell 1.5 mm 3) fillet the top edges.","open","0.9.2","win32","x64",[shotSvg("#f85149","Error"),shotSvg("#2ea043","Model")]],["feature","Add a dark theme for sketch canvas","The sketch canvas is very bright at night. A dark canvas background would help.","open","0.9.2","darwin","arm64",[]],["bug","STEP export loses colours","Exported STEP files open without the colours I set on faces.","in progress","0.9.1","linux","x64",[shotSvg("#e3b341","Export")]],["feature","Mirror pattern for sheet metal flanges","Would like to mirror flanges across a plane like normal features.","open","0.9.1","win32","x64",[]],["bug","Dimension text overlaps on small arcs","Driven dimensions on arcs under 5 mm overlap the arc.","closed","0.9.0","win32","x64",[]],["feature","Import DXF into a sketch","Please support importing DXF drawings directly into a sketch.","closed","0.9.0","linux","arm64",[]]];
+ const T_=S.map((s,i)=>({id:(0x3a9f10c2+i*7919331).toString(16).padStart(8,"0")+"-0000-4000-8000-000000000000",type:s[0],title:s[1],description:s[2],status:s[3],app_version:s[4],platform:s[5],architecture:s[6],screenshots:s[7],created_at:new Date(Date.now()-i*3.3*864e5).toISOString()}));
+ const C_={[T_[0].id]:[{author:"TANIT team",body:"Reproduced on 0.9.2. The fillet fails on thin shelled walls. Working on a fix.",created_at:new Date(Date.now()-864e5).toISOString()}],[T_[2].id]:[{author:"TANIT team",body:"Face colours are not written to the STEP file yet. Planned for the next release.",created_at:new Date(Date.now()-5*864e5).toISOString()},{author:"TANIT team",body:"Fix is merged and waiting for the next build.",created_at:new Date(Date.now()-2*864e5).toISOString()}]};
+ return[T_,C_]};
+let T=[],C={},tf={q:"",type:"all",status:"all",shown:25};
+const tkey=t=>{t=(t||"").toLowerCase();return/bug|crash|error|issue/.test(t)?"bug":/feat|request|idea|enhance/.test(t)?"feature":"other"};
+const skey=s=>{s=(s||"open").toLowerCase();return s=="open"?"open":/progress|review|plan|accept/.test(s)?"progress":"closed"};
+const short=t=>String(t.id||"").slice(0,8);
+const dayStr=d=>d.toLocaleDateString(undefined,{weekday:"short",year:"numeric",month:"short",day:"numeric"});
+const shotUrl=x=>{x=String(x||"");if(/^https:\/\//.test(x)||/^data:image\//.test(x))return x;if(!live||x.includes(".."))return"";return SUPABASE.url.replace(/\/$/,"")+"/storage/v1/object/public/TANIT_report/"+x.replace(/^\/+/,"").split("/").map(encodeURIComponent).join("/")};
+const shotsOf=t=>{const out=[];if(Array.isArray(t.screenshots))out.push(...t.screenshots);if(t.payload&&typeof t.payload=="object"){if(t.payload.file_url)out.push(t.payload.file_url);if(Array.isArray(t.payload.files))for(const f of t.payload.files){if(f&&f.storage_url)out.push(f.storage_url);else if(f&&f.url)out.push(f.url)}}return[...new Set(out.map(shotUrl).filter(Boolean))]};
+function filtered(){const q=tf.q.trim().toLowerCase().replace(/^#/,"");return T.filter(t=>(tf.type=="all"||(t.type||"").toLowerCase()==tf.type)&&(tf.status=="all"||(t.status||"open").toLowerCase()==tf.status)&&(!q||(t.title||"").toLowerCase().includes(q)||(t.description||"").toLowerCase().includes(q)||String(t.id).toLowerCase().startsWith(q)))}
+function renderList(){const all=filtered(),rows=all.slice(0,tf.shown),open=T.filter(t=>skey(t.status)=="open").length;
+ $("t-count").textContent=T.length?`${all.length} of ${T.length} tickets · ${open} open`:"";
+ $("t-list").innerHTML=rows.length?rows.map(t=>{const ty=(t.type||"other"),st=(t.status||"open"),dt=t.created_at?dayStr(new Date(t.created_at)):"",ns=shotsOf(t).length,nc=(C[t.id]||[]).length,ex=(ns?` · ${ns} screenshot${ns>1?"s":""}`:"")+(nc?` · ${nc} note${nc>1?"s":""}`:"");
+  return`<button type="button" class="panel tk" data-id="${esc(t.id)}" aria-haspopup="dialog"><span class="ttl"><span class="tag" data-k="${tkey(ty)}">${esc(ty)}</span><span>${esc(t.title)}</span></span><span class="tag" data-k="${skey(st)}">${esc(st)}</span><span class="pv">${esc(t.description)}</span><span class="meta">#${esc(short(t))} · Created ${esc(dt)}${ex}</span></button>`}).join(""):`<div class="panel notice">${T.length?"No tickets match these filters.":"No tickets yet."}</div>`;
+ $("t-more").hidden=all.length<=tf.shown}
+function buildFilters(){const ty=[...new Set(T.map(t=>(t.type||"").toLowerCase()).filter(Boolean))],st=[...new Set(T.map(t=>(t.status||"open").toLowerCase()))];
+ $("t-types").innerHTML=["all",...ty].map(k=>`<button type="button" data-k="${esc(k)}" aria-pressed="${k==tf.type}">${k=="all"?"All":esc(k[0].toUpperCase()+k.slice(1))+(k.endsWith("s")?"":"s")}</button>`).join("");
+ $("t-status").innerHTML=`<option value="all">All statuses</option>`+st.map(s=>`<option value="${esc(s)}"${s==tf.status?" selected":""}>${esc(s[0].toUpperCase()+s.slice(1))}</option>`).join("")}
+let tLoaded=false;
+const TF="id,type,title,description,status,app_version,platform,architecture,created_at";
+async function fetchTickets(){const q=c=>`/rest/v1/reports?select=${c}&order=created_at.desc&limit=500`;return sb(q(TF+",payload"))}
+async function fetchComments(){try{const m={};(await sb("/rest/v1/public_report_comments?select=id,report_id,author,body,created_at&order=created_at.asc&limit=1000")).forEach(c=>(m[c.report_id]??=[]).push(c));return m}catch{return{}}}
+async function loadTickets(){if(tLoaded)return;$("t-note").innerHTML=live?"":demoNote;$("t-count").textContent="Loading…";
+ try{[T,C]=live?await Promise.all([fetchTickets(),fetchComments()]):demoTickets();tLoaded=true;buildFilters();renderList()}
+ catch(e){$("t-count").textContent="";$("t-note").innerHTML=errNote(e)}}
+$("t-q").addEventListener("input",e=>{tf.q=e.target.value;tf.shown=25;renderList()});
+$("t-types").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tf.type=b.dataset.k;tf.shown=25;[...$("t-types").children].forEach(x=>x.setAttribute("aria-pressed",x==b));renderList()});
+$("t-status").addEventListener("change",e=>{tf.status=e.target.value;tf.shown=25;renderList()});
+const dlg=$("t-dlg");
+function openTicket(id){const t=T.find(x=>String(x.id)==id);if(!t)return;const ty=t.type||"other",st=t.status||"open",d=t.created_at?new Date(t.created_at):null,ago=d?Math.floor((Date.now()-d)/864e5):0;
+ const sh=shotsOf(t),cm=C[t.id]||[],F=[["Ticket number","#"+short(t)],["Type",ty],["Status",st],["Created",d?d.toLocaleString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric",hour:"numeric",minute:"2-digit"})+(ago>0?` (${ago} day${ago>1?"s":""} ago)`:" (today)"):""],["App version",t.app_version],["Platform",t.platform],["Architecture",t.architecture],["Full ID",t.id]].filter(f=>f[1]);
+ $("t-dbody").innerHTML=`<div class="dh"><div class="row"><span class="tag" data-k="${tkey(ty)}">${esc(ty)}</span><span class="tag" data-k="${skey(st)}">${esc(st)}</span></div><div class="row"><button type="button" class="btn" id="t-copy">Copy number</button><button type="button" class="btn" id="t-close">Close</button></div></div><h2 id="t-dt">${esc(t.title)}</h2><p class="sub">#${esc(short(t))}</p><div class="dd">${esc(t.description)}</div>${sh.length?`<h3 class="sh">Screenshots</h3><div class="shots">${sh.map((u,i)=>`<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="Screenshot ${i+1}" loading="lazy"></a>`).join("")}</div>`:""}<h3 class="sh">Team notes${cm.length?` (${cm.length})`:""}</h3>${cm.length?cm.map(c=>`<div class="cmt"><div class="ch"><b>${esc(c.author||"TANIT team")}</b><span>${esc(c.created_at?new Date(c.created_at).toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short"}):"")}</span></div><p>${esc(c.body)}</p></div>`).join(""):`<p class="dim" style="font-size:14px;margin-bottom:16px">No notes from the team yet.</p>`}<dl class="dg">${F.map(f=>`<div><dt>${f[0]}</dt><dd style="text-transform:${f[0]=="Type"||f[0]=="Status"?"capitalize":"none"}">${esc(f[1])}</dd></div>`).join("")}</dl><p class="fine" style="margin:0">Email, logs and system details sent with the report are private and not shown here.</p>`;
+ dlg.querySelectorAll(".shots img").forEach(i=>i.onerror=()=>i.closest("a")?.remove());$("t-close").onclick=()=>dlg.close();$("t-copy").onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText("#"+short(t));b.textContent="Copied"}catch{b.textContent="Press Ctrl+C on the number"}};
+ dlg.showModal();dlg.querySelector(".dgi").scrollTop=0}
+$("t-list").addEventListener("click",e=>{const b=e.target.closest("button.tk");if(b)openTicket(b.dataset.id)});
+dlg.addEventListener("click",e=>{if(e.target==dlg)dlg.close()});
+$("t-more").addEventListener("click",()=>{tf.shown+=25;renderList()});
+
+/* ---------- Routing ---------- */
+const V={metrics:$("metrics-page"),tickets:$("tickets-page")},home=$("top");
+function view(v){if(dlg.open)dlg.close();home.hidden=v!="home";for(const k in V)V[k].hidden=k!=v;
+ document.querySelectorAll("header nav a").forEach(a=>a.getAttribute("href")=="#"+v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"))}
+window.goHome=()=>{if(home.hidden){history.replaceState(null,"","#preview");view("home")}};
+function route(){const h=location.hash.slice(1),v=Object.hasOwn(V,h)?h:"home",was=home.hidden;view(v);
+ if(v=="home"){const el=h&&document.getElementById(h);if(el&&was)el.scrollIntoView();else if(was)scrollTo(0,0)}
+ else{scrollTo(0,0);v=="metrics"?loadMetrics():loadTickets()}}
+const mb=$("menu"),nv=$("nav"),mclose=()=>{nv.classList.remove("open");mb.setAttribute("aria-expanded","false")};
+mb.onclick=()=>mb.setAttribute("aria-expanded",nv.classList.toggle("open"));
+nv.addEventListener("click",e=>{if(e.target.closest("a"))mclose()});
+document.addEventListener("click",e=>{if(!e.target.closest("header"))mclose()});
+addEventListener("keydown",e=>{if(e.key=="Escape")mclose()});addEventListener("hashchange",mclose);
+matchMedia("(min-width:981px)").addEventListener("change",mclose);
+addEventListener("hashchange",route);route();
+})();
+</script>
+</body></html>

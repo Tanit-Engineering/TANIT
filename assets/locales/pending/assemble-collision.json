@@ -1,0 +1,56 @@
+{
+  "en": {
+    "ui.assemble_collision": "Collision",
+    "ui.assemble_collision_blocked": "Blocked by {name}",
+    "ui.assemble_collision_clear": "Clear",
+    "ui.assemble_collision_enabled": "Collision Detection"
+  },
+  "en-GB": {
+    "ui.assemble_collision": "Collision",
+    "ui.assemble_collision_blocked": "Blocked by {name}",
+    "ui.assemble_collision_clear": "Clear",
+    "ui.assemble_collision_enabled": "Collision Detection"
+  },
+  "ar": {
+    "ui.assemble_collision": "التصادم",
+    "ui.assemble_collision_blocked": "محظور بواسطة {name}",
+    "ui.assemble_collision_clear": "خالٍ",
+    "ui.assemble_collision_enabled": "كشف التصادم"
+  },
+  "de": {
+    "ui.assemble_collision": "Kollision",
+    "ui.assemble_collision_blocked": "Blockiert durch {name}",
+    "ui.assemble_collision_clear": "Frei",
+    "ui.assemble_collision_enabled": "Kollisionserkennung"
+  },
+  "he": {
+    "ui.assemble_collision": "התנגשות",
+    "ui.assemble_collision_blocked": "חסום על ידי {name}",
+    "ui.assemble_collision_clear": "ללא התנגשות",
+    "ui.assemble_collision_enabled": "זיהוי התנגשויות"
+  },
+  "ja": {
+    "ui.assemble_collision": "衝突",
+    "ui.assemble_collision_blocked": "{name} によってブロック",
+    "ui.assemble_collision_clear": "クリア",
+    "ui.assemble_collision_enabled": "衝突検出"
+  },
+  "ko": {
+    "ui.assemble_collision": "충돌",
+    "ui.assemble_collision_blocked": "{name}에 의해 차단됨",
+    "ui.assemble_collision_clear": "명확함",
+    "ui.assemble_collision_enabled": "충돌 감지"
+  },
+  "vi": {
+    "ui.assemble_collision": "Va chạm",
+    "ui.assemble_collision_blocked": "Bị chặn bởi {name}",
+    "ui.assemble_collision_clear": "Không va chạm",
+    "ui.assemble_collision_enabled": "Phát hiện va chạm"
+  },
+  "zh": {
+    "ui.assemble_collision": "碰撞",
+    "ui.assemble_collision_blocked": "被 {name} 阻挡",
+    "ui.assemble_collision_clear": "无碰撞",
+    "ui.assemble_collision_enabled": "碰撞检测"
+  }
+}

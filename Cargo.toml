@@ -1,0 +1,541 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "crates/kernel/services", "apps/*", "xtask"]
+# Third-party code kept with local fixes (vendor/), and the vendored TanitCore kernel (tanitcore/);
+# neither is linted as ours. See CONTRIBUTING.md, "How the code is laid out".
+exclude = ["tanitcore", "vendor", "crates/gridcraft-ui-egui"]
+
+[workspace.package]
+version = "1.5.0-alpha"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.95"
+authors = ["TANIT contributors"]
+repository = "https://github.com/Tanit-Engineering/TANIT"
+
+[workspace.dependencies]
+
+epaint_default_fonts = "0.37"
+
+
+egui_extras = "0.37"
+egui_kittest = "0.37"
+
+# craft-libs workspace dependencies
+craft-update = { git = "https://github.com/storytold/craft-libs", rev = "842aedc3b7fdd1500d095ba4fd62a7b60e8b04da" }
+craft-pdf = { git = "https://github.com/storytold/craft-libs", rev = "842aedc3b7fdd1500d095ba4fd62a7b60e8b04da" }
+craft-stream-codecs = { git = "https://github.com/storytold/craft-libs", rev = "842aedc3b7fdd1500d095ba4fd62a7b60e8b04da" }
+craft-cfb = { git = "https://github.com/storytold/craft-libs", rev = "842aedc3b7fdd1500d095ba4fd62a7b60e8b04da" }
+craft-offcrypto = { git = "https://github.com/storytold/craft-libs", rev = "842aedc3b7fdd1500d095ba4fd62a7b60e8b04da" }
+craft-ods = { git = "https://github.com/storytold/craft-libs", rev = "842aedc3b7fdd1500d095ba4fd62a7b60e8b04da" }
+craft-opc = { git = "https://github.com/storytold/craft-libs", rev = "842aedc3b7fdd1500d095ba4fd62a7b60e8b04da" }
+craft-csv = { git = "https://github.com/storytold/craft-libs", rev = "842aedc3b7fdd1500d095ba4fd62a7b60e8b04da" }
+craft-math = { git = "https://github.com/storytold/craft-libs", rev = "842aedc3b7fdd1500d095ba4fd62a7b60e8b04da" }
+craft-gridcraft-format = { git = "https://github.com/storytold/craft-libs", rev = "842aedc3b7fdd1500d095ba4fd62a7b60e8b04da" }
+craft-xlsx = { git = "https://github.com/storytold/craft-libs", rev = "842aedc3b7fdd1500d095ba4fd62a7b60e8b04da" }
+craft-xml = { git = "https://github.com/storytold/craft-libs", rev = "842aedc3b7fdd1500d095ba4fd62a7b60e8b04da" }
+craft-xls = { git = "https://github.com/storytold/craft-libs", rev = "842aedc3b7fdd1500d095ba4fd62a7b60e8b04da" }
+craft-drawingml = { git = "https://github.com/storytold/craft-libs", rev = "842aedc3b7fdd1500d095ba4fd62a7b60e8b04da" }
+craft-mcp-server = { git = "https://github.com/storytold/craft-libs", rev = "842aedc3b7fdd1500d095ba4fd62a7b60e8b04da" }
+craft-control = { git = "https://github.com/storytold/craft-libs", rev = "842aedc3b7fdd1500d095ba4fd62a7b60e8b04da" }
+craft-automation = { git = "https://github.com/storytold/craft-libs", rev = "842aedc3b7fdd1500d095ba4fd62a7b60e8b04da" }
+craft-ui = { git = "https://github.com/storytold/craft-libs", rev = "842aedc3b7fdd1500d095ba4fd62a7b60e8b04da" }
+craft-behavior = { git = "https://github.com/storytold/craft-libs", rev = "842aedc3b7fdd1500d095ba4fd62a7b60e8b04da" }
+craft-host = { git = "https://github.com/storytold/craft-libs", rev = "842aedc3b7fdd1500d095ba4fd62a7b60e8b04da" }
+craft-keymap = { git = "https://github.com/storytold/craft-libs", rev = "842aedc3b7fdd1500d095ba4fd62a7b60e8b04da" }
+craft-print = { git = "https://github.com/storytold/craft-libs", rev = "842aedc3b7fdd1500d095ba4fd62a7b60e8b04da" }
+craft-theme = { git = "https://github.com/storytold/craft-libs", rev = "842aedc3b7fdd1500d095ba4fd62a7b60e8b04da" }
+craft-window = { git = "https://github.com/storytold/craft-libs", rev = "842aedc3b7fdd1500d095ba4fd62a7b60e8b04da" }
+
+# GridCraft workspace dependencies
+gridcraft-calc = { path = "crates/gridcraft-calc" }
+gridcraft-chart = { path = "crates/gridcraft-chart" }
+gridcraft-core = { path = "crates/gridcraft-core" }
+gridcraft-dax = { path = "crates/gridcraft-dax" }
+gridcraft-engine = { path = "crates/gridcraft-engine" }
+gridcraft-formula = { path = "crates/gridcraft-formula" }
+gridcraft-functions = { path = "crates/gridcraft-functions" }
+gridcraft-math = { path = "crates/gridcraft-math" }
+gridcraft-mcp = { path = "crates/gridcraft-mcp" }
+gridcraft-model = { path = "crates/gridcraft-model" }
+gridcraft-numfmt = { path = "crates/gridcraft-numfmt" }
+gridcraft-pdf = { path = "crates/gridcraft-pdf" }
+gridcraft-sandbox = { path = "crates/gridcraft-sandbox" }
+gridcraft-ui-egui = { path = "crates/gridcraft-ui-egui" }
+gridcraft-xlsx = { path = "crates/gridcraft-xlsx" }
+chrono = "0.4"
+regex = "1"
+sha1 = "0.10"
+arboard = "3.3"
+sys-locale = "0.3"
+skrifa = "0.20"
+ratex-parser = "0.1"
+ratex-layout = "0.1"
+ratex-types = "0.1"
+ratex-font = "0.1"
+
+robust = "1.2"
+# internal
+craft-plugin = { path = "crates/craft-plugin" }
+craft-plugin-wasm = { path = "crates/craft-plugin-wasm" }
+# the one embedded script runtime: Rhai in a sandbox (docs/design/scripting.md)
+craft-script = { path = "crates/script" }
+tanit-geom = { path = "crates/geom" }
+tanit-math = { path = "crates/math" }
+tanit-smlib = { path = "crates/smlib" }
+tanit-profile = { path = "crates/profile" }
+tanit-feature-sheet-metal = { path = "crates/feature-sheet-metal", default-features = false }
+tanit-feature-drawing = { path = "crates/feature-drawing" }
+tanit-feature-holes = { path = "crates/feature-holes", default-features = false }
+tanit-feature-frames = { path = "crates/feature-frames", default-features = false }
+tanit-feature-route = { path = "crates/feature-route" }
+tanit-feature-cell-grid = { path = "crates/feature-cell-grid", default-features = false }
+# Without its default `mesh-convert` (Convert Mesh's Standard method, which still needs
+# solidcore): tanit-doc's `mesh-convert` turns it on, and the app roots turn that on.
+tanit-feature-mesh-fit = { path = "crates/feature-mesh-fit", default-features = false, features = ["parallel"] }
+tanit-feature-fabrication = { path = "crates/feature-fabrication", default-features = false }
+tanit-feature-shaft-spline = { path = "crates/feature-shaft-spline", default-features = false }
+tanit-feature-weld = { path = "crates/feature-weld", default-features = false }
+tanit-feature-plastic = { path = "crates/feature-plastic", default-features = false }
+tanit-feature-cam = { path = "crates/feature-cam" }
+tanit-feature-forms = { path = "crates/feature-forms" }
+tanit-feature-contact = { path = "crates/feature-contact", default-features = false }
+tanit-sketch = { path = "crates/sketch", default-features = false }
+# The kernel router, and each crate that calls the kernel (the feature-*, sketch, io, exchange,
+# cadmpeg, doc, engine and mcp lines here), without their default `solidcore` feature: each app root
+# turns solidcore on in its own defaults, so the roots' `--no-default-features --features
+# kernel-stub` build has no solidcore crate in it (`cargo xtask kernel-stub`, docs/design/
+# kernel-layer.md §3). A crate's own build and tests take its defaults, solidcore included.
+tanit-kernel = { path = "crates/kernel", default-features = false }
+# solidcore's adapter behind the router (docs/design/kernel-layer.md §1, §12 step 10): only crates/kernel names it
+tanit-kernel-solidcore = { path = "crates/kernel-solidcore" }
+tanit-kernel-services = { path = "crates/kernel/services" }
+# The kernel interface: the trait a kernel's adapter implements (docs/design/kernel-layer.md)
+tanit-kernel-api = { path = "crates/kernel-api" }
+# A kernel of its own built against the kernel interface alone (tests of the seam)
+tanit-kernel-probe = { path = "crates/kernel-probe" }
+tanit-render = { path = "crates/render" }
+tanit-dynamics = { path = "crates/dynamics" }
+tanit-gpu = { path = "crates/gpu" }
+# Without its default `mesh-convert`: only the app roots (and tests) turn it on, so the kernel stub
+# build (`cargo xtask kernel-stub`) can leave it out.
+tanit-doc = { path = "crates/doc", default-features = false }
+# Versioned file formats: the format tag, the version registry and its upgrade, a newer file told
+tanit-format = { path = "crates/format" }
+tanit-io = { path = "crates/io", default-features = false }
+# FreeCAD, Rhino, OpenUSD and IGES read through cadmpeg (RFC 0021)
+# Without its default `cadir` (exact shapes through tanitcore-cadir): tanit-io's `cadir` turns
+# it on, and the app roots turn that on, so the kernel stub build can leave it out.
+tanit-cadmpeg = { path = "crates/cadmpeg", default-features = false }
+tanit-exchange = { path = "crates/exchange", default-features = false }
+# A saved design's picture and summary for file browsers, without the kernel (apps/tanit-quicklook)
+tanit-design-preview = { path = "crates/design-preview" }
+# A PNG or JPEG file's header and EXIF orientation, read the same way by doc and render (#19106)
+tanit-image-orientation = { path = "crates/image-orientation" }
+tanit-icon-svg = { path = "crates/icon-svg" }
+tanit-engine = { path = "crates/engine", default-features = false, features = ["plugins"] }
+tanit-engine-app = { path = "crates/engine-app", default-features = false }
+tanit-engine-cam = { path = "crates/engine-cam", default-features = false }
+# Without its default features, so an app built with `--no-default-features` leaves out what
+# they bring (usage statistics); each app turns them on in its own defaults.
+tanit-ui-egui = { path = "crates/ui-egui", default-features = false }
+tanit-ui-intent = { path = "crates/ui-intent" }
+tanit-ui-kit = { path = "crates/ui-kit" }
+# The app-neutral panel placement core: panels by id, dock, floating and window placement, saved layout values
+tanit-panel-layout = { path = "crates/panel-layout" }
+tanit-look = { path = "crates/look" }
+tanit-ui-registry = { path = "crates/ui-registry" }
+tanit-color = { path = "crates/color" }
+tanit-display-units = { path = "crates/display-units" }
+tanit-ui-text = { path = "crates/ui-text" }
+tanit-ui-text-macros = { path = "crates/ui-text-macros" }
+tanit-theme = { path = "crates/theme" }
+tanit-viewport = { path = "crates/viewport" }
+tanit-views = { path = "crates/views" }
+tanit-viewport-egui = { path = "crates/viewport-egui" }
+tanit-viewport-gpu = { path = "crates/viewport-gpu" }
+tanit-window-gpu = { path = "crates/window-gpu" }
+tanit-space-mouse = { path = "crates/space-mouse" }
+tanit-mcp = { path = "crates/mcp", default-features = false }
+tanit-mcp-server = { path = "crates/mcp-server" }
+tanit-control = { path = "crates/control" }
+tanit-control-egui = { path = "crates/control-egui" }
+tanit-derive = { path = "crates/derive" }
+tanit-3dx-client = { path = "crates/threedx-client" }
+tanit-bookmarks = { path = "crates/bookmarks" }
+# The Rust port of NVIDIA's SMLib (Apache-2.0), the B-rep kernel behind crates/smlib. Vendored with
+# `git subtree` at tanitcore: that tree is the source of truth.
+tanitcore = { path = "tanitcore/crates/tanitcore" }
+# The kernel crates behind the facade (tanitcore/layers.toml); only tanitcore names them.
+tanitcore-kernel = { path = "tanitcore/crates/tanitcore-kernel" }
+# Plain CAD values no kernel owns (points, planes, profiles): kernel-neutral, kept in the tanitcore
+# subtree so its mirror builds on its own (docs/design/kernel-layer.md §3, "The neutral crate").
+cad-values = { path = "tanitcore/crates/cad-values" }
+tanitcore-weld-values = { path = "tanitcore/crates/tanitcore-weld-values" }
+cad-refusals = { path = "tanitcore/crates/cad-refusals" }
+# A failure's plain data (its kinds, code and class), the same for every kernel (RFC 0024 §14.2): neutral, no kernel.
+tanitcore-failure = { path = "tanitcore/crates/tanitcore-failure" }
+cad-mesh = { path = "tanitcore/crates/cad-mesh" }
+# The placement maths kernels and the app share (docs/design/kernel-layer.md §3): neutral, no kernel.
+cad-geom = { path = "tanitcore/crates/cad-geom" }
+# The B-spline basis kernels and the app share (docs/design/kernel-layer.md §3): neutral, no kernel.
+tanitcore-nurbs = { path = "tanitcore/crates/tanitcore-nurbs" }
+# Geometry as data (tanitcore's layers §1, "Record"): the B-rep record, its structural validation
+# and the native body file. Vendored with tanitcore, in the same subtree.
+tanitcore-record = { path = "tanitcore/crates/tanitcore-record" }
+# The modelling layer (tanitcore's layers §1, "Ops"): the record-level calls TANIT makes into the
+# kernel, converting through tanitcore-convert.
+tanitcore-ops = { path = "tanitcore/crates/tanitcore-ops" }
+# Records to kernel bodies and back (tanitcore's layers §1, "Convert"): stage A, the feature crates' converters name it.
+tanitcore-convert = { path = "tanitcore/crates/tanitcore-convert" }
+# STEP import and export (vendored with tanitcore): the Part 21 parser is tanitcore-record's.
+tanitcore-step = { path = "tanitcore/crates/tanitcore-step" }
+# CADIR (cadmpeg's neutral CAD model) read into B-rep records, as the STEP reader assembles them.
+tanitcore-cadir = { path = "tanitcore/crates/tanitcore-cadir" }
+# Geometry made drawable (tanitcore's layers §3): the one mesher, TANIT's, moved into the
+# subtree (RFC 0003, item 1.1), with the display mesh and its levels of detail, the types
+# TANIT's meshes are. Vendored with tanitcore, in the same subtree.
+tanitcore-tess = { path = "tanitcore/crates/tanitcore-tess" }
+# Threads that a call waits for, shared out the one way (std threads, the browser's worker pool, or none).
+tanitcore-par = { path = "tanitcore/crates/tanitcore-par" }
+# test tooling: a dev-dependency only (xtask/src/layers.rs)
+tanit-testkit = { path = "crates/testkit" }
+
+# foundation
+thiserror = "2"
+unicode-general-category = "1"
+serde = { version = "1", features = ["derive", "rc"] }
+# derive macros (crates/derive); already in the tree through serde_derive
+proc-macro2 = "1"
+quote = "1"
+syn = { version = "2", features = ["full"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+# command parameter and result schemas
+schemars = "1.2"
+serde_path_to_error = "0.1"
+log = "0.4"
+sha2 = "0.10"
+# A container part's CRC-32, to check a part copied on save holds what it is saved for; already in
+# the tree through zip.
+crc32fast = "1.5"
+# Provenance: the CBOR manifest encoding (RFC 8949), COSE_Sign1 records (RFC 9052) and Ed25519
+# (RFC 8032). All pure Rust and permissive (Apache-2.0; BSD-3-Clause), so the browser build and
+# `cargo xtask licences --check` keep working.
+ciborium = { version = "0.2", default-features = false, features = ["std"] }
+serde_bytes = "0.11"
+coset = "0.4"
+ed25519-dalek = { version = "2.1", default-features = false, features = ["std", "zeroize"] }
+# OpenPGP detached-signature verification (MIT OR Apache-2.0; pure Rust, builds for wasm with
+# its `wasm` feature). GnuPG signs for a key on a smartcard; no key material is copied out.
+pgp = { version = "=0.21.1", default-features = false, features = ["wasm"] }
+moxcms = { version = "0.8.1", default-features = false, features = ["extended_range"] }
+semver = "1"
+# Plugin help links are parsed, never hand-split (MIT OR Apache-2.0; already in the lock file).
+url = "2.5"
+
+# constrained Delaunay + Ruppert refinement for trimmed faces (MIT OR Apache-2.0).
+spade = { version = "2.15", default-features = false, features = ["std"] }
+rayon = "1.12"
+# Native render-memory admission; RAM-only queries through a safe MIT-licensed API.
+sysinfo = { version = "0.40.1", default-features = false, features = ["system"] }
+
+# packages (3MF)
+zip = { version = "9", default-features = false, features = ["deflate"] }
+# Blender documents use gzip or Zstandard framing. Both pure-Rust decoders are
+# already transitive dependencies; flate2 (listed with the sheet PDFs below) is
+# MIT/Apache-2.0, ruzstd MIT.
+ruzstd = "0.9"
+quick-xml = "0.41"
+# STEP text in a legacy encoding (GBK, Shift_JIS, …) instead of Part 21 escapes (#2344): detect
+# and decode it. Both MIT OR Apache-2.0 (encoding_rs adds BSD-3-Clause data); encoding_rs is
+# already in the tree through cadmpeg-codec-step.
+chardetng = "0.1"
+encoding_rs = "0.8"
+# glTF 2.0 import (MIT OR Apache-2.0): the document model and GLB container only; buffers are
+# read by crates/io itself, so no image decoding or file access comes with it.
+gltf = { version = "1.4", default-features = false, features = ["names"] }
+# build script & TypeScript code mode dependencies
+rquickjs = { version = "=0.15.0", default-features = false, features = ["std"] }
+oxc_allocator = "=0.161.0"
+oxc_ast = "=0.161.0"
+oxc_ast_visit = "=0.161.0"
+oxc_parser = "=0.161.0"
+oxc_span = "=0.161.0"
+oxc_syntax = "=0.161.0"
+# The computer's name in a design's "open elsewhere" lock file (MIT OR Apache-2.0; already in the
+# tree through x11rb).
+gethostname = "1"
+
+# fonts (sketch text outlines; MIT OR Apache-2.0, pure Rust)
+ttf-parser = { version = "0.25", default-features = false, features = ["std", "variable-fonts"] }
+
+# The installed fonts, for a character no bundled face has (#20005; MIT, pure Rust). Without
+# fontconfig, its other dependencies are already in the tree.
+fontdb = { version = "0.24", default-features = false, features = ["std", "fs", "memmap"] }
+
+# Ends a process group with the system call (MIT; already in the tree through zip).
+nix = { version = "0.31", default-features = false, features = ["signal", "user"] }
+
+# images
+image = { version = "0.25", default-features = false, features = ["png", "hdr"] }
+png = "0.18.1"
+# LZW for GIF animations (MIT OR Apache-2.0, pure Rust; already in the tree through image's tiff).
+weezl = "0.1.12"
+# sheet PDFs (MIT OR Apache-2.0, pure Rust; brings ryu, Apache-2.0 OR BSL-1.0)
+pdf-writer = "0.15"
+# deflate for PDF content streams (MIT OR Apache-2.0; already in the tree through zip)
+flate2 = "1.1"
+# rasterises the UI icon SVGs (BSD-3-Clause, pure Rust, builds for wasm)
+tiny-skia = { version = "0.12", default-features = false, features = ["std", "simd"] }
+# rasterises an SVG given as a canvas or decal image (MIT OR Apache-2.0, pure Rust, builds for
+# wasm); no default features: no text, system fonts, raster images or SVGZ, so it reads no file but the SVG
+resvg = { version = "0.50", default-features = false }
+# build scripts: reads the icon palette (MIT OR Apache-2.0)
+toml = "1"
+# the one embedded script language, used only by crates/script (docs/design/scripting.md; MIT OR
+# Apache-2.0, pure Rust, builds for wasm). No clock (it panics on wasm) and no custom syntax.
+# Modules stay on for command namespaces (the engine installs no module resolver and disables
+# `import`), closures for `list.filter(|x| ...)`. Never `unchecked`: the limits need it off.
+rhai = { version = "1.27", default-features = false, features = ["std", "sync", "no_time", "no_custom_syntax"] }
+
+# ui
+# default_fonts: the built-in Hack is the UI's symbol fallback (#2955); 0.37 no longer turns it on.
+egui = { version = "0.37", features = ["default_fonts", "lock_nesting_report"] }
+eframe = { version = "0.37", default-features = false, features = ["persistence"] }
+# Instant/SystemTime that also work in the browser (std panics on wasm32-unknown-unknown).
+web-time = "1"
+egui-wgpu = "0.37"
+# the wgpu egui-wgpu uses, for compute (crates/gpu); backends come from the apps' features
+wgpu = { version = "30", default-features = false, features = ["std", "wgsl"] }
+naga = { version = "30", default-features = false }
+pollster = "0.4"
+rfd = "0.17"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+dbg_macro = "warn"
+todo = "warn"
+too_many_arguments = "allow"
+type_complexity = "allow"
+# `!(x > tol)` is our idiom for "not a usable number" (NaN-safe).
+neg_cmp_op_on_partial_ord = "allow"
+# `eprintln!` and `eprint!` panic when stderr is a pipe whose reader has closed, which an agent
+# running `tanit mcp` (and the app that one starts) can leave behind (#10111). Write through
+# `tanit_geom::note!` (`tanit_engine::note!`), which ignores a failed write. Tests are
+# exempt (clippy.toml `allow-print-in-tests`); examples and build scripts allow it at the top.
+print_stderr = "deny"
+
+# Dev builds keep line tables only, so backtraces still name file:line. Full debug info made the
+# app binary 4.9 GB and every relink slow. For a debugger, override it:
+# `CARGO_PROFILE_DEV_DEBUG=2`.
+[profile.dev.package."*"]
+opt-level = 2
+debug = false
+
+# cavalier_contours checks its own boolean's intermediate slices with debug assertions, and
+# hostile Gerber input trips one (io's `gerber::tests::hostile_input_never_panics`). CI's `ci`
+# profile and the release builds have no debug assertions, so the dev build leaves them out of
+# this crate too.
+[profile.dev.package.cavalier_contours]
+debug-assertions = false
+
+# cadmpeg (FreeCAD, Rhino and OpenUSD import; STEP and IGES export) at opt-level 1 in dev builds:
+# 332 CPU-s to compile instead of 517 at opt-level 2, and decoding the FreeCAD and Rhino fixtures
+# takes the same time (104 ms at 2, 101 ms at 1; opt-level 0 took 745 ms). At opt-level 1 the
+# registry reuses the codecs' generic code instead of compiling its own copy (80 s to 4 s).
+# Dev builds only: the `ci` profile keeps opt-level 2 below.
+[profile.dev.package.cadmpeg-ir]
+opt-level = 1
+[profile.dev.package.cadmpeg-registry]
+opt-level = 1
+[profile.dev.package.cadmpeg-codec-freecad]
+opt-level = 1
+[profile.dev.package.cadmpeg-codec-iges]
+opt-level = 1
+[profile.dev.package.cadmpeg-codec-rhino]
+opt-level = 1
+[profile.dev.package.cadmpeg-codec-step]
+opt-level = 1
+[profile.dev.package.cadmpeg-codec-usd]
+opt-level = 1
+[profile.dev.package.cadmpeg-measure]
+opt-level = 1
+
+[profile.dev]
+opt-level = 1
+debug = "line-tables-only"
+
+# Tests and lints (`cargo xtask ci`, GitHub CI): quick to build, quick enough to run. Light
+# optimisation, line tables only (file:line in backtraces), no LTO, no debug assertions.
+[profile.ci]
+inherits = "dev"
+opt-level = 1
+debug = "line-tables-only"
+debug-assertions = false
+overflow-checks = true
+incremental = false
+
+[profile.ci.package."*"]
+opt-level = 2
+# No line tables for dependencies: they were over a third of the test archive every CI shard
+# downloads. Our own crates keep theirs, so a backtrace still names file:line in them.
+debug = false
+
+# The `ci` profile inherits dev's per-crate settings; CI keeps cadmpeg at opt-level 2, as before.
+[profile.ci.package.cadmpeg-ir]
+opt-level = 2
+[profile.ci.package.cadmpeg-registry]
+opt-level = 2
+[profile.ci.package.cadmpeg-codec-freecad]
+opt-level = 2
+[profile.ci.package.cadmpeg-codec-iges]
+opt-level = 2
+[profile.ci.package.cadmpeg-codec-rhino]
+opt-level = 2
+[profile.ci.package.cadmpeg-codec-step]
+opt-level = 2
+[profile.ci.package.cadmpeg-codec-usd]
+opt-level = 2
+[profile.ci.package.cadmpeg-measure]
+opt-level = 2
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 16
+# Line tables only: crash reports name file:line in their backtraces (no runtime cost; a larger
+# binary). See docs/crash-reports.md.
+debug = "line-tables-only"
+
+# Local performance work: release without its thin LTO, incremental. A rebuild after an edit
+# drops from 1.5-2 minutes to 3-10 seconds (the thin LTO link of the app was most of it), for
+# about 4-7% more CPU time when running. Measure with it while iterating, and take the final numbers with
+# --release. See docs/perf.md.
+[profile.profiling]
+inherits = "release"
+lto = false
+incremental = true
+
+# The browser build's release profile (apps/tanit-web/index.html picks it): every visit
+# downloads the wasm, so most crates are built for size. The crates below do the geometry, solve
+# sketches and draw the view and the interface, so they stay built for speed. Native builds use
+# `release`.
+[profile.web-release]
+inherits = "release"
+opt-level = "s"
+# No line tables: wasm-bindgen and wasm-opt drop them, so the shipped files never had them, and
+# the web build installs no crash hook that would read them. Without them the wasm the linker
+# writes is 304 MB instead of 1.08 GB, and the link needs about 5 GB less memory.
+debug = false
+
+[profile.web-release.package.tanitcore]
+opt-level = 3
+[profile.web-release.package.tanitcore-kernel]
+opt-level = 3
+[profile.web-release.package.tanitcore-sweep]
+opt-level = 3
+[profile.web-release.package.tanitcore-blend]
+opt-level = 3
+[profile.web-release.package.tanitcore-offset]
+opt-level = 3
+[profile.web-release.package.tanitcore-deform]
+opt-level = 3
+[profile.web-release.package.tanitcore-forms]
+opt-level = 3
+[profile.web-release.package.tanitcore-faceted]
+opt-level = 3
+[profile.web-release.package.tanitcore-hlr]
+opt-level = 3
+[profile.web-release.package.tanitcore-develop]
+opt-level = 3
+[profile.web-release.package.tanitcore-threads]
+opt-level = 3
+[profile.web-release.package.tanitcore-local]
+opt-level = 3
+[profile.web-release.package.tanitcore-meshfit]
+opt-level = 3
+[profile.web-release.package.tanitcore-cadir]
+opt-level = 3
+[profile.web-release.package.tanitcore-convert]
+opt-level = 3
+[profile.web-release.package.tanitcore-ops]
+opt-level = 3
+[profile.web-release.package.tanitcore-record]
+opt-level = 3
+[profile.web-release.package.tanitcore-step]
+opt-level = 3
+[profile.web-release.package.tanitcore-tess]
+opt-level = 3
+[profile.web-release.package.tanit-kernel]
+opt-level = 3
+[profile.web-release.package.tanit-kernel-solidcore]
+opt-level = 3
+# The feature crates that hold geometry maths.
+[profile.web-release.package.tanit-feature-sheet-metal]
+opt-level = 3
+[profile.web-release.package.tanit-feature-cam]
+opt-level = 3
+[profile.web-release.package.tanit-feature-forms]
+opt-level = 3
+[profile.web-release.package.tanit-feature-cell-grid]
+opt-level = 3
+[profile.web-release.package.tanit-feature-contact]
+opt-level = 3
+[profile.web-release.package.tanit-feature-drawing]
+opt-level = 3
+[profile.web-release.package.tanit-feature-fabrication]
+opt-level = 3
+[profile.web-release.package.tanit-feature-frames]
+opt-level = 3
+[profile.web-release.package.tanit-feature-holes]
+opt-level = 3
+[profile.web-release.package.tanit-feature-plastic]
+opt-level = 3
+[profile.web-release.package.tanit-feature-shaft-spline]
+opt-level = 3
+[profile.web-release.package.tanit-feature-weld]
+opt-level = 3
+[profile.web-release.package.tanit-feature-mesh-fit]
+opt-level = 3
+[profile.web-release.package.tanit-geom]
+opt-level = 3
+[profile.web-release.package.tanit-math]
+opt-level = 3
+[profile.web-release.package.tanit-smlib]
+opt-level = 3
+[profile.web-release.package.tanit-render]
+opt-level = 3
+[profile.web-release.package.tanit-sketch]
+opt-level = 3
+[profile.web-release.package.egui]
+opt-level = 3
+[profile.web-release.package.epaint]
+opt-level = 3
+[profile.web-release.package.emath]
+opt-level = 3
+
+# Vendored crates with TANIT fixes (see vendor/README.md and ATTRIBUTION.md).
+[patch.crates-io]
+# egui 0.37.0, vendored with `git subtree` so TANIT can carry its own changes (vendor/README.md).
+# egui-wgpu keeps OpenGL pipelines, resolve textures and CAD callbacks at the same safe sample count.
+ecolor = { path = "vendor/egui/crates/ecolor" }
+eframe = { path = "vendor/egui/crates/eframe" }
+egui = { path = "vendor/egui/crates/egui" }
+egui-wgpu = { path = "vendor/egui/crates/egui-wgpu" }
+egui-winit = { path = "vendor/egui/crates/egui-winit" }
+egui_glow = { path = "vendor/egui/crates/egui_glow" }
+emath = { path = "vendor/egui/crates/emath" }
+epaint = { path = "vendor/egui/crates/epaint" }
+epaint_default_fonts = { path = "vendor/egui/crates/epaint_default_fonts" }
+
+# Deliver trackpad pinch and rotation gestures on Wayland (zwp_pointer_gestures_v1), which
+# winit 0.30 never binds and eframe 0.37 still requires winit 0.30.
+winit = { path = "vendor/winit" }
+
+# Mutation testing (cargo-mutants, docs/mutation-testing.md): the ci profile with incremental
+# builds, since every mutant rebuilds the crates above the one it changes.
+[profile.mutants]
+inherits = "ci"
+incremental = true

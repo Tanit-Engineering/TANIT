@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- shared-mime-info definitions for TANIT design files -->
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-tanit">
+    <comment>TANIT design</comment>
+    <comment xml:lang="ru">Дизайн TANIT</comment>
+    <icon name="io.tangencylabs.tanit"/>
+    <sub-class-of type="application/json"/>
+    <glob pattern="*.tn" weight="80"/>
+    <glob pattern="*.tanit" weight="70"/>
+    <glob pattern="*.sc" weight="60"/>
+    <glob pattern="*.solidcraft"/>
+  </mime-type>
+  <mime-type type="application/x-solidcraft-part">
+    <comment>TANIT Part</comment>
+    <icon name="io.tangencylabs.tanit.part"/>
+    <sub-class-of type="application/x-tanit"/>
+    <glob pattern="*.scprt"/>
+  </mime-type>
+  <mime-type type="application/x-solidcraft-assembly">
+    <comment>TANIT Assembly</comment>
+    <icon name="io.tangencylabs.tanit.assembly"/>
+    <sub-class-of type="application/x-tanit"/>
+    <glob pattern="*.scasm"/>
+  </mime-type>
+  <mime-type type="application/x-solidcraft-drawing">
+    <comment>TANIT Drawing</comment>
+    <icon name="io.tangencylabs.tanit.drawing"/>
+    <sub-class-of type="application/json"/>
+    <glob pattern="*.scdwg"/>
+  </mime-type>
+  <mime-type type="application/x-solidcraft-drawing-template">
+    <comment>TANIT Drawing Template</comment>
+    <icon name="io.tangencylabs.tanit.drawing-template"/>
+    <sub-class-of type="application/json"/>
+    <glob pattern="*.scdwgt"/>
+  </mime-type>
+</mime-info>

@@ -1,0 +1,204 @@
+# Separate workflow to build macOS Universal release packages only:
+#   - TANIT-<X>-macos-universal.dmg (+ unversioned TANIT-macos-universal.dmg)
+#   - TANIT-<X>-macos-universal.zip (+ unversioned TANIT-macos-universal.zip)
+#   - SHA256SUMS-macos-universal.txt
+name: Release macOS Universal
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. vAlpha1.0); leave blank to derive from Cargo.toml"
+        required: false
+        type: string
+        default: ""
+      dry_run:
+        description: "Dry run (upload artifacts only, do not attach to a GitHub Release)"
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-macos-universal-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    name: Prepare macOS release metadata
+    runs-on: ubuntu-latest
+    outputs:
+      ref: ${{ steps.v.outputs.ref }}
+      tag: ${{ steps.v.outputs.tag }}
+      x: ${{ steps.v.outputs.asset_version }}
+      cargo: ${{ steps.v.outputs.cargo_version }}
+      stable: ${{ steps.v.outputs.stable }}
+      label: ${{ steps.v.outputs.status_label }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Resolve commit and version
+        id: v
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          ref="$GITHUB_SHA"
+          if [ -n "$INPUT_TAG" ]; then
+            if git ls-remote --exit-code --tags origin "refs/tags/$INPUT_TAG" >/dev/null; then
+              ref="refs/tags/$INPUT_TAG"
+              git fetch --depth=1 origin "$ref"
+              git checkout -q FETCH_HEAD
+            elif [ "$DRY_RUN" = "true" ]; then
+              echo "::warning::Tag $INPUT_TAG does not exist yet; building $GITHUB_SHA instead."
+            else
+              echo "::error::Tag $INPUT_TAG does not exist. Create and push it first, or tick dry_run."
+              exit 1
+            fi
+          fi
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+          python3 .github/scripts/release/version.py ${INPUT_TAG:+"$INPUT_TAG"} --skip-cargo-check --github-output "$GITHUB_OUTPUT"
+
+  macos-arm64:
+    needs: prepare
+    name: macOS arm64 (build)
+    runs-on: macos-15
+    timeout-minutes: 180
+    env:
+      TANIT_VERSION: ${{ needs.prepare.outputs.cargo }}
+      VERSION: ${{ needs.prepare.outputs.cargo }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare.outputs.ref }}
+      - run: rustup toolchain install
+      - run: rustup target add aarch64-apple-darwin
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: Build arm64 binaries
+        run: bash packaging/macos/package.sh --build-only aarch64-apple-darwin
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bin-macos-universal-aarch64
+          path: target/aarch64-apple-darwin/release/tanit*
+          if-no-files-found: error
+          overwrite: true
+
+  macos-x86_64:
+    needs: prepare
+    name: macOS x86_64 (build)
+    runs-on: macos-15
+    timeout-minutes: 180
+    env:
+      TANIT_VERSION: ${{ needs.prepare.outputs.cargo }}
+      VERSION: ${{ needs.prepare.outputs.cargo }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare.outputs.ref }}
+      - run: rustup toolchain install
+      - run: rustup target add x86_64-apple-darwin
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: Build x86_64 binaries
+        run: bash packaging/macos/package.sh --build-only x86_64-apple-darwin
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bin-macos-universal-x86_64
+          path: target/x86_64-apple-darwin/release/tanit*
+          if-no-files-found: error
+          overwrite: true
+
+  macos-package:
+    needs: [prepare, macos-arm64, macos-x86_64]
+    name: macOS Universal (.dmg & .zip)
+    runs-on: macos-15
+    timeout-minutes: 180
+    env:
+      TANIT_VERSION: ${{ needs.prepare.outputs.cargo }}
+      VERSION: ${{ needs.prepare.outputs.cargo }}
+      X: ${{ needs.prepare.outputs.x }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare.outputs.ref }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: bin-macos-universal-aarch64
+          path: target/aarch64-apple-darwin/release
+      - uses: actions/download-artifact@v4
+        with:
+          name: bin-macos-universal-x86_64
+          path: target/x86_64-apple-darwin/release
+      - name: Setup macOS signing
+        env:
+          APPLE_CERTIFICATE_P12: ${{ secrets.APPLE_CERTIFICATE_P12 }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_API_KEY_P8: ${{ secrets.APPLE_API_KEY_P8 }}
+          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+        run: bash packaging/macos/signing.sh --setup
+      - name: Package universal .dmg and .zip
+        run: bash packaging/macos/package.sh --arch universal --skip-build
+      - name: Clean up macOS signing
+        if: always()
+        run: bash packaging/macos/signing.sh --cleanup
+      - name: Collect release assets and checksums
+        run: |
+          mkdir -p out
+          cp "dist/release/tanit-$VERSION-macos-universal.dmg" "out/TANIT-$X-macos-universal.dmg"
+          cp "dist/release/tanit-$VERSION-macos-universal.dmg" "out/TANIT-macos-universal.dmg"
+          cp "dist/release/tanit-$VERSION-macos-universal.zip" "out/TANIT-$X-macos-universal.zip"
+          cp "dist/release/tanit-$VERSION-macos-universal.zip" "out/TANIT-macos-universal.zip"
+          (cd out && shasum -a 256 TANIT-*.dmg TANIT-*.zip > SHA256SUMS-macos-universal.txt)
+          ls -lh out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tanit-macos-universal
+          path: out/*
+          if-no-files-found: error
+          overwrite: true
+
+  publish:
+    name: Upload to draft GitHub Release
+    needs: [prepare, macos-package]
+    if: inputs.dry_run != true
+    runs-on: ubuntu-latest
+    environment:
+      name: release
+      url: ${{ steps.rel.outputs.url }}
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ needs.prepare.outputs.tag }}
+      X: ${{ needs.prepare.outputs.x }}
+      STABLE: ${{ needs.prepare.outputs.stable }}
+      LABEL: ${{ needs.prepare.outputs.label }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare.outputs.ref }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: tanit-macos-universal
+          path: out
+      - name: Create or reuse draft release
+        run: |
+          state=$(gh release view "$TAG" --json isDraft -q .isDraft 2>/dev/null || echo "missing")
+          case "$state" in
+            missing)
+              gh release create "$TAG" --draft --verify-tag --generate-notes --title "TANIT $X ($LABEL)"
+              ;;
+            true)
+              echo "Reusing existing draft release for $TAG"
+              ;;
+            *)
+              echo "::error::Release $TAG is already published!"
+              exit 1
+              ;;
+          esac
+      - name: Upload macOS Universal assets
+        id: rel
+        run: |
+          gh release upload "$TAG" out/* --clobber
+          echo "url=https://github.com/$GITHUB_REPOSITORY/releases/tag/$TAG" >> "$GITHUB_OUTPUT"

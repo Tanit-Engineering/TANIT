@@ -1,0 +1,16 @@
+[package]
+name = "tanitcore-hlr"
+description = "solidcore's exact orthographic hidden lines for placed B-rep bodies"
+edition.workspace = true
+license.workspace = true
+# The kernel's crates are released together under one version.
+version = "1.0.1"
+rust-version.workspace = true
+
+[dependencies]
+tanitcore-kernel = { version = "1.0.1", path = "../tanitcore-kernel" }
+serde = { version = "1", features = ["derive"] }
+thiserror.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,124 @@
+# The workspace's crate layers (docs/layers.md §3), checked by `cargo xtask layers`.
+#
+# [layers]: every workspace crate and its layer. A crate's normal and build dependencies on
+# workspace crates go to a strictly lower layer; its dev-dependencies to a lower layer or its own.
+# 0-14 are the kernel; `tanitcore-kernel` holds what is not cut out of it yet.
+#
+# [facade]: `crate` is the kernel's one public crate. The crates in `behind` are the kernel's
+# own: only the facade and other crates in `behind` may depend on them. The open maths crates stay
+# out of `behind`: tanitcore-numerics and tanitcore-nurbs, tanitcore-geom when it is cut, and
+# cad-geom until it folds into it, and tanitcore-par (threads a call waits for). Any crate may name those, TANIT's app crates
+# included (docs/layers.md). TANIT's kernel adapter (crates/kernel-solidcore, crates/smlib) may
+# also name the crates in `behind`; TANIT's `cargo xtask layers` checks that side.
+
+[layers]
+"cad-values" = 0
+"tanitcore-numerics" = 0
+"tanitcore-par" = 0
+"cad-mesh" = 1
+"cad-geom" = 2
+"tanitcore-nurbs" = 4
+"cad-refusals" = 0
+"tanitcore-weld-values" = 0
+"tanitcore-failure" = 0
+"tanitcore-kernel" = 8
+"tanitcore-sweep" = 9
+"tanitcore-deform" = 9
+"tanitcore-faceted" = 9
+"tanitcore-hlr" = 9
+"tanitcore-develop" = 9
+"tanitcore-threads" = 9
+"tanitcore-local" = 9
+"tanitcore-meshfit" = 10
+"tanitcore-blend" = 11
+"tanitcore-offset" = 12
+"tanitcore-forms" = 13
+"solidcore" = 14
+"tanitcore-record" = 15
+"tanitcore-convert" = 16
+"tanitcore-ssi" = 16
+"tanitcore-step-export" = 16
+"tanitcore-ops" = 17
+"tanitcore-tess" = 18
+"tanitcore-step" = 18
+"tanitcore-cadir" = 19
+"goldens" = 19
+"diagnostics" = 19
+"xtask" = 19
+
+[facade]
+crate = "solidcore"
+behind = ["tanitcore-kernel", "tanitcore-sweep", "tanitcore-blend", "tanitcore-offset", "tanitcore-deform", "tanitcore-forms", "tanitcore-hlr", "tanitcore-develop", "tanitcore-threads", "tanitcore-faceted", "tanitcore-local", "tanitcore-meshfit"]
+
+# [planned]: the crates still to be cut out of the uncut crate, and their layers.
+[planned]
+"tanitcore-base" = 2
+"tanitcore-geom" = 3
+"tanitcore-geometry" = 5
+"tanitcore-intersect" = 6
+"tanitcore-brep" = 7
+
+# [uncut]: the crate the planned crates come out of. [modules]: its modules by the crate each
+# will be cut into (the longest prefix wins). A library reference from one planned crate's module
+# to a module of a crate at the same or a higher layer needs a row in scripts/ci/layer-violations.tsv,
+# which may only shrink (`cargo xtask layers --update` rewrites it).
+[uncut]
+crate = "tanitcore-kernel"
+
+[modules]
+"blend::fillet_section::interval" = "tanitcore-numerics"
+"blend::fillet_section::series" = "tanitcore-numerics"
+"error" = "tanitcore-base"
+"kernel" = "tanitcore-base"
+"limits" = "tanitcore-base"
+"profile" = "tanitcore-base"
+"math" = "tanitcore-base"
+"geom::vector2d" = "tanitcore-base"
+"geom::vector3d" = "tanitcore-base"
+"topology::database_io" = "tanitcore-base"
+"topology::ids" = "tanitcore-base"
+"geom" = "tanitcore-geom"
+"geom::tools" = "tanitcore-brep"
+"nurbs" = "tanitcore-nurbs"
+"curve" = "tanitcore-geometry"
+"surface" = "tanitcore-geometry"
+"eval" = "tanitcore-geometry"
+"blend::fillet_section" = "tanitcore-geometry"
+"intersect::surface_intersector" = "tanitcore-intersect"
+"intersect::surface_drop_lib" = "tanitcore-intersect"
+"intersect::surface_drop_curve" = "tanitcore-intersect"
+"intersect::adv_surface_intersector" = "tanitcore-intersect"
+"intersect::surface_tracer" = "tanitcore-intersect"
+"intersect::surface_silhouette" = "tanitcore-intersect"
+"topology" = "tanitcore-brep"
+"query" = "tanitcore-brep"
+"heal" = "tanitcore-brep"
+"mass" = "tanitcore-brep"
+"intersect" = "tanitcore-brep"
+"boolean" = "tanitcore-brep"
+"primitive" = "tanitcore-brep"
+"primitive::api_curves" = "tanitcore-geometry"
+"prism::placement" = "tanitcore-geometry"
+"prism::profile" = "tanitcore-geometry"
+"prism::read" = "tanitcore-geometry"
+"sweep::analytic_revolution" = "tanitcore-brep"
+"sweep::rotational_sweep_geometry" = "tanitcore-brep"
+"sweep::screw_net" = "tanitcore-geometry"
+"sweep::section_blend" = "tanitcore-geometry"
+"sweep::topology_sweep" = "tanitcore-brep"
+"sweep::trans_sweep_geometry" = "tanitcore-brep"
+"blend::blend_corner::event" = "tanitcore-brep"
+"blend::blend_corner::mixed::algebra" = "tanitcore-geometry"
+"blend::blend_corner::on_face" = "tanitcore-geometry"
+"blend::blend_setback" = "tanitcore-geometry"
+"blend::definition_check" = "tanitcore-brep"
+"blend::fillet_exact::class" = "tanitcore-geometry"
+"blend::fillet_exact::rational" = "tanitcore-geometry"
+"blend::fillet_law" = "tanitcore-geometry"
+"blend::hcr" = "tanitcore-brep"
+"offset::construction::bernstein" = "tanitcore-nurbs"
+"offset::construction::sheets" = "tanitcore-geometry"
+"offset::construction::curves" = "tanitcore-geometry"
+"offset::construction::domain" = "tanitcore-geometry"
+"offset::draft::definition" = "tanitcore-geometry"
+"offset::procedural_screw" = "tanitcore-geometry"

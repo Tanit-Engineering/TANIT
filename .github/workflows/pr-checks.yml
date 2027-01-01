@@ -1,0 +1,33 @@
+name: PR checks
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, edited, labeled, unlabeled, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  checks:
+    name: Check pull request
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Run trusted code from the base, including when the PR comes from a fork.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+      - name: Test PR checks
+        run: node --test scripts/pr-checks/pr-checks.test.js
+      - name: Check contribution requirements
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const pc = require('./scripts/pr-checks/pr-checks.js');
+            await pc.checkDuplicate({ github, context, core });
+            await pc.checkDefaults({ github, context, core });
+            await pc.checkPicture({ github, context, core });
+            await pc.checkTestChange({ github, context, core });
+            await pc.checkSlowdown({ github, context, core });

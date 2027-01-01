@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>TANIT Design</title>
+  <path d="M17 4L40 4L52 16L52 55.5Q52 60 47.5 60L16.5 60Q12 60 12 55.5L12 8.5Q12 4 16.5 4Z" fill="#e2e8ef" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M40 4L40 13Q40 16 43 16L52 16Z" fill="#2ea043" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="32" cy="27" r="3.5" fill="#2ea043"/>
+  <polygon points="17,30 20,30 22,33 42,33 44,30 47,30 43,35 21,35" fill="#2ea043"/>
+  <polygon points="32,37 20,53 44,53" fill="#2ea043"/>
+</svg>

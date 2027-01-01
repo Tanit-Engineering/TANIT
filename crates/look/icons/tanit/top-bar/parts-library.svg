@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="cover" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#90c69a"/>
+      <stop offset="0.46" stop-color="#50a55f"/>
+      <stop offset="0.54" stop-color="#378645"/>
+      <stop offset="1" stop-color="#59aa68"/>
+    </linearGradient>
+    <linearGradient id="spine" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#6fa87a"/>
+      <stop offset="0.46" stop-color="#3d874b"/>
+      <stop offset="0.54" stop-color="#276332"/>
+      <stop offset="1" stop-color="#3f894d"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#cdd2d9"/>
+      <stop offset="0.46" stop-color="#b0b9c3"/>
+      <stop offset="0.54" stop-color="#9098a1"/>
+      <stop offset="1" stop-color="#b5bcc6"/>
+    </linearGradient>
+  </defs>
+  <!-- Bottom dark cover edge -->
+  <rect x="8" y="47" width="48" height="13" rx="5" fill="#1a5c26"/>
+  <!-- Silver page block -->
+  <path d="M13 48h43v9H13a4.5 4.5 0 0 1 0-9z" fill="url(#metal)"/>
+  <path d="M13 48h43v1.6H13a2.9 2.9 0 0 0-2.9 2.9v-1A3.5 3.5 0 0 1 13 48z" fill="#e2e6eb"/>
+  <!-- Green front cover -->
+  <rect x="8" y="4" width="48" height="45" rx="5" fill="url(#cover)"/>
+  <!-- Spine strip -->
+  <path d="M13 4h3v45H8V9a5 5 0 0 1 5-5z" fill="url(#spine)"/>
+  <!-- Shadow behind hex nut -->
+  <polygon points="28,16 44,16 52,30 44,44 28,44 20,30" fill="#1a5c26" fill-opacity="0.72"/>
+  <!-- Silver hex nut -->
+  <polygon points="28,12 44,12 52,26 44,40 28,40 20,26" fill="url(#metal)"/>
+  <!-- Nut hole -->
+  <circle cx="36" cy="26" r="7" fill="#1a5c26"/>
+</svg>

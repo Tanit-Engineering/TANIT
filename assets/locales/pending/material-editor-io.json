@@ -1,0 +1,33 @@
+{
+  "en": {
+    "material.editor.expansion_coefficient": "Thermal expansion coefficient",
+    "material.editor.export_json": "Export JSON",
+    "material.editor.export_template_json": "Export Template JSON",
+    "material.editor.exported_note": "Exported {count} material(s) to JSON.",
+    "material.editor.import_json": "Import JSON",
+    "material.editor.imported_note": "Imported {count} material(s) from JSON.",
+    "material.editor.johnson_cook": "Johnson-Cook Crash Parameters",
+    "material.editor.johnson_cook.a": "A - Yield stress (MPa)",
+    "material.editor.johnson_cook.b": "B - Hardening constant (MPa)",
+    "material.editor.johnson_cook.c": "C - Strain rate constant",
+    "material.editor.johnson_cook.m": "m - Thermal softening exponent",
+    "material.editor.johnson_cook.melting_temp": "Melting temperature (K)",
+    "material.editor.johnson_cook.n": "n - Hardening exponent",
+    "material.editor.mechanical_properties": "Mechanical Properties",
+    "material.editor.perm_r": "Relative permeability (μr)",
+    "material.editor.permittivity_r": "Relative permittivity (εr)",
+    "material.editor.poissons_ratio": "Poisson's ratio",
+    "material.editor.reference_temperature": "Reference temperature",
+    "material.editor.restore_default": "Restore to Default",
+    "material.editor.restored_note": "Material properties restored to catalog default values.",
+    "material.editor.shear_modulus": "Shear modulus",
+    "material.editor.sigma_s_m": "Electrical conductivity (S/m)",
+    "material.editor.specific_heat_capacity": "Specific heat capacity",
+    "material.editor.template_exported_note": "Material template JSON exported.",
+    "material.editor.thermal_conductivity": "Thermal conductivity",
+    "material.editor.thermal_properties": "Thermal Properties",
+    "material.editor.ultimate_tensile_strength": "Ultimate tensile strength",
+    "material.editor.yield_strength": "Yield strength",
+    "material.editor.youngs_modulus": "Young's modulus"
+  }
+}

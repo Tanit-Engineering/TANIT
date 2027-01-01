@@ -1,0 +1,22 @@
+[package]
+name = "diagnostics"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+publish = false
+description = "tanitcore-diag: a shaded picture and a tolerance report of one .smb body, for diagnosing a kernel case"
+
+[[bin]]
+name = "tanitcore-diag"
+path = "src/main.rs"
+
+[dependencies]
+tanitcore = { path = "../tanitcore" }
+tanitcore-convert = { path = "../tanitcore-convert" }
+tanitcore-tess = { path = "../tanitcore-tess" }
+# The PNG's zlib stream.
+miniz_oxide = "0.9"
+serde_json = "1"
+
+[lints]
+workspace = true

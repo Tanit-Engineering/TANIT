@@ -1,0 +1,98 @@
+name: Sync GitHub Release Downloads to Supabase
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  release:
+    types: [published, edited]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_URL: https://ooynbkvqxulzpueglhle.supabase.co
+      SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Sync release asset download counts to Supabase
+        run: |
+          if [ -z "$SUPABASE_SECRET_KEY" ]; then
+            echo "SUPABASE_SECRET_KEY secret is not configured; skipping sync."
+            exit 0
+          fi
+          python3 - <<'PY'
+          import json, os, urllib.request
+          from datetime import datetime, timezone
+
+          repo = os.environ["REPO"]
+          gh_token = os.environ["GITHUB_TOKEN"]
+          sb_url = os.environ["SUPABASE_URL"].rstrip("/")
+          sb_key = os.environ["SUPABASE_SECRET_KEY"]
+
+          def classify(name):
+              n = name.lower()
+              if "win" in n or n.endswith(".msi") or n.endswith(".exe"):
+                  return "Windows"
+              if "mac" in n or "darwin" in n or n.endswith(".dmg"):
+                  return "macOS"
+              if "linux" in n or n.endswith((".appimage", ".snap", ".deb", ".rpm", ".flatpak", ".pkg.tar.zst")):
+                  return "Linux"
+              return "Other"
+
+          def is_metadata(name):
+              n = name.lower()
+              return "sha256" in n or n.endswith((".sig", ".asc", ".zsync", ".blockmap", ".txt"))
+
+          req = urllib.request.Request(
+              f"https://api.github.com/repos/{repo}/releases?per_page=100",
+              headers={
+                  "Accept": "application/vnd.github+json",
+                  "Authorization": f"Bearer {gh_token}",
+                  "User-Agent": "tanit-release-downloads-sync",
+              },
+          )
+          with urllib.request.urlopen(req, timeout=30) as resp:
+              releases = json.loads(resp.read().decode("utf-8"))
+
+          now = datetime.now(timezone.utc).isoformat()
+          rows = []
+          for rel in releases:
+              tag = rel.get("tag_name") or rel.get("name") or "untagged"
+              for a in rel.get("assets") or []:
+                  name = a.get("name") or ""
+                  if not name or is_metadata(name):
+                      continue
+                  rows.append({
+                      "tag": tag,
+                      "asset_name": name,
+                      "platform": classify(name),
+                      "download_count": int(a.get("download_count") or 0),
+                      "updated_at": now,
+                  })
+
+          if not rows:
+              print("No release assets to sync.")
+              raise SystemExit(0)
+
+          # Upsert only (never delete old rows) so historical data is preserved even if a release is removed.
+          sb_headers = {
+              "apikey": sb_key,
+              "Content-Type": "application/json",
+              "Prefer": "resolution=merge-duplicates,return=minimal",
+          }
+          if not sb_key.startswith("sb_secret_"):
+              sb_headers["Authorization"] = f"Bearer {sb_key}"
+          upsert = urllib.request.Request(
+              f"{sb_url}/rest/v1/release_downloads?on_conflict=tag,asset_name",
+              data=json.dumps(rows).encode("utf-8"),
+              method="POST",
+              headers=sb_headers,
+          )
+          with urllib.request.urlopen(upsert, timeout=30) as resp:
+              print(f"Synced {len(rows)} release asset rows (HTTP {resp.status}).")
+          PY

@@ -1,0 +1,24 @@
+[package]
+# Include the ignored inputs staged by scripts/package-inputs.py before cargo package/publish.
+include = ["**"]
+name = "tanit-engine-cam"
+description = "TANIT engine commands: Lift Cam (solid.cam), the first command family in a crate of its own"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+default = ["solidcore"]
+# solidcore, the kernel we ship (crates/kernel's `solidcore`); off in the kernel stub build
+# (`cargo xtask kernel-stub`, docs/design/kernel-layer.md §3).
+solidcore = ["tanit-engine/solidcore", "tanit-kernel/solidcore"]
+
+[dependencies]
+serde_json = { workspace = true }
+tanit-engine = { workspace = true }
+tanit-feature-cam = { workspace = true }
+tanit-kernel = { workspace = true }
+tanit-sketch = { workspace = true }

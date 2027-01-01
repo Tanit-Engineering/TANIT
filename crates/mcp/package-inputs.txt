@@ -1,0 +1,11 @@
+skills/tanit-checking/SKILL.md
+skills/tanit-checking/reference/check-loop.md
+skills/tanit-checking/reference/porting.md
+skills/tanit-editing/SKILL.md
+skills/tanit-mechanisms/SKILL.md
+skills/tanit-mechanisms/reference.md
+skills/tanit-modeling/SKILL.md
+skills/tanit-modeling/reference.md
+skills/tanit-reporting/SKILL.md
+skills/tanit-reporting/reference/report-template.md
+skills/tanit-sheetmetal/SKILL.md

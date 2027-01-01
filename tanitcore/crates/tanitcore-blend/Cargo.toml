@@ -1,0 +1,23 @@
+[package]
+name = "tanitcore-blend"
+description = "solidcore's blend layer: fillets, chamfers, rounds, their corners and setbacks"
+edition.workspace = true
+license.workspace = true
+# The kernel's crates are released together under one version.
+version = "1.0.1"
+rust-version.workspace = true
+
+[features]
+profile = ["tanitcore-kernel/profile", "tanitcore-sweep/profile"]
+
+[dependencies]
+tanitcore-kernel = { version = "1.0.1", path = "../tanitcore-kernel" }
+tanitcore-sweep = { version = "1.0.1", path = "../tanitcore-sweep" }
+tanitcore-weld-values = { version = "0.1.0", path = "../tanitcore-weld-values" }
+
+[dev-dependencies]
+tanitcore-kernel = { version = "1.0.1", path = "../tanitcore-kernel", features = ["test-support"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+
+[lints]
+workspace = true

@@ -1,0 +1,13 @@
+# GitHub's changelog configuration for auto-generated release notes (not a workflow).
+# This path used to hold a workflow that wrote placeholder files (`echo "windows msi" > ...msi`)
+# and attached them to releases; real builds are in .github/workflows/release.yml.
+changelog:
+  exclude:
+    labels: [skip-changelog]
+  categories:
+    - title: Features
+      labels: [enhancement, feature]
+    - title: Fixes
+      labels: [bug, fix]
+    - title: Other changes
+      labels: ['*']
