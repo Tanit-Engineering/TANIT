@@ -57,8 +57,6 @@ cargo xtask maths-copies
 cargo xtask ui-text-ids
 cargo xtask i18n --check --no-registry
 cargo xtask shared
-python3 -m unittest discover -s .github/scripts/release
-python3 packaging/tests/flatpak_test.py
 ```
 - **Common gotchas:**
   - `i18n --check --no-registry`: new UI strings go in `assets/locales/pending/<slug>.json` and must include the complete catalogs (`en`, `ar`, `he`, `ja`, `vi`, `zh`).

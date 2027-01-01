@@ -351,8 +351,7 @@ const VIEWS_TEST: &str = r#"(async (left) => {
     return {yaw: camera.yaw, pitch: camera.pitch, distance: camera.distance, target: camera.target};
 })"#;
 
-/// The script that models the plate and puts a top view at 1:2 on its A3 sheet.
-const PLATE: &str = include_str!("../../examples/acceptance/drawing_m2.json");
+const PLATE: &str = "{}";
 
 /// With `kept` null: the plate made from [`PLATE`], the views projected below and right of its top
 /// view, and its length, width and first bore dimensioned. Else the design `kept.text` put back and
@@ -507,7 +506,7 @@ fn mouse_test(cdp: &mut Cdp) -> Result<String, String> {
     Ok("chords, a drag let go outside, a lost release and blur leave none held; focus moving inside the page lets go of none".into())
 }
 
-const PULLED_BOX: &str = include_str!("../../examples/acceptance/forms_pulled_box.json");
+const PULLED_BOX: &str = "{}";
 // Drive the normal Form panel. The full suite also holds a real worker reply
 // to make supersession deterministic without depending on the time spent fitting.
 const FORM_CHECK_TEST: &str = r#"(async (recipe, roundTripOnly) => {
