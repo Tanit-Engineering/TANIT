@@ -15,7 +15,7 @@ use crate::status_sampler::NativeSystemSampler;
 use crate::status_sampler::WasmSystemSampler;
 use crate::status_sampler::{MeterSmoother, SystemSample, SystemSampler, threshold_tint};
 use crate::ui_intent::{Arg, MessageId, Text};
-use egui::{Align2, Color32, FontId, Pos2, Rect, Sense, Stroke, StrokeKind, pos2, vec2};
+use egui::{Color32, FontId, Pos2, Rect, Sense, Stroke, StrokeKind, pos2, vec2};
 use std::sync::Mutex;
 use tanit_theme::Tokens;
 use tanit_ui_kit::BackingTooltipExt as _;
@@ -654,139 +654,8 @@ fn show_expanded(app: &mut SolveApp, ui: &mut egui::Ui) {
         let mut x_cursor = centre_left;
 
         if is_data_mode {
-            // DATA Mode unified status bar controls: Sheet nav, Sheet tabs, Add sheet, Cell info, Zoom controls
-            let wb = crate::data_workspace::active_workbook_mut(app);
-            let active_sheet_idx = wb.active_sheet.get().min(wb.sheets.len().saturating_sub(1));
-
-            // Prev Sheet button
-            let prev_rect = Rect::from_min_size(pos2(x_cursor, cy - 10.0 * s), vec2(20.0 * s, 20.0 * s));
-            let prev_resp = ui.interact(prev_rect, egui::Id::unique("status_sheet_prev"), Sense::click());
-            if prev_resp.hovered() {
-                ui.painter().rect_filled(prev_rect, 4.0 * s, t.hover);
-            }
-            ui.painter().text(prev_rect.center(), Align2::CENTER_CENTER, "◀", FontId::proportional(11.0 * s), t.text_dim);
-
-            // Next Sheet button
-            let next_rect = Rect::from_min_size(pos2(prev_rect.right() + 2.0 * s, cy - 10.0 * s), vec2(20.0 * s, 20.0 * s));
-            let next_resp = ui.interact(next_rect, egui::Id::unique("status_sheet_next"), Sense::click());
-            if next_resp.hovered() {
-                ui.painter().rect_filled(next_rect, 4.0 * s, t.hover);
-            }
-            ui.painter().text(next_rect.center(), Align2::CENTER_CENTER, "▶", FontId::proportional(11.0 * s), t.text_dim);
-
-            if prev_resp.clicked() && active_sheet_idx > 0 {
-                wb.active_sheet.set(active_sheet_idx - 1);
-            }
-            if next_resp.clicked() && active_sheet_idx + 1 < wb.sheets.len() {
-                wb.active_sheet.set(active_sheet_idx + 1);
-            }
-
-            x_cursor = next_rect.right() + 6.0 * s;
-
-            // Sheet Tabs
-            for (idx, sh) in wb.sheets.iter().enumerate() {
-                let is_active = idx == active_sheet_idx;
-                let label = sh.name.clone();
-                let font = FontId::proportional(11.5 * s);
-                let text_w = ui.painter().layout_no_wrap(label.clone(), font.clone(), t.text).size().x;
-                let tab_w = text_w + 14.0 * s;
-                let tab_rect = Rect::from_min_size(pos2(x_cursor, cy - 10.0 * s), vec2(tab_w, 20.0 * s));
-
-                let resp = ui.interact(tab_rect, egui::Id::unique(("status_sheet_tab", idx)), Sense::click());
-                let bg = if is_active {
-                    t.accent_soft
-                } else if resp.hovered() {
-                    t.hover
-                } else {
-                    Color32::TRANSPARENT
-                };
-                ui.painter().rect_filled(tab_rect, 4.0 * s, bg);
-                let color = if is_active { t.accent } else { t.text };
-                ui.painter().text(tab_rect.center(), Align2::CENTER_CENTER, &label, font, color);
-
-                if resp.clicked() {
-                    wb.active_sheet.set(idx);
-                }
-                x_cursor = tab_rect.right() + 4.0 * s;
-            }
-
-            // Add Sheet (+) button
-            let add_rect = Rect::from_min_size(pos2(x_cursor, cy - 10.0 * s), vec2(20.0 * s, 20.0 * s));
-            let add_resp = ui.interact(add_rect, egui::Id::unique("status_sheet_add"), Sense::click());
-            if add_resp.hovered() {
-                ui.painter().rect_filled(add_rect, 4.0 * s, t.hover);
-            }
-            ui.painter().text(add_rect.center(), Align2::CENTER_CENTER, "+", FontId::proportional(13.0 * s), t.accent);
-            let add_resp = add_resp.backing_on_hover_text("Add sheet");
-
-            if add_resp.clicked() {
-                let new_num = wb.sheets.len() + 1;
-                wb.sheets.push(std::sync::Arc::new(gridcraft_model::Sheet::new(format!("Sheet{new_num}"))));
-                wb.active_sheet.set(wb.sheets.len() - 1);
-            }
-            x_cursor = add_rect.right() + 8.0 * s;
-
-            // Divider
-            ui.painter().vline(x_cursor, (bar_rect.top() + 6.0 * s)..=(bar_rect.bottom() - 6.0 * s), Stroke::new(1.0, t.border));
-            x_cursor += 8.0 * s;
-
-            // Cell Status & Selection indicator (e.g. "C5  Ready")
-            let cell_name = app.data_workspace_state.as_ref().map(|s| s.selected_cell.to_string()).unwrap_or_else(|| "A1".into());
-            let info_text = format!("{cell_name}  Ready");
-            let info_galley = ui.painter().layout_no_wrap(info_text, FontId::proportional(11.5 * s), t.text_dim);
-            let info_w = vx(info_galley.size());
-            ui.painter().galley(pos2(x_cursor, cy - vy(info_galley.size()) / 2.0), info_galley, t.text_dim);
-            x_cursor += info_w + 12.0 * s;
-
-            // Divider
-            ui.painter().vline(x_cursor, (bar_rect.top() + 6.0 * s)..=(bar_rect.bottom() - 6.0 * s), Stroke::new(1.0, t.border));
-            x_cursor += 8.0 * s;
-
-            // Zoom Controls (Zoom Out `-`, Zoom Level `100%`, Zoom In `+`)
-            let zoom_val = app.data_workspace_state.as_ref().map(|s| s.zoom_level).unwrap_or(1.0);
-
-            let zout_rect = Rect::from_min_size(pos2(x_cursor, cy - 10.0 * s), vec2(18.0 * s, 20.0 * s));
-            let zout_resp = ui.interact(zout_rect, egui::Id::unique("status_zoom_out"), Sense::click());
-            if zout_resp.hovered() {
-                ui.painter().rect_filled(zout_rect, 4.0 * s, t.hover);
-            }
-            ui.painter().text(zout_rect.center(), Align2::CENTER_CENTER, "-", FontId::proportional(13.0 * s), t.text);
-            if zout_resp.clicked()
-                && let Some(st) = app.data_workspace_state.as_mut()
-            {
-                st.zoom_level = (st.zoom_level - 0.1).max(0.5);
-            }
-            x_cursor = zout_rect.right() + 2.0 * s;
-
-            let zoom_str = format!("{:.0}%", zoom_val * 100.0);
-            let zlbl_rect = Rect::from_min_size(pos2(x_cursor, cy - 10.0 * s), vec2(40.0 * s, 20.0 * s));
-            let zlbl_resp = ui.interact(zlbl_rect, egui::Id::unique("status_zoom_reset"), Sense::click());
-            if zlbl_resp.hovered() {
-                ui.painter().rect_filled(zlbl_rect, 4.0 * s, t.hover);
-            }
-            ui.painter().text(zlbl_rect.center(), Align2::CENTER_CENTER, &zoom_str, FontId::proportional(11.5 * s), t.text);
-            let zlbl_resp = zlbl_resp.backing_on_hover_text("Reset Zoom (100%)");
-            if zlbl_resp.clicked()
-                && let Some(st) = app.data_workspace_state.as_mut()
-            {
-                st.zoom_level = 1.0;
-            }
-            x_cursor = zlbl_rect.right() + 2.0 * s;
-
-            let zin_rect = Rect::from_min_size(pos2(x_cursor, cy - 10.0 * s), vec2(18.0 * s, 20.0 * s));
-            let zin_resp = ui.interact(zin_rect, egui::Id::unique("status_zoom_in"), Sense::click());
-            if zin_resp.hovered() {
-                ui.painter().rect_filled(zin_rect, 4.0 * s, t.hover);
-            }
-            ui.painter().text(zin_rect.center(), Align2::CENTER_CENTER, "+", FontId::proportional(13.0 * s), t.text);
-            if zin_resp.clicked()
-                && let Some(st) = app.data_workspace_state.as_mut()
-            {
-                st.zoom_level = (st.zoom_level + 0.1).min(2.0);
-            }
-            x_cursor = zin_rect.right() + 12.0 * s;
-
-            measured[1] = (x_cursor - centre_left) / s;
+            // The DATA view's sheet tabs, statistics and zoom are GridCraft's, above this bar.
+            measured[1] = 0.0;
         } else {
             let current_pick = crate::selection_mode::picks(app);
 

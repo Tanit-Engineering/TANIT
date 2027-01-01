@@ -2149,7 +2149,9 @@ pub fn set_tab_shown(app: &mut crate::SolveApp, tab: &str, shown: bool) {
 /// Every design tab stays hidden until the person chooses to show it again.
 pub fn visible_tabs(app: &crate::SolveApp) -> Vec<&'static str> {
     if app.docs.views.active().kind == tanit_views::ViewKind::Data {
-        return DATA_TABS.to_vec();
+        let mut tabs = DATA_TABS.to_vec();
+        tabs.extend(app.data_workspace_state.iter().flat_map(|s| s.contextual_tabs()));
+        return tabs;
     }
     if crate::drawing_workspace::active(app) || sheet_scope(app) {
         let mut tabs = DRAWING_TABS.to_vec();

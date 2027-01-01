@@ -14,7 +14,7 @@ pub(crate) struct Menu<'a> {
 impl<'a> Menu<'a> {
     /// The menu under `field`, a widget in `ui`.
     pub(crate) fn new(ui: &Ui, field: &Response) -> Self {
-        let flipped: &'static [RectAlign] = if ui.ctx().global_style().right_to_left { &[RectAlign::TOP_END] } else { &[RectAlign::TOP_START] };
+        let flipped: &'static [RectAlign] = if right_to_left(ui) { &[RectAlign::TOP_END] } else { &[RectAlign::TOP_START] };
         Self { popup: Popup::menu(field).align_alternatives(flipped), field: field.rect, height: ui.spacing().combo_height }
     }
 
@@ -63,5 +63,16 @@ impl<'a> Menu<'a> {
                 ScrollArea::vertical().max_height(ui.available_height().max(0.0)).show(ui, |ui| list(ui, header)).inner
             })
             .map(|shown| shown.inner)
+    }
+}
+
+/// Whether the interface runs right to left; only the fork egui mirrors it.
+fn right_to_left(ui: &egui::Ui) -> bool {
+    #[cfg(feature = "standalone")]
+    return ui.ctx().global_style().right_to_left;
+    #[cfg(not(feature = "standalone"))]
+    {
+        let _ = ui;
+        false
     }
 }

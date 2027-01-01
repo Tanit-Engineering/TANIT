@@ -79,7 +79,7 @@ impl SheetApp {
     }
 
     /// Opens files that arrived asynchronously (web file picker, dropped files).
-    pub(super) fn poll_async_opens(&mut self) {
+    pub(crate) fn poll_async_opens(&mut self) {
         let arrived: Vec<(String, Vec<u8>)> = self
             .services
             .inbox

@@ -33,7 +33,7 @@ impl SheetApp {
     }
 
     /// The open workbooks' (uid, revision), folded: [`Self::used_fonts`] changes only with it.
-    fn fonts_key(&self) -> (u64, u64) {
+    pub(crate) fn fonts_key(&self) -> (u64, u64) {
         self.session
             .documents()
             .iter()
@@ -41,7 +41,7 @@ impl SheetApp {
     }
 
     /// Installs the text-width closure once, on the first frame.
-    pub(super) fn ensure_text_width(&mut self, ctx: &egui::Context) {
+    pub(crate) fn ensure_text_width(&mut self, ctx: &egui::Context) {
         if self.session.text_width.is_some() {
             return;
         }
@@ -81,7 +81,7 @@ impl SheetApp {
             return;
         }
         if self.prepared_fonts {
-            craft_ui::fonts::load(ctx, theme::pinned_font_definitions());
+            crate::framework::load_fonts(ctx, theme::pinned_font_definitions());
             theme::apply(ctx, self.ui.dark);
         } else {
             SheetApp::setup_context_for_language(ctx, self.ui.dark, self.ui.language);
@@ -107,7 +107,7 @@ impl SheetApp {
         if used == self.fonts_bound {
             return;
         }
-        craft_ui::fonts::load(ctx, theme::font_definitions_with(self.ui.language, &used));
+        crate::framework::load_fonts(ctx, theme::font_definitions_with(self.ui.language, &used));
         self.fonts_bound = used;
         self.fonts_rebind = true;
         ctx.request_repaint();

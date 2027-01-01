@@ -1,7 +1,28 @@
 //! Cell reading direction follows OOXML context rules, independently of sheet geometry.
 
-use egui::epaint::text::TextDirection;
+#[cfg(feature = "standalone")]
+pub(crate) use egui::epaint::text::TextDirection;
 use gridcraft_engine::model::ReadingOrder;
+
+/// egui without bidi layout still needs the direction: right-to-left text aligns right.
+#[cfg(not(feature = "standalone"))]
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub(crate) enum TextDirection {
+    LeftToRight,
+    RightToLeft,
+}
+
+/// Sets the paragraph direction and a left/right (not start/end) reading of `halign`, where this
+/// egui lays out bidi text.
+pub(crate) fn set_direction(job: &mut egui::text::LayoutJob, direction: TextDirection) {
+    #[cfg(feature = "standalone")]
+    {
+        job.direction = direction;
+        job.halign_min_is_start = false;
+    }
+    #[cfg(not(feature = "standalone"))]
+    let _ = (job, direction);
+}
 
 pub(crate) fn cell_direction(order: Option<ReadingOrder>, text: &str) -> TextDirection {
     match order.unwrap_or_default() {

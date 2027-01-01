@@ -17,6 +17,11 @@ impl SheetApp {
     }
 
     pub(super) fn run_command(&mut self, id: &str, params: Json) -> Result<Json, String> {
+        if self.embedded
+            && let Some(result) = self.host_command(id, &params)
+        {
+            return result;
+        }
         let switches_window = id.starts_with("window.")
             || matches!(id, "view.newWindow" | "view.hideWindow" | "view.unhideWindow")
             || (id == "view.switchWindows" && ["window", "doc"].iter().any(|k| params.get(*k).is_some_and(|d| !d.is_null())));
@@ -285,6 +290,7 @@ impl SheetApp {
                 self.ui.autocomplete = p.get("on").and_then(Json::as_bool).unwrap_or(!self.ui.autocomplete);
                 Ok(json!({"on": self.ui.autocomplete}))
             }
+            #[cfg(feature = "standalone")]
             "options.agents" => self.agents_option(p),
             "options.highlightActiveRow" => {
                 self.ui.highlight_active_row = p.get("on").and_then(Json::as_bool).unwrap_or(!self.ui.highlight_active_row);
@@ -542,6 +548,7 @@ impl SheetApp {
 }
 
 impl SheetApp {
+    #[cfg(feature = "standalone")]
     /// `options.agents`: the agent settings of File › Options, the agents link's status and the
     /// launcher's switch. `{controlPort?, readRoot?, writeRoot?, whenAppClosed?}` changes and saves
     /// those settings first. Agents can't change them: their requests run confined to the agent

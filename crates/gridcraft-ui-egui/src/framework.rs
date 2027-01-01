@@ -42,6 +42,11 @@ fn ui_fonts() -> UiFonts<'static> {
     UiFonts::new(&SCRIPTS).system_fonts(SystemFonts::Off)
 }
 
+/// Replaces the context's fonts with GridCraft's.
+pub(crate) fn load_fonts(ctx: &egui::Context, fonts: egui::FontDefinitions) {
+    craft_ui::fonts::load(ctx, fonts);
+}
+
 fn install_with(ctx: &egui::Context, shell: ShellInfo, windows: Arc<dyn WindowSystem>) -> Result<(), String> {
     tanit_look::install_tables();
     let spec = craft_ui::InstallSpec::new(shell, windows).app_id(APP_ID);

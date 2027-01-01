@@ -340,44 +340,51 @@ pub fn contrast(a: Color32, b: Color32) -> f32 {
 pub fn apply(ctx: &egui::Context, dark: bool) {
     // Install both palettes before System can switch between the style slots.
     for theme in [egui::Theme::Light, egui::Theme::Dark] {
-        let dark = theme == egui::Theme::Dark;
-        let t = if dark { Tokens::dark() } else { Tokens::light() };
-        let mut v = if dark { Visuals::dark() } else { Visuals::light() };
-        v.panel_fill = t.window;
-        v.window_fill = t.menu_bg;
-        v.extreme_bg_color = t.input_bg;
-        v.selection.bg_fill = t.accent_soft;
-        v.selection.stroke = Stroke::new(1.0, t.accent);
-        v.hyperlink_color = t.accent;
-        v.widgets.noninteractive.fg_stroke = Stroke::new(1.0, t.text);
-        v.widgets.inactive.fg_stroke = Stroke::new(1.0, t.text);
-        v.widgets.inactive.weak_bg_fill = Color32::TRANSPARENT;
-        v.widgets.hovered.weak_bg_fill = t.hover;
-        v.widgets.active.weak_bg_fill = t.pressed;
-        v.widgets.inactive.bg_stroke = Stroke::new(1.0, t.input_border);
-        // 0.37 raises the default widget corner radii; GridCraft keeps its 0.36 shape (#8617).
-        v.widgets.noninteractive.corner_radius = egui::CornerRadius::same(2);
-        v.widgets.inactive.corner_radius = egui::CornerRadius::same(2);
-        v.widgets.hovered.corner_radius = egui::CornerRadius::same(3);
-        v.widgets.active.corner_radius = egui::CornerRadius::same(2);
-        v.widgets.open.corner_radius = egui::CornerRadius::same(2);
-        v.window_corner_radius = egui::CornerRadius::same(10);
-        v.menu_corner_radius = egui::CornerRadius::same(8);
-        v.popup_shadow = egui::epaint::Shadow { offset: [0, 4], blur: 16, spread: 0, color: t.shadow };
-        ctx.set_visuals_of(theme, v);
+        ctx.set_visuals_of(theme, visuals(theme == egui::Theme::Dark));
     }
     ctx.options_mut(|o| o.fallback_theme = egui::Theme::Light);
     ctx.set_theme(if dark { egui::Theme::Dark } else { egui::Theme::Light });
-    ctx.all_styles_mut(|s| {
-        s.spacing.item_spacing = egui::vec2(6.0, 4.0);
-        s.spacing.button_padding = egui::vec2(6.0, 3.0);
-        s.spacing.interact_size.y = 22.0;
-        s.text_styles.insert(egui::TextStyle::Body, ui_font(13.0));
-        s.text_styles.insert(egui::TextStyle::Button, ui_font(13.0));
-        s.text_styles.insert(egui::TextStyle::Small, ui_font(11.0));
-        s.text_styles.insert(egui::TextStyle::Heading, ui_bold(18.0));
-        s.text_styles.insert(egui::TextStyle::Monospace, FontId::new(12.0, FontFamily::Name(MONO.into())));
-    });
+    ctx.all_styles_mut(tune_style);
+}
+
+/// GridCraft's colours and corner radii for one theme.
+pub(crate) fn visuals(dark: bool) -> Visuals {
+    let t = if dark { Tokens::dark() } else { Tokens::light() };
+    let mut v = if dark { Visuals::dark() } else { Visuals::light() };
+    v.panel_fill = t.window;
+    v.window_fill = t.menu_bg;
+    v.extreme_bg_color = t.input_bg;
+    v.selection.bg_fill = t.accent_soft;
+    v.selection.stroke = Stroke::new(1.0, t.accent);
+    v.hyperlink_color = t.accent;
+    v.widgets.noninteractive.fg_stroke = Stroke::new(1.0, t.text);
+    v.widgets.inactive.fg_stroke = Stroke::new(1.0, t.text);
+    v.widgets.inactive.weak_bg_fill = Color32::TRANSPARENT;
+    v.widgets.hovered.weak_bg_fill = t.hover;
+    v.widgets.active.weak_bg_fill = t.pressed;
+    v.widgets.inactive.bg_stroke = Stroke::new(1.0, t.input_border);
+    // 0.37 raises the default widget corner radii; GridCraft keeps its 0.36 shape (#8617).
+    v.widgets.noninteractive.corner_radius = egui::CornerRadius::same(2);
+    v.widgets.inactive.corner_radius = egui::CornerRadius::same(2);
+    v.widgets.hovered.corner_radius = egui::CornerRadius::same(3);
+    v.widgets.active.corner_radius = egui::CornerRadius::same(2);
+    v.widgets.open.corner_radius = egui::CornerRadius::same(2);
+    v.window_corner_radius = egui::CornerRadius::same(10);
+    v.menu_corner_radius = egui::CornerRadius::same(8);
+    v.popup_shadow = egui::epaint::Shadow { offset: [0, 4], blur: 16, spread: 0, color: t.shadow };
+    v
+}
+
+/// GridCraft's spacing and text styles.
+pub(crate) fn tune_style(s: &mut egui::Style) {
+    s.spacing.item_spacing = egui::vec2(6.0, 4.0);
+    s.spacing.button_padding = egui::vec2(6.0, 3.0);
+    s.spacing.interact_size.y = 22.0;
+    s.text_styles.insert(egui::TextStyle::Body, ui_font(13.0));
+    s.text_styles.insert(egui::TextStyle::Button, ui_font(13.0));
+    s.text_styles.insert(egui::TextStyle::Small, ui_font(11.0));
+    s.text_styles.insert(egui::TextStyle::Heading, ui_bold(18.0));
+    s.text_styles.insert(egui::TextStyle::Monospace, FontId::new(12.0, FontFamily::Name(MONO.into())));
 }
 
 /// Model colour → egui colour.

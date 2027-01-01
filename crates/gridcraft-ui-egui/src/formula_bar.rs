@@ -154,10 +154,9 @@ pub fn show(app: &mut SheetApp, ui: &mut egui::Ui) {
                     } else {
                         let order = app.session.active().and_then(|doc| cell_reading_order(app, doc.wb.active_sheet(), doc.selection.active));
                         let direction = crate::text_direction::cell_direction(order, &text);
-                        child.painter().layout_job(egui::text::LayoutJob {
-                            direction,
-                            ..egui::text::LayoutJob::simple(text, font.clone(), color, inner.width())
-                        })
+                        let mut job = egui::text::LayoutJob::simple(text, font.clone(), color, inner.width());
+                        crate::text_direction::set_direction(&mut job, direction);
+                        child.painter().layout_job(job)
                     };
                     let lines = galley.rows.len();
                     // Each cell's view starts at its top: the offset is kept per cell, not per bar.
@@ -506,11 +505,8 @@ pub fn editor_widget(app: &mut SheetApp, ui: &mut egui::Ui, id: egui::Id, font: 
     let reading_order = cell_reading_order(app, ed.sheet, ed.cell);
     let mut layouter = move |ui: &egui::Ui, buf: &dyn egui::TextBuffer, wrap_width: f32| {
         let s = buf.as_str();
-        let mut job = egui::text::LayoutJob {
-            direction: crate::text_direction::cell_direction(reading_order, s),
-            keep_trailing_whitespace: true,
-            ..Default::default()
-        };
+        let mut job = egui::text::LayoutJob { keep_trailing_whitespace: true, ..Default::default() };
+        crate::text_direction::set_direction(&mut job, crate::text_direction::cell_direction(reading_order, s));
         let mut pos = 0usize;
         let mut spans: Vec<(usize, usize, usize)> = refs.iter().filter(|r| r.1 <= s.len()).map(|r| (r.0, r.1, r.4)).collect();
         spans.sort();

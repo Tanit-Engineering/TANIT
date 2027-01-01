@@ -37,6 +37,8 @@ tanit-feature-frames = { workspace = true }
 tanit-feature-cell-grid = { workspace = true }
 gridcraft-model = { workspace = true }
 gridcraft-calc = { workspace = true }
+gridcraft-engine = { workspace = true }
+gridcraft-ui-egui = { workspace = true }
 gridcraft-core = { workspace = true }
 gridcraft-formula = { workspace = true }
 gridcraft-functions = { workspace = true }

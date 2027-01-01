@@ -35,8 +35,10 @@ pub(super) fn load_faces(fonts: &mut FontDefinitions, faces: Vec<(&'static str, 
             if loaded.contains(path) {
                 break; // a face loaded for an earlier script already covers this one
             }
+            #[cfg_attr(not(feature = "standalone"), allow(unused_mut))]
             if let Some(mut fd) = try_load(&[(path.as_str(), *index)]) {
                 // CJK text shares the Latin baseline; symbols and emoji keep box centering.
+                #[cfg(feature = "standalone")]
                 fd.tweak.set_baseline_fallback(key.starts_with("sys-cjk-"));
                 fonts.font_data.insert(key.to_string(), Arc::new(fd));
                 keys.push(key.to_string());

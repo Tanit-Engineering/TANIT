@@ -1,7 +1,79 @@
 //! The print page's printer controls (craft-print's `PrintPanel` over its `State`) and their
 //! localized feedback. The panel's own words come from the framework host.
+#[cfg(feature = "standalone")]
 pub use craft_print::ui::{Destination, Discover, Duplex, Feedback, Printer, Settings, State, Submit};
+#[cfg(not(feature = "standalone"))]
+pub use embedded::{Destination, Discover, Duplex, Feedback, Printer, Settings, State, Submit};
 
+/// Stand-ins for craft-print's panel types in an embedding host, which has no printer list: Print
+/// hands the PDF to [`crate::Services::print`].
+#[cfg(not(feature = "standalone"))]
+mod embedded {
+    #[derive(Clone, Copy, Debug, PartialEq)]
+    pub enum Duplex {
+        Off,
+        LongEdge,
+        ShortEdge,
+    }
+    #[derive(Clone, Debug, Default, PartialEq)]
+    pub enum Destination {
+        #[default]
+        Default,
+        Printer(String),
+    }
+    #[derive(Clone, Debug, Default, PartialEq)]
+    pub struct Settings {
+        pub destination: Destination,
+        pub copies: u32,
+        pub duplex: Option<Duplex>,
+        pub grayscale: bool,
+    }
+    #[derive(Clone, Debug, PartialEq)]
+    pub struct Printer {
+        pub name: String,
+        pub default: bool,
+    }
+    #[derive(Clone, Debug, PartialEq)]
+    pub enum Feedback {
+        FindingPrinters,
+        NoPrinters,
+        DiscoveryFailed,
+        Submitting,
+        Submitted(String),
+        Failed(String),
+        WorkerStopped,
+    }
+    pub struct Job;
+    pub type Discover = Box<dyn Fn() -> Vec<Printer>>;
+    pub type Submit = Box<dyn Fn(Vec<u8>, Settings) -> Job>;
+    #[derive(Default)]
+    pub struct State {
+        pub settings: Settings,
+        pub printers: Vec<Printer>,
+        pub message: Option<Feedback>,
+    }
+    impl State {
+        pub fn busy(&self) -> bool {
+            false
+        }
+        pub fn discovering(&self) -> bool {
+            false
+        }
+        pub fn ready(&self) -> bool {
+            false
+        }
+        pub fn refresh(&mut self, discover: &Discover) -> bool {
+            self.printers = discover();
+            true
+        }
+        pub fn begin(&mut self, _job: Job) -> Result<(), ()> {
+            Err(())
+        }
+        pub fn poll(&mut self, _ctx: &egui::Context) {}
+    }
+}
+
+#[cfg(feature = "standalone")]
 /// Draws the shared print controls and the feedback of the last discovery or job.
 ///
 /// `State::run` also polls the workers, on top of [`crate::SheetApp::poll_printing`] in `logic`.
@@ -12,6 +84,11 @@ pub fn show(state: &mut State, ui: &mut egui::Ui, discover: &Discover, translate
     if let Some(message) = &state.message {
         ui.label(feedback(message, crate::i18n::current(ui.ctx()), translate));
     }
+}
+
+#[cfg(not(feature = "standalone"))]
+pub fn show(_state: &mut State, ui: &mut egui::Ui, _discover: &Discover, translate: impl Fn(&str) -> String) {
+    ui.label(translate("No printers found. Configure a system printer or export a PDF."));
 }
 
 /// The printer queue the settings name; empty for none.
@@ -75,6 +152,7 @@ pub fn settings(state: &mut State, params: &serde_json::Value, discover: Option<
         Some(Feedback::Submitted(receipt)) => ("submitted", receipt.as_str()),
         Some(Feedback::Failed(error)) => ("failed", error.as_str()),
         Some(Feedback::WorkerStopped) => ("workerStopped", ""),
+        #[cfg(feature = "standalone")]
         Some(_) => ("unknown", ""),
     };
     Ok(json!({
@@ -96,6 +174,7 @@ pub fn feedback(message: &Feedback, language: crate::i18n::Language, translate: 
         Feedback::Submitted(receipt) => translate("Print job submitted: {receipt}").replace("{receipt}", receipt),
         Feedback::Failed(error) => translate("Print failed: {error}").replace("{error}", &language.tr_error(error)),
         Feedback::WorkerStopped => translate("Print failed: the printing worker stopped."),
+        #[cfg(feature = "standalone")]
         _ => String::new(),
     }
 }

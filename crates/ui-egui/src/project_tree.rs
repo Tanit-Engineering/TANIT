@@ -147,7 +147,6 @@ pub(crate) fn create_document(app: &mut SolveApp, env: EnvironmentKind, name: Op
             app.home.open = false;
             let doc_id = app.project.create_document(EnvironmentKind::Data, name, None).id.clone();
             app.project.activate_document(&doc_id);
-            app.data_workspace_state = None;
             documents::view_open(app, ViewKind::Data, None, true);
             doc_id
         }
@@ -212,11 +211,7 @@ pub(crate) fn activate_document(app: &mut SolveApp, doc_id: &str) -> bool {
                 let _ = crate::drawing_workspace::enter(app, false);
             }
             app.model_workspace = crate::workspace::ModelWorkspace::Design;
-            let already_active = app.project.active_document_id.as_deref() == Some(doc_id);
             app.project.activate_document(doc_id);
-            if !already_active {
-                app.data_workspace_state = None;
-            }
             documents::view_open(app, ViewKind::Data, None, true);
             true
         }
@@ -305,7 +300,6 @@ pub(crate) fn delete_document(app: &mut SolveApp, doc_id: &str) -> bool {
         if !has_more_data && app.docs.views.active().kind == ViewKind::Data {
             documents::view_open(app, ViewKind::Model, None, true);
         }
-        app.data_workspace_state = None;
     }
     removed
 }

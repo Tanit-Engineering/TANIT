@@ -555,7 +555,7 @@ pub fn poll(app: &mut SheetApp, ctx: &egui::Context) {
 /// Runs the requests agents sent through the ArtCraft Launcher's switch (`crate::agents`): the same
 /// methods as the `--control` channel, with file commands confined to the agent folders. A
 /// screenshot is written only inside the write folder.
-#[cfg(not(target_arch = "wasm32"))]
+#[cfg(all(feature = "standalone", not(target_arch = "wasm32")))]
 pub fn poll_agents(app: &mut SheetApp, ctx: &egui::Context) {
     use gridcraft_engine::file_access;
     let Some(agents) = app.agents.as_mut() else { return };
@@ -631,12 +631,14 @@ pub fn poll_agents(app: &mut SheetApp, ctx: &egui::Context) {
     }
 }
 
+#[cfg(all(feature = "standalone", not(target_arch = "wasm32")))]
 /// Each open workbook by document uid, to see later which ones changed.
 #[cfg(not(target_arch = "wasm32"))]
 fn workbooks(app: &SheetApp) -> Vec<(u64, std::sync::Arc<gridcraft_engine::model::Workbook>)> {
     app.session.documents().iter().map(|d| (d.uid, d.wb.clone())).collect()
 }
 
+#[cfg(all(feature = "standalone", not(target_arch = "wasm32")))]
 /// Workbooks that changed since `before` are an agent's changes: AutoSave writes them only inside
 /// `roots` until they are saved (`SheetApp::agent_changed`). While queued agent input remains, the
 /// current state is kept for the next look.

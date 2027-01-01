@@ -4,6 +4,7 @@ use super::clock::now_ms;
 use super::services::{Chrome, Services};
 use super::state::{AfterSave, NoticeKind, OpenWindow, PendingSave, SaveAnswer, SaveLossAnswer, SaveRequest, SheetView};
 #[cfg(not(target_arch = "wasm32"))]
+#[cfg(all(feature = "standalone", not(target_arch = "wasm32")))]
 use super::updates_ui;
 use super::{
     CellRef, HashMap, INTERFACE_SCALE_MAX, INTERFACE_SCALE_MIN, Json, Notice, Perf, RangeRef, Session, SheetApp, UiRequest, UiState, backstage,
@@ -48,7 +49,7 @@ impl SheetApp {
             synthetic_pending: false,
             synthetic_injected_at_pass: None,
             control_rx: None,
-            #[cfg(not(target_arch = "wasm32"))]
+            #[cfg(all(feature = "standalone", not(target_arch = "wasm32")))]
             agents: None,
             #[cfg(not(target_arch = "wasm32"))]
             agent_input: None,
@@ -102,10 +103,16 @@ impl SheetApp {
             parked: HashMap::new(),
             native_windows: false,
             arrange_windows: None,
-            #[cfg(not(target_arch = "wasm32"))]
+            #[cfg(all(feature = "standalone", not(target_arch = "wasm32")))]
             updates_rt: Default::default(),
+            #[cfg(feature = "standalone")]
             framework_dialogs: Default::default(),
+            #[cfg(feature = "standalone")]
             framework_host: crate::framework::host(),
+            embedded: false,
+            host_requests: Vec::new(),
+            host_buttons: Vec::new(),
+            embed_pass: None,
         }
     }
 
@@ -121,7 +128,7 @@ impl SheetApp {
     /// Sets up fonts and visuals for a specific persisted interface language.
     pub fn setup_context_for_language(ctx: &egui::Context, dark: bool, language: i18n::Language) {
         tanit_look::install_tables();
-        craft_ui::fonts::load(ctx, theme::font_definitions_for_language(language));
+        crate::framework::load_fonts(ctx, theme::font_definitions_for_language(language));
         theme::apply(ctx, dark);
     }
 
@@ -154,12 +161,12 @@ impl SheetApp {
         // issues the capture command (after every widget, so a command cannot be missed).
         control::drain_screenshots(self, ctx);
         control::poll(self, ctx);
-        #[cfg(not(target_arch = "wasm32"))]
+        #[cfg(all(feature = "standalone", not(target_arch = "wasm32")))]
         control::poll_agents(self, ctx);
         // Printing feedback is polled once per frame, here, so hidden windows and logic-only
         // frames still see worker completion. `ui` and the desktop app no longer poll it.
         self.poll_printing(ctx);
-        #[cfg(not(target_arch = "wasm32"))]
+        #[cfg(all(feature = "standalone", not(target_arch = "wasm32")))]
         updates_ui::tick(self, ctx);
         // Files read asynchronously (web file picker, dropped files).
         self.poll_async_opens();
@@ -284,7 +291,7 @@ impl SheetApp {
         ribbon::window_frame(self, &ctx);
         // The update flow and the framework dialogs run once per frame, in the root window.
         if ctx.viewport_id() == egui::ViewportId::ROOT {
-            #[cfg(not(target_arch = "wasm32"))]
+            #[cfg(all(feature = "standalone", not(target_arch = "wasm32")))]
             updates_ui::show(self, &ctx);
             self.run_framework_dialogs(ui);
         }

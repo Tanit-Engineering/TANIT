@@ -8,14 +8,14 @@
 
 /// GridCraft as craft-update knows it, with its 128 px icon and accent colour: the update
 /// prompt shows both, and an AppImage's menu entry gets the icon.
-#[cfg(not(target_arch = "wasm32"))]
+#[cfg(all(feature = "standalone", not(target_arch = "wasm32")))]
 pub const UPDATE_APP: craft_update::app::App = craft_update::app::App {
     icon_png: Some(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.gridcraft.png")),
     accent: Some([0x1f, 0x9d, 0x55]),
     ..craft_update::suite::GRIDCRAFT
 };
 
-#[cfg(not(target_arch = "wasm32"))]
+#[cfg(all(feature = "standalone", not(target_arch = "wasm32")))]
 pub mod agents;
 pub mod backstage;
 mod border_preview;
@@ -33,8 +33,10 @@ pub mod credits;
 pub mod dialogs;
 pub mod dnd;
 #[cfg(not(target_arch = "wasm32"))]
+#[cfg(feature = "standalone")]
 pub mod doc_windows;
 pub mod editor;
+pub mod embed;
 pub mod equation;
 mod floating_pictures;
 pub mod fonts;
@@ -42,6 +44,7 @@ pub mod form_controls;
 pub mod formula_bar;
 mod formula_locale;
 pub mod frame;
+#[cfg_attr(not(feature = "standalone"), path = "framework_embedded.rs")]
 pub mod framework;
 pub mod function_library;
 pub mod grid;
@@ -64,9 +67,9 @@ pub mod tabs;
 pub mod text_box;
 mod text_direction;
 pub mod theme;
-#[cfg(not(target_arch = "wasm32"))]
+#[cfg(all(feature = "standalone", not(target_arch = "wasm32")))]
 mod updates_ui;
-#[cfg(not(target_arch = "wasm32"))]
+#[cfg(all(feature = "standalone", not(target_arch = "wasm32")))]
 mod viewports;
 pub mod widgets;
 mod window_ui;
@@ -286,7 +289,7 @@ pub struct SheetApp {
     pub control_rx: Option<std::sync::mpsc::Receiver<ControlRequest>>,
     /// Agents in this window through the ArtCraft Launcher's switch; `None` without a settings
     /// folder, in a nightly and in tests.
-    #[cfg(not(target_arch = "wasm32"))]
+    #[cfg(all(feature = "standalone", not(target_arch = "wasm32")))]
     pub agents: Option<agents::Agents>,
     /// The agent folders while input an agent queued (`ui.key`, `ui.click`, …) is still being
     /// applied: the app's passes run confined to them until that input is gone
@@ -300,14 +303,17 @@ pub struct SheetApp {
     /// Each workbook as it was when the agent's queued input last started a frame, to see what
     /// that input changed.
     #[cfg(not(target_arch = "wasm32"))]
+    #[cfg_attr(not(feature = "standalone"), allow(dead_code))]
     pub(crate) agent_seen: WorkbookSnapshot,
     /// A cell draft an agent's input opened or typed into, with that agent's folders and the
     /// workbooks as they were then: whoever commits it later, the change is the agent's for AutoSave.
     #[cfg(not(target_arch = "wasm32"))]
+    #[cfg_attr(not(feature = "standalone"), allow(dead_code))]
     pub(crate) agent_draft: Option<(AgentRoots, WorkbookSnapshot)>,
     /// The cell draft's text when the agent's queued input last started a frame (`None`: no draft),
     /// so only a draft that input opens or changes becomes the agent's.
     #[cfg(not(target_arch = "wasm32"))]
+    #[cfg_attr(not(feature = "standalone"), allow(dead_code))]
     pub(crate) agent_seen_draft: Option<String>,
     pub grid: grid::GridState,
     pub perf: Perf,
@@ -394,13 +400,23 @@ pub struct SheetApp {
     /// View › Arrange All's layout and windows, waiting for the native windows to move.
     pub arrange_windows: Option<(String, Vec<u64>)>,
     /// The update check, the startup prompt and a running self-update (desktop only).
-    #[cfg(not(target_arch = "wasm32"))]
+    #[cfg(all(feature = "standalone", not(target_arch = "wasm32")))]
     updates_rt: updates_ui::Runtime,
     /// The framework dialogs GridCraft keeps as values (the update dialogs), run once per frame
     /// after GridCraft's own UI in the root window's pass.
+    #[cfg(feature = "standalone")]
     pub framework_dialogs: craft_ui::dialog::DialogHost,
     /// Who GridCraft is to the framework's dialogs.
+    #[cfg(feature = "standalone")]
     framework_host: std::sync::Arc<craft_host::Host>,
+    /// Set by [`SheetApp::embedded`]: GridCraft draws inside another app, which owns saving, the
+    /// theme and updates.
+    pub embedded: bool,
+    /// Requests for the embedding app, taken with [`SheetApp::take_host_requests`].
+    pub(crate) host_requests: Vec<embed::HostRequest>,
+    pub(crate) host_buttons: Vec<embed::HostButton>,
+    /// The pass the embedded per-pass setup last ran in.
+    pub(crate) embed_pass: Option<u64>,
 }
 
 /// Strips the engine's error prefixes for message boxes.

@@ -1,4 +1,5 @@
 [package]
+autotests = false
 name = "gridcraft-ui-egui"
 version.workspace = true
 edition.workspace = true
@@ -9,16 +10,33 @@ publish = false
 [lints]
 workspace = true
 
+# The legacy unit and integration tests exercise the standalone app, which needs craft-ui's egui
+# fork; TANIT runs the embedded tests only.
+[lib]
+test = false
+
+[features]
+default = []
+# The desktop app's craft-ui runtime, native windows, updates, agents and print panel. These need
+# GridCraft's fork of egui, which TANIT does not vendor, so TANIT embeds GridCraft without them.
+standalone = ["dep:craft-ui", "dep:craft-behavior", "dep:craft-host", "dep:craft-keymap", "dep:craft-print", "dep:craft-theme", "dep:craft-window", "dep:craft-update", "dep:craft-automation", "dep:craft-control"]
+
+[[test]]
+name = "embed"
+path = "tests/embed.rs"
+
 [dependencies]
+tanit-look = { workspace = true }
+tanit-ui-kit = { workspace = true }
 # The UI runtime that hosts this egui UI (`src/framework.rs`) and the framework dialogs, from the
 # one craft-libs revision every craft-libs dependency uses (see the root Cargo.toml).
-craft-ui = { git = "https://github.com/storytold/craft-libs", rev = "842aedc3b7fdd1500d095ba4fd62a7b60e8b04da" }
-craft-behavior = { workspace = true }
-craft-host = { workspace = true }
-craft-keymap = { workspace = true }
-craft-print = { workspace = true }
-craft-theme = { workspace = true }
-craft-window = { workspace = true }
+craft-ui = { git = "https://github.com/storytold/craft-libs", rev = "842aedc3b7fdd1500d095ba4fd62a7b60e8b04da", optional = true }
+craft-behavior = { workspace = true, optional = true }
+craft-host = { workspace = true, optional = true }
+craft-keymap = { workspace = true, optional = true }
+craft-print = { workspace = true, optional = true }
+craft-theme = { workspace = true, optional = true }
+craft-window = { workspace = true, optional = true }
 gridcraft-engine = { workspace = true }
 gridcraft-chart = { workspace = true }
 # `monochrome_emoji_fonts` restores the Noto Emoji and emoji-icon faces that 0.37 moved behind
@@ -41,16 +59,14 @@ web-time = { workspace = true }
 zbus = "=5.19.0"
 
 [dev-dependencies]
-egui_kittest = { workspace = true, features = ["wgpu", "snapshot"] }
-epaint_default_fonts = { workspace = true }
-gridcraft-xlsx = { workspace = true, features = ["test-support"] }
+egui_kittest = { workspace = true }
 
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
-craft-update = { workspace = true }
+craft-update = { workspace = true, optional = true }
 # Agents in the open window (`agents`): the ArtCraft Launcher's switch, the link host with its
 # control server, and the Agents page of File › Options.
-craft-automation = { workspace = true, features = ["agents", "ui"] }
-craft-control = { workspace = true, features = ["agents"] }
+craft-automation = { workspace = true, features = ["agents", "ui"], optional = true }
+craft-control = { workspace = true, features = ["agents"], optional = true }
 # The desktop's preferred language for the first-run interface language.
 sys-locale = { workspace = true }
 

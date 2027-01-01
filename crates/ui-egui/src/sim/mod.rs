@@ -3860,11 +3860,6 @@ pub fn copy_results_to_data_spreadsheet(app: &mut SolveApp) -> Result<String, St
         wb.sheets = vec![Arc::new(nodal_sheet), Arc::new(summary_sheet)];
         wb.active_sheet.set(0);
     }
-    if let Some(state) = &mut app.data_workspace_state {
-        state.params_synced = true;
-    } else {
-        app.data_workspace_state = Some(crate::data_workspace::DataWorkspaceState { params_synced: true, ..Default::default() });
-    }
     app.sim.open_panel = None;
     app.set_status(format!("Copied {n_rows} nodal rows into DATA spreadsheet '{doc_title}'."), false);
     Ok(doc_id)

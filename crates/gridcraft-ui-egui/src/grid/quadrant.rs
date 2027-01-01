@@ -386,7 +386,7 @@ fn paint_cell(q: &QuadrantPaint<'_>, painted: &(CellRef, Rect, Look, Option<CfLo
             Value::Number(_) => HAlign::Right,
             Value::Bool(_) | Value::Error(_) => HAlign::Center,
             _ if numeric => HAlign::Right,
-            _ if direction == egui::epaint::text::TextDirection::RightToLeft && !sh.right_to_left => HAlign::Right,
+            _ if direction == crate::text_direction::TextDirection::RightToLeft && !sh.right_to_left => HAlign::Right,
             _ => HAlign::Left,
         },
         h => painted_halign(h, geo.rtl),
@@ -399,8 +399,7 @@ fn paint_cell(q: &QuadrantPaint<'_>, painted: &(CellRef, Rect, Look, Option<CfLo
     if !rotated && can_wrap && (st.align.wrap || st.align.h == HAlign::Justify) {
         let wrap_w = (rect.width() - 2.0 * pad - indent).max(4.0);
         let mut job = cell_job(text.clone(), font.clone(), color, wrap_w, slant);
-        job.direction = direction;
-        job.halign_min_is_start = false;
+        crate::text_direction::set_direction(&mut job, direction);
         job.halign = match painted_halign(halign, geo.rtl) {
             HAlign::Center | HAlign::CenterAcross => egui::Align::Center,
             HAlign::Right => egui::Align::RIGHT,
@@ -432,8 +431,7 @@ fn paint_cell(q: &QuadrantPaint<'_>, painted: &(CellRef, Rect, Look, Option<CfLo
     let font = small.unwrap_or(font);
     let layout = |text: String| {
         let mut job = cell_job(text, font.clone(), color, f32::INFINITY, slant);
-        job.direction = direction;
-        job.halign_min_is_start = false;
+        crate::text_direction::set_direction(&mut job, direction);
         p.layout_job(job)
     };
     let mut galley = layout(first_line.clone());
@@ -528,7 +526,7 @@ fn paint_cell(q: &QuadrantPaint<'_>, painted: &(CellRef, Rect, Look, Option<CfLo
         // Upright (±90°) wrapped text wraps to the row height: lines then stack across the column.
         let galley = if can_wrap && st.align.wrap && st.align.rotation.abs() == 90 {
             let mut job = cell_job(text.clone(), font.clone(), color, (rect.height() - 2.0 * pad).max(4.0), slant);
-            job.direction = direction;
+            crate::text_direction::set_direction(&mut job, direction);
             p.layout_job(job)
         } else {
             galley.clone()

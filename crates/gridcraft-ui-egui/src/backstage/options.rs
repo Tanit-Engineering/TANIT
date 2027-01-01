@@ -32,6 +32,7 @@ pub(super) fn options(app: &mut SheetApp, ui: &mut Ui) {
         app.toggle_autosave();
     }
     #[cfg(not(target_arch = "wasm32"))]
+    #[cfg(feature = "standalone")]
     agents_options(app, ui, lang);
     let Some((calc, view)) = app.session.active().map(|d| (d.wb.calc.clone(), d.wb.view)) else { return };
     ui.add_space(18.0);
@@ -64,7 +65,7 @@ pub(super) fn options(app: &mut SheetApp, ui: &mut Ui) {
 /// The Agents section: the shared Agents page over the saved agent settings, with the suite's
 /// `AI-MCP` flag (the ArtCraft Launcher's switch decides; the page has no switch of its own).
 /// A change runs `options.agents`, which saves it where `gridcraft-cli mcp` reads it.
-#[cfg(not(target_arch = "wasm32"))]
+#[cfg(all(feature = "standalone", not(target_arch = "wasm32")))]
 fn agents_options(app: &mut SheetApp, ui: &mut Ui, lang: Language) {
     use craft_automation::agents::AgentSettings;
     use craft_automation::ui::agents::AgentsPage;

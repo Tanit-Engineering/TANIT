@@ -127,7 +127,7 @@ impl SheetApp {
     }
 
     /// The cell draft belongs to a window or workbook other than the one showing.
-    pub(super) fn draft_elsewhere(&self) -> bool {
+    pub(crate) fn draft_elsewhere(&self) -> bool {
         self.editor.as_ref().is_some_and(|ed| {
             self.session.active().map(|d| d.uid) != Some(ed.doc) || ed.window.is_some_and(|w| self.session.active_window() != Some(w))
         })

@@ -237,9 +237,14 @@ fn request_grid_ime(app: &SheetApp, ctx: &egui::Context, resp: &egui::Response, 
         }
         *g
     });
-    ctx.output_mut(|o| {
-        o.ime = Some(egui::output::IMEOutput::new(resp.id, generation, egui::IMEPurpose::Normal, rect, cursor_rect));
-    });
+    #[cfg(feature = "standalone")]
+    let ime = egui::output::IMEOutput::new(resp.id, generation, egui::IMEPurpose::Normal, rect, cursor_rect);
+    #[cfg(not(feature = "standalone"))]
+    let ime = {
+        let _ = generation;
+        egui::output::IMEOutput { purpose: egui::IMEPurpose::Normal, rect, cursor_rect, should_interrupt_composition: gained_focus }
+    };
+    ctx.output_mut(|o| o.ime = Some(ime));
 }
 
 /// The F8 selection modes' part of a key press. Extend mode makes the navigation keys extend from

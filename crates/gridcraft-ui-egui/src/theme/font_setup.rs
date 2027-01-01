@@ -18,7 +18,9 @@ pub struct CraftFont {
 impl CraftFont {
     /// CJK fallback faces share the primary baseline; symbols keep their centered metrics.
     fn font_data(&self) -> FontData {
+        #[cfg_attr(not(feature = "standalone"), allow(unused_mut))]
         let mut data = FontData::from_static(self.bytes);
+        #[cfg(feature = "standalone")]
         data.tweak.set_baseline_fallback(
             self.scripts
                 .iter()
@@ -529,8 +531,11 @@ pub(super) fn font_definitions_impl(
     // The framework's signature family follows the proportional one; a family left out draws
     // missing-glyph boxes. Its semibold role falls back to the proportional family when the
     // definitions have no semibold family.
-    let proportional = fonts.families.get(&FontFamily::Proportional).cloned().unwrap_or_default();
-    fonts.families.insert(craft_ui::fonts::FontRef::signature().family(), proportional);
+    #[cfg(feature = "standalone")]
+    {
+        let proportional = fonts.families.get(&FontFamily::Proportional).cloned().unwrap_or_default();
+        fonts.families.insert(craft_ui::fonts::FontRef::signature().family(), proportional);
+    }
     // Installed workbook fonts, so a cell's chosen font actually renders in it. They are bound
     // after the proportional chain has the script faces, which their chains end with.
     for (family, faces) in installed {

@@ -1,9 +1,11 @@
+#[cfg(feature = "standalone")]
 use craft_ui::shell::embed::CloseDecision;
 use gridcraft_engine::cmd::file::{SaveLosses, save_losses, xlsx_save_losses};
 
 use super::{AfterSave, Json, PendingSave, SaveAnswer, SaveLossAnswer, SaveRequest, SheetApp, json};
 
 impl SheetApp {
+    #[cfg(feature = "standalone")]
     /// The root window was asked to close (the close button, Alt+F4, the OS quitting the app): whether it closes
     /// now. A running print job holds it. With a native window per workbook the close is that window's
     /// ([`crate::doc_windows`]) unless the app is quitting. Otherwise unsaved changes hold it while they are asked
@@ -55,7 +57,9 @@ impl SheetApp {
             }
             None => {
                 self.allow_close = true;
-                ctx.send_viewport_cmd_to(egui::ViewportId::ROOT, egui::ViewportCommand::Close);
+                if !self.embedded {
+                    ctx.send_viewport_cmd_to(egui::ViewportId::ROOT, egui::ViewportCommand::Close);
+                }
             }
         }
     }

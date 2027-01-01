@@ -1,4 +1,5 @@
 #[cfg(not(target_arch = "wasm32"))]
+#[cfg(all(feature = "standalone", not(target_arch = "wasm32")))]
 use super::updates_ui;
 use super::{SheetApp, desktop_theme};
 
@@ -31,7 +32,7 @@ impl SheetApp {
     /// web). A found release opens the update prompt; nothing is shown when GridCraft is current.
     /// A nightly channel has no update feed of its own: the Launcher installs and replaces it.
     pub fn start_update_check(&mut self) {
-        #[cfg(not(target_arch = "wasm32"))]
+        #[cfg(all(feature = "standalone", not(target_arch = "wasm32")))]
         if crate::channel::stable_services_allowed() {
             updates_ui::start(self, false);
         }
@@ -45,7 +46,7 @@ impl SheetApp {
             self.message = Some((crate::channel::name().into(), "GridCraft Nightly is updated by ArtCraft Launcher.".into()));
             return;
         }
-        #[cfg(not(target_arch = "wasm32"))]
+        #[cfg(all(feature = "standalone", not(target_arch = "wasm32")))]
         updates_ui::start(self, true);
         #[cfg(target_arch = "wasm32")]
         {
@@ -57,7 +58,7 @@ impl SheetApp {
     /// exited (a no-op on the web, and when no update is ready). Call it in `on_exit` when the
     /// process ends there, since the app is then never dropped.
     pub fn start_pending_update(&mut self) {
-        #[cfg(not(target_arch = "wasm32"))]
+        #[cfg(all(feature = "standalone", not(target_arch = "wasm32")))]
         updates_ui::start_pending_update(self);
     }
 }

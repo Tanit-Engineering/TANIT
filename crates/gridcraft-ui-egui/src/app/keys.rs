@@ -1,7 +1,7 @@
 use super::{Json, SheetApp, backstage, json, keytips};
 
 impl SheetApp {
-    pub(super) fn ribbon_keys(&mut self, ctx: &egui::Context) {
+    pub(crate) fn ribbon_keys(&mut self, ctx: &egui::Context) {
         let before = self.keytips.prefix().map(str::to_string);
         let enabled = self.editor.is_none()
             && self.dialog.is_none()

@@ -4,7 +4,7 @@
 
 use egui::{Color32, Painter, Rect};
 
-use crate::theme::{Cat, Tokens};
+use crate::theme::Tokens;
 
 /// The glyph on a Function Library book ([]).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -288,11 +288,49 @@ pub fn paint_on_sheet(p: &Painter, rect: Rect, icon: Icon, _c: Color32) {
 /// Draws  into  (square-ish), in colour , with palette .
 fn paint_with(p: &Painter, rect: Rect, icon: Icon, _c: Color32, pal: &Palette) {
     tanit_look::install_tables();
-    let dark = p.ctx().style().visuals.dark_mode;
+    let dark = p.ctx().global_style().visuals.dark_mode;
     let name = icon.svg_name();
     if let Some(accent) = pal.accent {
         tanit_ui_kit::icons::paint_tinted(p, rect, name, 1.0, accent, 0.85);
     } else {
         tanit_ui_kit::icons::paint_on(p, rect, name, Some(dark), 1.0);
     }
+}
+
+/// Icons offered by Insert › Icons, by name.
+pub const LIBRARY: &[(&str, Icon)] = &[
+    ("check", Icon::Check),
+    ("close", Icon::Close),
+    ("plus", Icon::Plus),
+    ("minus", Icon::Minus),
+    ("chart", Icon::Chart),
+    ("line chart", Icon::ChartLine),
+    ("pie chart", Icon::ChartPie),
+    ("scatter", Icon::ChartScatter),
+    ("table", Icon::Table),
+    ("sum", Icon::Sum),
+    ("filter", Icon::Filter),
+    ("lock", Icon::Lock),
+    ("comment", Icon::Comment),
+    ("note", Icon::Note),
+    ("picture", Icon::Picture),
+    ("book", Icon::Book),
+    ("folder", Icon::Folder),
+    ("search", Icon::Search),
+    ("calculator", Icon::Calc),
+    ("link", Icon::Link),
+    ("pen", Icon::Pen),
+    ("share", Icon::Share),
+    ("settings", Icon::Settings),
+    ("home", Icon::Home),
+    ("save", Icon::Save),
+    ("theme", Icon::Theme),
+    ("shapes", Icon::Shapes),
+    ("text", Icon::TextBox),
+    ("trace", Icon::Trace),
+    ("validation", Icon::Validation),
+];
+
+pub fn from_name(name: &str) -> Option<Icon> {
+    LIBRARY.iter().find(|(n, _)| n.eq_ignore_ascii_case(name)).map(|(_, i)| *i)
 }

@@ -144,6 +144,17 @@ pub(crate) fn wrapped_cell_text_y(valign: VAlign, rect: Rect, gh: f32, z: f32) -
     }
 }
 
+/// Whether a fallback face sits on the primary baseline; only the fork egui records it.
+fn baseline_aligned(glyph: &egui::epaint::text::Glyph) -> bool {
+    #[cfg(feature = "standalone")]
+    return glyph.font_face_align == egui::epaint::text::FallbackAlign::Baseline;
+    #[cfg(not(feature = "standalone"))]
+    {
+        let _ = glyph;
+        false
+    }
+}
+
 /// Bounds of the primary font's line boxes, excluding extra row height added only for fallbacks.
 /// Centered fallbacks do not identify that baseline; empty or centered-only rows use their layout bounds.
 pub(crate) fn galley_baseline_bounds(galley: &egui::Galley) -> (f32, f32) {
@@ -151,8 +162,7 @@ pub(crate) fn galley_baseline_bounds(galley: &egui::Galley) -> (f32, f32) {
         row.glyphs
             .iter()
             .find(|glyph| {
-                glyph.font_face_align == egui::epaint::text::FallbackAlign::Baseline
-                    || (glyph.font_face_ascent == glyph.font_ascent && glyph.font_face_height == glyph.font_height)
+                baseline_aligned(glyph) || (glyph.font_face_ascent == glyph.font_ascent && glyph.font_face_height == glyph.font_height)
             })
             .map_or((row.rect().top(), row.rect().bottom()), |glyph| {
                 let top = row.pos.y + glyph.pos.y - glyph.font_ascent;
