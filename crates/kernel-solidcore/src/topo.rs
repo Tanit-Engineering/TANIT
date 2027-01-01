@@ -11,10 +11,10 @@ use std::cell::OnceCell;
 use std::collections::{BTreeMap, HashMap, HashSet};
 use tanit_geom::prelude::*;
 
-use tanitcore_record::Vec3;
-use tanitcore_record::brep::{Brep, Loop};
 use tanit_geom::{Mesh, UnitVec3};
 use tanit_kernel_api::{EdgeExact, FaceExact, Queries};
+use tanitcore_record::Vec3;
+use tanitcore_record::brep::{Brep, Loop};
 
 use crate::Result;
 use crate::body::Body;

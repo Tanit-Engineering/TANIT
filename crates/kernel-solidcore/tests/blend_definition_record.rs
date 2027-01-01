@@ -5,10 +5,10 @@
 // The adapter's own tests and examples, written against the router's name for it.
 extern crate tanit_kernel_solidcore as tanit_kernel;
 
-use tanitcore_record::Vec3;
-use tanitcore_record::brep::{Brep, Surface};
 use tanit_geom::prelude::*;
 use tanit_kernel::*;
+use tanitcore_record::Vec3;
+use tanitcore_record::brep::{Brep, Surface};
 
 /// The faces of a record that are blends by their definition.
 fn blends(record: &Brep) -> Vec<usize> {

@@ -24,10 +24,10 @@ use cad_geom::det::DetMath;
 use std::collections::HashMap;
 use tanit_geom::prelude::*;
 
+use tanit_geom::bspline::{CurveN, HPoint, NurbsSurface};
 use tanitcore_ops::eval_surface::ExactSurface;
 use tanitcore_record::Vec3;
 use tanitcore_record::brep::{self as b, Brep};
-use tanit_geom::bspline::{CurveN, HPoint, NurbsSurface};
 
 use crate::body::Body;
 use crate::history::FaceOrigin;

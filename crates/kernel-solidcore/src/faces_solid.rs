@@ -3,10 +3,10 @@
 //! tanitcore-step's writer and read back with TANIT's own STEP import, so the body is made and
 //! checked like any imported part; the kernel layer's own builder will replace that round trip.
 
+use tanit_kernel_api::faces::{self, Frame};
 use tanitcore_step::geom::{BSplineCurve, Curve, CurveForm, KnotSpec, Logical, Placement, Surface};
 use tanitcore_step::p21::Param;
 use tanitcore_step::write::{GeomWriter, Writer};
-use tanit_kernel_api::faces::{self, Frame};
 
 use crate::body::Body;
 use crate::{KernelError, Result};

@@ -19,11 +19,11 @@ use cad_geom::det::DetMath;
 use std::collections::BTreeSet;
 use tanit_geom::prelude::*;
 
+use tanit_geom::bspline::{HPoint, NurbsSurface};
+use tanit_kernel_api::refusals::NoCroppedSlab;
 use tanitcore_ops::eval_curve::ExactCurve;
 use tanitcore_record::brep::{self as b, Brep, Curve2};
 use tanitcore_record::{Plane, Region2, Seg2, Vec2, Vec3};
-use tanit_geom::bspline::{HPoint, NurbsSurface};
-use tanit_kernel_api::refusals::NoCroppedSlab;
 
 use crate::body::Body;
 use crate::history::{Change, EdgeOrigin, EdgeProv, FaceOrigin, FaceProv, History};
@@ -3312,8 +3312,8 @@ mod imp {
     /// folds over itself, or equal to it, where it collapses to a line. Each names the limit the
     /// kernel found. Anything else stays SMLib's own error.
     fn offset_refused(d: f64, e: tanit_smlib::Error) -> KernelError {
-        use tanitcore_ops::{Error as Ops, OffsetRefusal as Why};
         use tanit_smlib::Error as Sm;
+        use tanitcore_ops::{Error as Ops, OffsetRefusal as Why};
         let mm = crate::blend::trimmed_mm;
         let words = match &e {
             Sm::WallFolds { largest: Some(largest), .. } if largest.is_finite() && *largest > 0.0 => Some(format!(

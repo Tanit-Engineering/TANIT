@@ -246,9 +246,7 @@ pub fn program() -> Result<std::path::PathBuf, String> {
 
 /// Whether `program` is the CLI's own name, `tanit-cli` (or legacy `tanit-cli`).
 fn is_cli_name(program: &std::ffi::OsStr) -> bool {
-    std::path::Path::new(program)
-        .file_stem()
-        .is_some_and(|stem| stem.eq_ignore_ascii_case("tanit-cli") || stem.eq_ignore_ascii_case("tanit-cli"))
+    std::path::Path::new(program).file_stem().is_some_and(|stem| stem.eq_ignore_ascii_case("tanit-cli") || stem.eq_ignore_ascii_case("tanit-cli"))
 }
 
 /// A kernel handed to the router: [`compiled_kernels`]'s element type.

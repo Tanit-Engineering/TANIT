@@ -7,8 +7,8 @@
 
 use std::f64::consts::PI;
 
-use tanitcore_record::Vec3;
 use tanit_geom::MeshGeom;
+use tanitcore_record::Vec3;
 
 use crate::*;
 

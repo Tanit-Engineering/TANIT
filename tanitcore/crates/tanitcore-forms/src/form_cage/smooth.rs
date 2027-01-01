@@ -5,8 +5,8 @@
 
 use super::projection::bounded;
 use super::{bad, unit, MAX_FACES, MAX_POINTS};
-use tanitcore_kernel::{Result, Vec3};
 use std::collections::{BTreeMap, BTreeSet};
+use tanitcore_kernel::{Result, Vec3};
 
 /// The most iterations one call runs.
 const MAX_ITERATIONS: usize = 100;

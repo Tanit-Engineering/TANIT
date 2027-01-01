@@ -553,10 +553,7 @@ mod tests {
     #[test]
     fn workspace_tests_leave_out_the_matrix_sample() {
         let not_sample = crate::test_nextest::NOT_MATRIX_SAMPLE;
-        assert_eq!(
-            workspace_filter(&set(&["tanit-engine", "tanit-io"])),
-            format!("(package(=tanit-engine) | package(=tanit-io)) & {not_sample}")
-        );
+        assert_eq!(workspace_filter(&set(&["tanit-engine", "tanit-io"])), format!("(package(=tanit-engine) | package(=tanit-io)) & {not_sample}"));
     }
 
     #[test]

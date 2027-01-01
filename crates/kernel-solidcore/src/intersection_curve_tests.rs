@@ -132,9 +132,9 @@ fn a_spline_wall_of_several_spans_meets_a_crossing_wall() {
 /// ends at either chord tolerance and orientation.
 #[test]
 fn crossing_sheets_give_the_trimmed_line_at_its_two_ends() {
-    use tanitcore_record::{Plane, Seg2, Vec2, Vec3};
     use std::f64::consts::{FRAC_PI_2, FRAC_PI_4};
     use tanit_geom::prelude::*;
+    use tanitcore_record::{Plane, Seg2, Vec2, Vec3};
 
     let mut point_counts = Vec::new();
     for x in [Vec3::new(1.0, 0.0, 0.0), Vec3::new(0.6, 0.0, 0.8)] {

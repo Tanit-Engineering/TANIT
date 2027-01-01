@@ -5,8 +5,8 @@ use std::collections::HashMap;
 use std::hash::{Hash, Hasher};
 use tanit_geom::prelude::*;
 
-use tanitcore_record::Vec3;
 use tanit_geom::Mesh;
+use tanitcore_record::Vec3;
 
 use crate::body::Body;
 use crate::{KernelError, Result};

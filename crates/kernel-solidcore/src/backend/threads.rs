@@ -1,12 +1,12 @@
 //! solidcore's thread catalogue ([`Threads`]): each the tanitcore-ops call that gives it; its values
 //! and refusals are the record's already.
 
+use tanit_kernel_api::threads::Threads;
 use tanitcore_ops::threads;
 use tanitcore_record::threads::{
     CatalogueItem, CatalogueThread, ClassLimits, CustomProfile, DefaultDrill, FitRule, TapDrill, ThreadClass, ThreadGroove, ThreadItem,
     ThreadRefusal, ThreadSide,
 };
-use tanit_kernel_api::threads::Threads;
 
 use super::Solidcore;
 

@@ -77,6 +77,7 @@ pub const SKIPPED_FUNCTIONS: &[(&str, &str)] = &[
         "crates/doc/src/document.rs:MeshData::generate_crease_normals",
         "mesh bodies: explicit shading metadata; positions, triangles and model decisions are unchanged",
     ),
+    ("crates/doc/src/appearance.rs:MeshTexture::eq", "mesh bodies: compares imported mesh source-array identities"),
     ("crates/doc/src/document.rs:MeshData::eq", "mesh bodies: compares imported mesh source-array identities"),
     ("crates/doc/src/construct.rs:lies_on_mesh", "mesh bodies: whether a face pick landed on a mesh body, which has no faces"),
     ("crates/doc/src/eval.rs:ImportDigests::of", "mesh-body imports: retained content identities, not tessellated-solid decisions"),

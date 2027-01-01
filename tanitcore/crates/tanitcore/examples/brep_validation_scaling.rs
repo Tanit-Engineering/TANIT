@@ -1,6 +1,7 @@
 //! Reproducible #431 scaling probe. Builds disjoint planar sheet faces with full
 //! face/loop/edge/vertex-use topology, then times only the validation calls.
 //! Run: `cargo run --profile difftest -p solidcore --example brep_validation_scaling -- 1000 8000 50002`
+use std::time::Instant;
 use tanitcore::curve::curve::Curve;
 use tanitcore::curve::line::Line;
 use tanitcore::geom::assert_array::AssertArray;
@@ -19,7 +20,6 @@ use tanitcore::topology::{
     VertexuseOwner,
 };
 use tanitcore::{EntityRef, Kernel, Point2, Result, Vec3};
-use std::time::Instant;
 
 fn key(e: EntityRef) -> ObjectRef {
     let (t, kind, i) = match e {

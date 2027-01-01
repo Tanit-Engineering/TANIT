@@ -2,9 +2,9 @@
 
 use super::{bad, validate_branch_count};
 use crate::form_cage::{CageGeometry, MAX_FACES, MAX_POINTS};
+use std::collections::{BTreeMap, BTreeSet};
 use tanitcore_kernel::eval::vec::VecExt;
 use tanitcore_kernel::{Result, Vec3};
-use std::collections::{BTreeMap, BTreeSet};
 
 /// An ordered port with existing control indices and their coordinates.
 pub struct Port {

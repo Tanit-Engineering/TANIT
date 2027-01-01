@@ -2,10 +2,10 @@
 //! surfaces and edges (never its mesh): the proof a hole callout takes to skip measuring the
 //! material in a hole's space (`tanit-doc`, `drawing::hole_callout`).
 
+use tanit_geom::Aabb3;
 use tanitcore_record::Vec3;
 use tanitcore_record::brep::blend::BlendDefinition;
 use tanitcore_record::brep::{Brep, Curve, Face, Loop, Surface};
-use tanit_geom::Aabb3;
 
 use crate::Body;
 

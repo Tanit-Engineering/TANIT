@@ -173,8 +173,7 @@ fn ao_comparison(ground: u32) -> Result<(), Box<dyn std::error::Error>> {
         2 => "ao-ground-projection",
         _ => "ao-baseline",
     };
-    let output =
-        std::env::var_os("TANIT_BENCH_OUTPUT_DIR").map(std::path::PathBuf::from).ok_or("set TANIT_BENCH_OUTPUT_DIR to an output folder")?;
+    let output = std::env::var_os("TANIT_BENCH_OUTPUT_DIR").map(std::path::PathBuf::from).ok_or("set TANIT_BENCH_OUTPUT_DIR to an output folder")?;
     std::fs::create_dir_all(&output)?;
     std::fs::write(output.join(format!("{label}-comparison.json")), serde_json::to_vec_pretty(&result)?)?;
     println!("{label} comparison completed: {} {:?}", info.name, info.backend);

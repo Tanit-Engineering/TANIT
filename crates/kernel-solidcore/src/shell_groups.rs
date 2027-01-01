@@ -1,8 +1,8 @@
 //! Shared direction normalisation.
 
-use tanitcore_record::Vec3;
 use tanit_geom::Aabb3;
 use tanit_geom::prelude::*;
+use tanitcore_record::Vec3;
 
 pub(crate) fn unit(v: Vec3) -> Option<Vec3> {
     let scale = v.x.abs().max(v.y.abs()).max(v.z.abs());

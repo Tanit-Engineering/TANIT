@@ -1,6 +1,6 @@
 use cad_geom::det::DetMath;
-use tanitcore_record::Vec3;
 use tanit_geom::prelude::*;
+use tanitcore_record::Vec3;
 
 use super::{Change, EdgeOrigin, EdgeProv, FaceOrigin, FaceProv, History, Side};
 use crate::history::BodyHistory;
@@ -288,8 +288,8 @@ fn collinear_profile_lines_extrude_into_one_side_face() {
 /// history. A partial turn still has its two separately named caps.
 #[test]
 fn joined_revolve_arcs_keep_every_profile_origin_and_partial_turn_caps() {
-    use tanitcore_record::{Loop2, Plane, Region2, Seg2, Vec2};
     use std::f64::consts::{FRAC_PI_2, PI, TAU};
+    use tanitcore_record::{Loop2, Plane, Region2, Seg2, Vec2};
 
     let region = Region2 {
         outer: Loop2 {

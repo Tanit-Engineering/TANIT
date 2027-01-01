@@ -10,11 +10,11 @@
     clippy::float_arithmetic
 )]
 
+use std::f64::consts::{FRAC_PI_2, PI, TAU};
 use tanitcore_ops::cancel::{within, CancelToken};
 use tanitcore_ops::curve::{closest_point, closest_point_over, ellipse_closest, EllipseTarget};
 use tanitcore_ops::Error;
 use tanitcore_record::brep::{Curve, Frame};
-use std::f64::consts::{FRAC_PI_2, PI, TAU};
 
 fn ellipse(origin: [f64; 3], a: f64, b: f64) -> Curve {
     Curve::Ellipse {

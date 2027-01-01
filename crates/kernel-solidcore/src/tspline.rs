@@ -9,9 +9,9 @@
 use cad_geom::det::DetMath;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 
+use tanit_geom::bspline::{HPoint, NurbsSurface, SplineError, bezier_segment};
 use tanitcore_nurbs::tspline::{BezierPatch, TSpline};
 use tanitcore_record::brep as b;
-use tanit_geom::bspline::{HPoint, NurbsSurface, SplineError, bezier_segment};
 
 use crate::body::Body;
 use crate::surfaces::{Parts, spline_curve, spline_surface, surface_body, uv_line};
@@ -307,10 +307,10 @@ fn patch_faces(patches: &[BezierPatch]) -> Result<Parts> {
 
 #[cfg(test)]
 mod tests {
-    use tanitcore_nurbs::tspline::{Cut, TSpline, Tensor};
-    use tanitcore_record::Vec3;
     use tanit_geom::bspline::{HPoint, NurbsSurface};
     use tanit_geom::prelude::*;
+    use tanitcore_nurbs::tspline::{Cut, TSpline, Tensor};
+    use tanitcore_record::Vec3;
 
     use super::tspline_sheet;
     use crate::fuzz::Rng;
@@ -439,11 +439,11 @@ mod tests {
     }
     #[test]
     fn fitted_planar_tensor_sheets_use_regular_supports_with_exact_rational_trims() {
+        use tanit_feature_forms::primitives::Parameters;
+        use tanit_geom::bspline::HPoint;
         use tanitcore_ops::eval_curve::ExactCurve;
         use tanitcore_ops::eval_surface::ExactSurface;
         use tanitcore_record::brep::{self as b, Curve2};
-        use tanit_feature_forms::primitives::Parameters;
-        use tanit_geom::bspline::HPoint;
         let cage = Parameters { kind: "plane".into(), dimensions: [10.0; 3], segments: [1; 3], ..Default::default() }.build().unwrap();
         let fitted = cage.fit_patches(0.05).unwrap().patches.remove(0);
         let controls = fitted
@@ -602,10 +602,10 @@ mod tests {
 
     #[test]
     fn dissolved_subdivision_cusps_use_exact_pole_charts_and_close_as_cad() {
+        use tanit_feature_forms::primitives::Parameters;
         use tanitcore_ops::eval_curve::ExactCurve;
         use tanitcore_ops::eval_surface::ExactSurface;
         use tanitcore_record::brep;
-        use tanit_feature_forms::primitives::Parameters;
         let cube = Parameters { segments: [1; 3], dimensions: [10.0; 3], ..Default::default() }.build().unwrap();
         let cage = cube.dissolve_edge([cube.faces[0][0], cube.faces[0][1]]).unwrap();
         assert!(cage.faces.iter().any(|face| face.len() > 4));
@@ -644,10 +644,10 @@ mod tests {
 
     #[test]
     fn recharted_leaf_trims_keep_original_curves_and_exact_native_pcurves() {
+        use tanit_feature_forms::primitives::Parameters;
         use tanitcore_ops::eval_curve::ExactCurve;
         use tanitcore_ops::eval_surface::ExactSurface;
         use tanitcore_record::brep;
-        use tanit_feature_forms::primitives::Parameters;
         let mut cage = Parameters { kind: "face".into(), dimensions: [10.0; 3], segments: [2; 3], ..Default::default() }.build().unwrap();
         cage.points[2].z = 2.0;
         let source = cage.fit_patches(0.05).unwrap().patches.remove(0);

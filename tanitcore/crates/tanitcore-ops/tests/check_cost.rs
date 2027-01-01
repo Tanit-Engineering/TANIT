@@ -129,9 +129,9 @@ fn a_decoded_holed_plates_check_bounds_its_trims_in_closed_form() {
 #[test]
 #[allow(clippy::disallowed_methods)] // independent exact volume oracle, not ops computing geometry
 fn smooth_polygon_prism_chamfer_avoids_cached_curve_intersections() {
+    use std::f64::consts::PI;
     use tanitcore_ops::blend::{blend, Blend, Corners};
     use tanitcore_ops::pick;
-    use std::f64::consts::PI;
 
     let apothem = 50.0_f64;
     let height = 10.0_f64;
@@ -243,9 +243,9 @@ fn smooth_polygon_prism_chamfer_avoids_cached_curve_intersections() {
 #[test]
 #[allow(clippy::disallowed_methods)] // independent exact volume oracle, not ops computing geometry
 fn smooth_polygon_prism_round_avoids_cached_curve_intersections() {
+    use std::f64::consts::{FRAC_PI_2, PI};
     use tanitcore_ops::blend::{blend, Blend, Corners};
     use tanitcore_ops::pick;
-    use std::f64::consts::{FRAC_PI_2, PI};
 
     struct ResetFixes;
     impl Drop for ResetFixes {

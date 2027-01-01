@@ -12,11 +12,11 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use std::time::Instant;
 
-use tanitcore_record::Vec3;
 use tanit_kernel::{
     Body, BoolOp, ImportStore, boolean, box_solid, cylinder, decode_native_body, encode_native_body, step_export, step_import, wait_for_kept_imports,
     with_import_store,
 };
+use tanitcore_record::Vec3;
 
 #[global_allocator]
 static ALLOC: dhat::Alloc = dhat::Alloc;

@@ -5,10 +5,10 @@
 use cad_geom::det::DetMath;
 use std::f64::consts::PI;
 
-use tanitcore_record::brep::{Loop, Surface};
-use tanitcore_record::{Loop2, Plane, Region2, Vec2, Vec3};
 use tanit_geom::prelude::*;
 use tanit_kernel_api::ExactBound;
+use tanitcore_record::brep::{Loop, Surface};
+use tanitcore_record::{Loop2, Plane, Region2, Vec2, Vec3};
 
 use super::{assemble, body_from_exact, exact_body, exact_exported};
 use crate::{Body, BoolOp, measure_mass};

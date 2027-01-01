@@ -3,14 +3,14 @@
 //! outline with N/4 square holes; both make one body of about N side faces.
 //! Run: `cargo run --release -p solidcore --example linear_sweep_scaling -- [holes] [all] 250 1000 4000`
 //! (`all`: every `UpstreamFixes` flag on, as TANIT runs).
+use std::f64::consts::TAU;
+use std::time::Instant;
 use tanitcore::curve::curve::Curve;
 use tanitcore::kernel::{Kernel, KernelOptions, UpstreamFixes};
 use tanitcore::math::det;
 use tanitcore::primitive::api_curves::create_line_segment;
 use tanitcore::sweep::api_brep::create_linear_sweep;
 use tanitcore::{Result, Vec3};
-use std::f64::consts::TAU;
-use std::time::Instant;
 
 fn line(a: (f64, f64), b: (f64, f64)) -> Result<Curve> {
     Ok(Curve::from(create_line_segment(

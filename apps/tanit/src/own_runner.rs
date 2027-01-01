@@ -26,9 +26,7 @@ pub const ENV: &str = "WINDOW_RUNNER";
 /// for, or entered after a failed start), which runs eframe's, so a start our runner can't make
 /// still has a way in.
 pub fn chosen(safe_graphics: bool) -> bool {
-    let setting = std::env::var("TANIT_WINDOW_RUNNER")
-        .or_else(|_| std::env::var("TANIT_WINDOW_RUNNER"))
-        .ok();
+    let setting = std::env::var("TANIT_WINDOW_RUNNER").or_else(|_| std::env::var("TANIT_WINDOW_RUNNER")).ok();
     chosen_from(setting.as_deref(), safe_graphics)
 }
 

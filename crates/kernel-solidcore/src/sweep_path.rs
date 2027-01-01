@@ -5,8 +5,8 @@
 //! SMLib's sweep along the lines between them ([`sweep_path_with`]).
 
 use cad_geom::det::DetMath;
-use tanitcore_record::{Plane, Region2, Seg2, Vec2, Vec3};
 use tanit_geom::prelude::*;
+use tanitcore_record::{Plane, Region2, Seg2, Vec2, Vec3};
 
 use crate::body::Body;
 use crate::numbered::NumberedLoop;

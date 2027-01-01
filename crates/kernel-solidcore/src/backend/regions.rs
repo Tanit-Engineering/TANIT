@@ -2,9 +2,9 @@
 //! [`crate::planar_regions_boolean`], the loop offset of [`crate::offset_loop`] and the point
 //! classification of [`crate::region_place`].
 
+use tanit_kernel_api::{BoolOp, PlanarFaceOn, PlaneDirection, RegionPlace, Regions};
 use tanitcore_ops::prism;
 use tanitcore_record::{Loop2, Plane, Region2, Seg2, Vec2};
-use tanit_kernel_api::{BoolOp, PlanarFaceOn, PlaneDirection, RegionPlace, Regions};
 
 use super::Solidcore;
 use crate::{Body, Result};
@@ -49,8 +49,8 @@ impl Regions for Solidcore {
 
 #[cfg(test)]
 mod tests {
-    use tanitcore_record::{Loop2, Plane, Region2, Seg2, Vec2, Vec3};
     use tanit_kernel_api::{BoolOp, PlaneDirection, RegionPlace, Regions};
+    use tanitcore_record::{Loop2, Plane, Region2, Seg2, Vec2, Vec3};
 
     use crate::backend::Solidcore;
 

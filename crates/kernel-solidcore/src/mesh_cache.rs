@@ -19,9 +19,9 @@
 use std::collections::VecDeque;
 use std::sync::{Arc, Mutex, PoisonError, Weak};
 
+use tanit_geom::Mesh;
 use tanitcore_record::Vec3;
 use tanitcore_record::brep::Brep;
-use tanit_geom::Mesh;
 
 use crate::Result;
 use crate::body::{Body, MeshTolerance};

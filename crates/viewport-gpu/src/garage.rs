@@ -10,11 +10,11 @@ use wgpu::util::DeviceExt;
 
 /// The bundled default garage workshop GLB (Y-up, metres; origin = Large Part Zone centre).
 #[cfg(not(target_arch = "wasm32"))]
-pub const BUNDLED_GARAGE_GLB: &[u8] = include_bytes!("../../../assets/garage/garage_workshop_TANIT.glb");
+pub const BUNDLED_GARAGE_GLB: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/package-inputs/assets/garage/garage_workshop_TANIT.glb"));
 
 /// The bundled 747-8 hangar & 500×500 m yard GLB (Y-up, metres; origin = hangar floor centre).
 #[cfg(not(target_arch = "wasm32"))]
-pub const BUNDLED_HANGAR_GLB: &[u8] = include_bytes!("../../../assets/garage/hangar_747_yard.glb");
+pub const BUNDLED_HANGAR_GLB: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/package-inputs/assets/garage/hangar_747_yard.glb"));
 
 /// Compact vertex for environment meshes: position (mm, Z-up), normal, UV, vertex color (RGB).
 #[repr(C)]

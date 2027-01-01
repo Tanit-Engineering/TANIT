@@ -4811,10 +4811,8 @@ M30
         let origin_tab = app.docs.active_tab();
         let turn = Arc::new(std::sync::atomic::AtomicBool::new(true));
 
-        let (mut req, _reply) = crate::control::ControlRequest::new(
-            "engine.execute",
-            json!({"command": "doc.open", "params": {"path": "part.tanit", "new_tab": true}}),
-        );
+        let (mut req, _reply) =
+            crate::control::ControlRequest::new("engine.execute", json!({"command": "doc.open", "params": {"path": "part.tanit", "new_tab": true}}));
         req.chat_turn = Some(turn.clone());
         assert!(control(&mut app, req).is_none());
         let queued = app

@@ -538,9 +538,9 @@ fn runner_output(
     b: &tanit_smlib::ssi::Surface,
     ms: f64,
 ) -> Outcome {
+    use tanit_smlib::ssi::{CurveType, Surface};
     use tanitcore_ops::eval_curve::ExactCurve;
     use tanitcore_record::brep::Curve2;
-    use tanit_smlib::ssi::{CurveType, Surface};
     let r = match r {
         Ok(r) => r,
         Err(tanit_smlib::Error::Status(s)) => {

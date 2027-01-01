@@ -1,11 +1,11 @@
 //! solidcore's mesh fitting and repair ([`MeshFit`]): tanitcore-ops' `mesh_fit` calls, their
 //! values copied into kernel-api's and their errors kept in solidcore's words.
 
+use tanit_kernel_api::MeshFit;
+use tanit_kernel_api::mesh_fit::{MeshFitError, MeshReconstruction, MeshRepair, MeshRepairReport, ReconstructionKind};
 use tanitcore_ops::Error;
 use tanitcore_ops::mesh_fit;
 use tanitcore_record::Vec3;
-use tanit_kernel_api::MeshFit;
-use tanit_kernel_api::mesh_fit::{MeshFitError, MeshReconstruction, MeshRepair, MeshRepairReport, ReconstructionKind};
 
 use super::Solidcore;
 

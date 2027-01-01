@@ -3,11 +3,11 @@
 //! span (its Bézier pieces): samples propose a circle, and only positive rational Bernstein
 //! bounds accept it.
 use cad_geom::det::DetMath;
+use tanit_geom::bspline::{self, HPoint};
+use tanit_geom::prelude::*;
 use tanitcore_ops::eval_curve::ExactCurve;
 use tanitcore_record::brep::{Brep, Curve};
 use tanitcore_record::{Plane, Seg2, Vec2, Vec3};
-use tanit_geom::bspline::{self, HPoint};
-use tanit_geom::prelude::*;
 
 const MAX_DEGREE: usize = 32;
 /// How far an arc read off a curve may end from the curve's end (mm): half the gap a profile

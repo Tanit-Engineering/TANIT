@@ -5,8 +5,8 @@
 //! cut at their crossings and never refitted. Also the test of whether a record surface is a wall
 //! swept along a direction.
 
-use tanitcore_record::{Plane, Region2, Seg2, Vec2};
 use tanit_geom::prelude::*;
+use tanitcore_record::{Plane, Region2, Seg2, Vec2};
 
 pub use tanitcore_record::{BoundaryLoop, InputBoundary, RegionWithHistory};
 
@@ -42,8 +42,8 @@ pub fn planar_regions_boolean_with_history(a: &[Region2], b: &[Region2], op: Boo
 /// within rounding of it is the boundary. solidcore's
 /// ([`tanitcore_ops::prism::region_place`]).
 pub fn region_place(region: &Region2, p: Vec2) -> Result<tanit_kernel_api::RegionPlace> {
-    use tanitcore_ops::prism::RegionPlace as Place;
     use tanit_kernel_api::RegionPlace;
+    use tanitcore_ops::prism::RegionPlace as Place;
     let place = crate::guard("region place", || {
         tanitcore_ops::prism::region_place(region, p).map_err(|e| match e {
             tanitcore_ops::Error::Argument => KernelError::Invalid("region place: a point that is not finite".into()),
@@ -336,11 +336,11 @@ struct Regions {
 }
 
 mod sheets {
+    use tanit_smlib::{BooleanOp, Brep};
     use tanitcore_record::Loop2;
     use tanitcore_record::Vec3;
     use tanitcore_record::brep::Loop;
     use tanitcore_record::brep::Surface;
-    use tanit_smlib::{BooleanOp, Brep};
 
     use super::*;
     use crate::prism_curve::{Run, projected};

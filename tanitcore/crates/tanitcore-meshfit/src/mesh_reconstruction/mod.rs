@@ -3,8 +3,8 @@
 //!
 //! Deviations: no upstream counterpart. No recursion.
 
-use tanitcore_kernel::math::det;
 use std::collections::{BTreeMap, VecDeque};
+use tanitcore_kernel::math::det;
 
 use tanitcore_kernel::kernel::Kernel;
 use tanitcore_kernel::math::{Vec2, Vec3};

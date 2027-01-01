@@ -485,11 +485,7 @@ fn scoped_update_links_asks_only_for_its_components_host() {
     let mut ids = Vec::new();
     for host in ["selected.example", "other.example"] {
         let id = h.app.run("component.create", json!({"name": host})).unwrap()["component"].as_u64().unwrap();
-        h.app
-            .session
-            .doc_mut()
-            .links
-            .insert(id, tanit_engine::doc::DesignLink { path: format!(r"\\{host}\share\part.tanit"), ..Default::default() });
+        h.app.session.doc_mut().links.insert(id, tanit_engine::doc::DesignLink { path: format!(r"\\{host}\share\part.tanit"), ..Default::default() });
         ids.push(id);
     }
     crate::network_prompt::update_links_for(&mut h.app, Some(vec![ids[0]]));

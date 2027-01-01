@@ -17,8 +17,8 @@
 //! exactly; the network there refuses G1/G2 on two sides that meet at a corner for the same
 //! reason. Everything this module refuses is an error, never a quietly worse surface.
 
-use tanitcore_record::Vec3;
 use tanit_geom::prelude::*;
+use tanitcore_record::Vec3;
 
 use crate::body::Body;
 use crate::bridge::{Frame, bridge};

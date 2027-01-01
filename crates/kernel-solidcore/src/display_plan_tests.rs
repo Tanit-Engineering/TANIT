@@ -2,14 +2,14 @@ use crate::services::tess::EvaluateMesh as _;
 use cad_geom::det::DetMath;
 use std::collections::HashMap;
 
-use tanitcore_record::{Loop2, Plane, Region2, Vec2, Vec3};
 use tanit_geom::Mesh;
+use tanitcore_record::{Loop2, Plane, Region2, Vec2, Vec3};
 
+use tanit_geom::prelude::*;
+use tanit_kernel_api::DisplayPlan as _;
 use tanitcore_record::brep::Curve;
 use tanitcore_tess::PlanStats;
 use tanitcore_tess::TessPlan;
-use tanit_geom::prelude::*;
-use tanit_kernel_api::DisplayPlan as _;
 
 use crate::history::BodyHistory;
 use crate::{Body, BoolOp};
@@ -602,8 +602,8 @@ fn a_thread_root_band_running_out_through_an_end_face_lies_on_its_surface() {
 /// halves measured 1.5% short of the whole). The cut grid now thins its lines to fit.
 #[test]
 fn the_halves_of_a_split_smlib_coil_measure_as_the_whole() {
-    use tanitcore_record::{Loop2, Vec2};
     use tanit_smlib::{BooleanOp, Brep as S};
+    use tanitcore_record::{Loop2, Vec2};
     let coil = smlib_screw(Loop2::circle(Vec2::new(20.0, 0.0), 1.0), 0.0, 4.0, 6.0);
     let Ok(top) = S::make_box([-30.0, -30.0, 12.5], [60.0, 60.0, 30.0]) else { panic!("box") };
     let (Ok(Some(upper)), Ok(Some(lower))) = (coil.boolean(&top, BooleanOp::Intersect), coil.boolean(&top, BooleanOp::Subtract)) else {
@@ -692,8 +692,8 @@ fn a_face_bounded_by_two_short_arcs_keeps_an_area_to_mesh() {
     // inside a 0.5 mm tolerance, so each samples as one segment and the two chords lie on one
     // line, a boundary of no area. Its loop's segments are split until it encloses one.
     use crate::sew::{PartEdge, PartFace, PartUse, Parts, assemble};
-    use tanitcore_record::brep::{Curve, Frame, Surface};
     use std::f64::consts::{PI, TAU};
+    use tanitcore_record::brep::{Curve, Frame, Surface};
     let (r, half) = (1000.0f64, 10.0f64);
     let c = (r * r - half * half).sqrt();
     let circle = |cy: f64| Curve::Circle { frame: Frame { origin: [0.0, cy, 0.0], x_axis: [1.0, 0.0, 0.0], y_axis: [0.0, 1.0, 0.0] }, radius: r };
@@ -1017,8 +1017,8 @@ fn oblique_parameter_trims_stay_on_the_exact_surface_and_split_sewing_keeps_rim_
 }
 #[test]
 fn matched_face_replacement_qualifies_half_spaces_and_keeps_history() {
-    use tanitcore_record::{Loop2, Plane, Vec2};
     use tanit_geom::bspline::{HPoint, NurbsSurface};
+    use tanitcore_record::{Loop2, Plane, Vec2};
     let base = crate::box_solid(Vec3::new(-1.0, -1.0, -2.0), Vec3::new(1.0, 1.0, 0.0)).unwrap();
     let top = (0..base.face_count()).find(|&i| base.planar_face(i).unwrap().normal().z > 0.99).unwrap();
     for cut in [false, true] {

@@ -3,12 +3,12 @@
 use crate::placement;
 use crate::services::brep::{eval, form};
 use cad_geom::det::DetMath;
-use tanitcore_ops::{label, pcurve, record_check as check};
-use tanitcore_record::Vec3;
-use tanitcore_record::brep::*;
 use std::f64::consts::{FRAC_PI_2, TAU};
 use tanit_geom::prelude::*;
 use tanit_kernel_api::Projections as _;
+use tanitcore_ops::{label, pcurve, record_check as check};
+use tanitcore_record::Vec3;
+use tanitcore_record::brep::*;
 
 fn segment(a: f64, b: f64) -> Curve2 {
     Curve2::Spline { knots: vec![a, a, b, b], points: vec![[a, 0.], [b, 1.]] }
@@ -1500,11 +1500,11 @@ fn many_whole_edges_of_a_big_net_pay_for_the_merge_from_one_budget() {
 /// geom's B-spline segments ([`tanit_geom::bspline::segment`]) with the kernel's curve
 /// evaluator as the oracle.
 mod segments {
-    use tanitcore_record::Vec3;
-    use tanitcore_record::brep::Curve;
     use tanit_geom::bspline::{self, HPoint};
     use tanit_geom::prelude::*;
     use tanit_kernel_services::brep::eval::CurveEval;
+    use tanitcore_record::Vec3;
+    use tanitcore_record::brep::Curve;
 
     /// A small deterministic generator for test data.
     struct Lcg(u64);
@@ -1591,14 +1591,14 @@ mod segments {
 /// none), the largest relative difference and how many differ at all.
 mod differential {
     use cad_geom::det::DetMath;
-    use tanitcore_ops::eval_curve::ExactCurve;
-    use tanitcore_ops::eval_surface::{self as ops, ExactSurface};
-    use tanitcore_record::Vec3;
-    use tanitcore_record::brep::{Curve, Frame, Surface};
     use std::collections::BTreeMap;
     use tanit_geom::prelude::*;
     use tanit_kernel_services::brep::eval as svc;
     use tanit_kernel_services::brep::normal_section as svc_section;
+    use tanitcore_ops::eval_curve::ExactCurve;
+    use tanitcore_ops::eval_surface::{self as ops, ExactSurface};
+    use tanitcore_record::Vec3;
+    use tanitcore_record::brep::{Curve, Frame, Surface};
 
     struct Rng(u64);
     impl Rng {

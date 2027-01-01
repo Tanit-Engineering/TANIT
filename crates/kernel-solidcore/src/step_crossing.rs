@@ -3,8 +3,8 @@
 //! cannot read or write the record itself. solidcore's own STEP writer and reader do the work,
 //! as for the Open CASCADE experiment (`backend::occt`); the router installs this at start.
 
-use tanitcore_record::brep::Brep;
 use tanit_kernel_api::{BackendError, RecordMarks, StepCrossing};
+use tanitcore_record::brep::Brep;
 
 use crate::body::Body;
 

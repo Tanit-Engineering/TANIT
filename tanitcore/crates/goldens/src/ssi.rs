@@ -19,8 +19,8 @@ pub mod kernel;
 pub mod polyset;
 pub mod raw;
 pub mod score;
-pub mod tanitcore_ssi_engine;
 pub mod ssi_engine;
+pub mod tanitcore_ssi_engine;
 
 use std::collections::BTreeMap;
 use std::fmt::Write as _;

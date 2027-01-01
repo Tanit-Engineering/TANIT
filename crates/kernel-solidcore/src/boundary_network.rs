@@ -11,14 +11,14 @@
 //! The two-curve bridge with G0–G3 against a sketch's plane is [`crate::boundary`]; this is the
 //! general case: three or four sides, interior curves, 3D curves and edges.
 
+use tanit_geom::bspline::NurbsSurface;
+use tanit_geom::prelude::*;
 use tanitcore_ops::eval_curve::ExactCurve;
 use tanitcore_ops::network::{
     self as ops_net, Beside, BoundaryCurve as OpsCurve, CurveId, EdgePiece, Family, Fitted, NetworkSurfaceRefusal, SourceRefusal,
 };
 use tanitcore_record::brep::Brep;
 use tanitcore_record::{Plane, Seg2, Vec2, Vec3};
-use tanit_geom::bspline::NurbsSurface;
-use tanit_geom::prelude::*;
 
 use crate::body::Body;
 use crate::continuity_order::{Construction, Continuity};

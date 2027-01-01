@@ -299,9 +299,9 @@ mod tests {
     /// On a 2:1 view a bound doubles, and an analytic curve stays analytic.
     #[test]
     fn an_accuracy_on_paper_scales_with_the_view() {
-        use tanitcore_record::Vec2;
         use tanit_geom::drawing_view::{NamedView, ViewFrame};
         use tanit_geom::section::CurveAccuracy;
+        use tanitcore_record::Vec2;
         let frame = ViewFrame::new(NamedView::Front.basis(), "2:1".parse().unwrap(), Vec2::new(50.0, 10.0), Vec2::new(210.0, 148.5)).unwrap();
         let bounded = CurveAccuracy::Bounded { max_deviation_mm: 0.01 };
         assert_eq!(super::accuracy_on_paper(&frame, bounded), CurveAccuracy::Bounded { max_deviation_mm: 0.02 });

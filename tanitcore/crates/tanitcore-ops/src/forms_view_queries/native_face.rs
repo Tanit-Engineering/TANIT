@@ -224,9 +224,9 @@ mod tests {
 
     #[test]
     fn prepare_retains_the_original_surface_evaluation_error() {
+        use std::error::Error;
         use tanitcore::eval::EvalError;
         use tanitcore_record::brep::{Face, VERSION};
-        use std::error::Error;
 
         // A 2x2 net needs at least four U knots for a degree-one surface.
         // The size/shape checks pass so that the surface evaluator sees it.

@@ -8,8 +8,8 @@
 //! is the name the record would give, whichever kernel holds the body and however it orders its
 //! lists.
 
-use tanitcore_record::brep::history::{EdgeOrigin, EdgeProv, FaceOrigin, FaceProv, History, Side};
 use std::collections::HashMap;
+use tanitcore_record::brep::history::{EdgeOrigin, EdgeProv, FaceOrigin, FaceProv, History, Side};
 
 use tanit_kernel_api::HeldHistory;
 
@@ -171,9 +171,9 @@ fn edge_origins_from_faces(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use tanit_kernel_api::{HeldEdge, HeldFace, HeldLoop, HeldRegion, HeldShell, HeldTopology};
     use tanitcore_record::Vec3;
     use tanitcore_record::brep::Brep;
-    use tanit_kernel_api::{HeldEdge, HeldFace, HeldLoop, HeldRegion, HeldShell, HeldTopology};
 
     /// `t` as another kernel might give it: its own ids (not the record's indices) and its lists
     /// in another order.

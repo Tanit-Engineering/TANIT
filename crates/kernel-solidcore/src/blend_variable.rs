@@ -6,9 +6,9 @@
 //! first, which also gives a [`taper`] its room along the edge.
 
 use cad_geom::det::DetMath;
+use tanit_geom::prelude::*;
 use tanitcore_ops::eval_curve::ExactCurve;
 use tanitcore_record::Vec3;
-use tanit_geom::prelude::*;
 
 use crate::blend::{Faces, too_large, unsupported};
 use crate::body::Body;

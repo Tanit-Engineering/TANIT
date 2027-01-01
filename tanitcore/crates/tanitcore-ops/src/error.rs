@@ -1,11 +1,11 @@
 //! Why an operation failed, as data. An application words these for its users; the
 //! [`std::fmt::Display`] here is a plain statement of the variant for logs and tests.
 
+use std::borrow::Cow;
 use tanitcore::error::blend::BlendFailure;
 pub use tanitcore::error::dome::{DomeRefusal, DomeShape};
 use tanitcore::surface::extend::ExtendRefusal;
 use tanitcore::SolidError;
-use std::borrow::Cow;
 
 pub use tanitcore::error::{ErrorClass, FailureCode};
 pub use tanitcore::topology::brep::SolidTest;

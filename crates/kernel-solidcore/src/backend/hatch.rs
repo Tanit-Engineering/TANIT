@@ -1,10 +1,10 @@
 //! solidcore's hatching ([`Hatching`]): the tanitcore-ops calls this crate's callers made before
 //! the interface existed.
 
+use tanit_kernel_api::hatch::Hatching;
 use tanitcore_ops::profile;
 use tanitcore_record::profile::line_family::{Invalid, LineFamily, Mark};
 use tanitcore_record::{Region2, Vec2};
-use tanit_kernel_api::hatch::Hatching;
 
 use super::Solidcore;
 

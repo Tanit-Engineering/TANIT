@@ -263,11 +263,7 @@ fn a_block_matches_the_version_as_semver_reads_it() {
     for listed in ["v1.2.0", "1.2.0+build.7", " 1.2.0 "] {
         let mut index = index_json(&test_key().0);
         index["revoked"] = json!([{"id": "gears", "version": listed, "severity": "block", "reason": "Malware", "sha256": []}]);
-        assert_eq!(
-            run(signed(&index), "tanit://workshop/plugin/maker/gears@1.2.0", None),
-            Err(Refusal::Revoked(Some("Malware".into()))),
-            "{listed}"
-        );
+        assert_eq!(run(signed(&index), "tanit://workshop/plugin/maker/gears@1.2.0", None), Err(Refusal::Revoked(Some("Malware".into()))), "{listed}");
         // Without a version, the blocked one is skipped too: 2.0.0 needs a newer app, so nothing runs.
         assert_eq!(run(signed(&index), "tanit://workshop/plugin/maker/gears", None), Err(Refusal::NeedsNewerApp("99.0.0".into())), "{listed}");
     }

@@ -1432,7 +1432,7 @@ fn draw_opencourant_body(app: &mut SolveApp, ui: &mut egui::Ui) -> bool {
     stop_clicked
 }
 
-const CONSTRAINT_KINDS: [ConstraintKind; 15] = [
+const CONSTRAINT_KINDS: &[ConstraintKind] = &[
     ConstraintKind::Fixed,
     ConstraintKind::Pin,
     ConstraintKind::Roller,
@@ -1450,7 +1450,7 @@ const CONSTRAINT_KINDS: [ConstraintKind; 15] = [
     ConstraintKind::RigidWallImpact,
 ];
 
-const LOAD_KINDS: [LoadKind; 10] = [
+const LOAD_KINDS: &[LoadKind] = &[
     LoadKind::Force,
     LoadKind::Pressure,
     LoadKind::Gravity,

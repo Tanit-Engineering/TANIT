@@ -1,9 +1,9 @@
 //! Issue #616: small boxes joined flush to the walls and floor of a part never change it away
 //! from the box, and a retry that would is refused.
 
-use tanitcore_record::Vec3;
 use tanit_geom::prelude::*;
 use tanit_geom::{Aabb3, Mesh};
+use tanitcore_record::Vec3;
 
 use crate::*;
 

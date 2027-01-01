@@ -2,10 +2,10 @@
 //! (`tanitcore_ops::sweep`) and its sphere, each the call the weld bodies made before the
 //! interface existed, the body it makes taken as its record.
 
-use tanitcore_ops::sweep::{self, Curve};
-use tanitcore_record::brep;
 use tanit_kernel_api::affine::Matrix;
 use tanit_kernel_api::profiles::{ProfileCurve, ProfileRefused, Profiles};
+use tanitcore_ops::sweep::{self, Curve};
+use tanitcore_record::brep;
 
 use super::Solidcore;
 use crate::body::Body;

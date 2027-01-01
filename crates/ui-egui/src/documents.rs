@@ -6131,10 +6131,7 @@ mod tests {
         assert_eq!(tab_tooltip("Untitled", None, false, false), "Not saved yet");
         assert_eq!(tab_tooltip("Untitled", None, true, false), "Untitled\nNot saved yet");
         assert_eq!(tab_tooltip("plate", Some("/srv/designs/plate.tanit"), false, true), "/srv/designs/plate.tanit\nUnsaved changes");
-        assert_eq!(
-            tab_tooltip("a-long-name", Some("/srv/a-long-name.tanit"), true, true),
-            "a-long-name\n/srv/a-long-name.tanit\nUnsaved changes"
-        );
+        assert_eq!(tab_tooltip("a-long-name", Some("/srv/a-long-name.tanit"), true, true), "a-long-name\n/srv/a-long-name.tanit\nUnsaved changes");
         // A design never saved says so already, changed or not.
         assert_eq!(tab_tooltip("Untitled", None, true, true), "Untitled\nNot saved yet");
         if let Some(home) = std::env::var_os("HOME").or_else(|| std::env::var_os("USERPROFILE")).filter(|h| !h.is_empty()) {

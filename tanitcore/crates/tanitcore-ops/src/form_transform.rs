@@ -1,9 +1,9 @@
 //! Point transforms in a Form editor, converted to the kernel's coordinate types.
 
+use std::collections::{BTreeMap, BTreeSet};
 use tanitcore::eval::form_transform as kernel;
 use tanitcore_convert::{record_vec3, vec3};
 use tanitcore_record::Vec3;
-use std::collections::{BTreeMap, BTreeSet};
 
 pub use kernel::{WeightError, MAX_WEIGHT_POINTS};
 

@@ -9,8 +9,8 @@ use cad_geom::det::DetMath;
 #[path = "../../../solidcore/crates/solidcore/tests/support/annular_samples.rs"]
 mod annular_samples;
 
-use tanitcore_record::{Loop2, Plane, Region2, Seg2, Vec2, Vec3};
 use tanit_geom::prelude::*;
+use tanitcore_record::{Loop2, Plane, Region2, Seg2, Vec2, Vec3};
 
 use crate::body::Body;
 use crate::boolean_record::tests::{self, Reach, changes, to_edge, to_face};
@@ -825,8 +825,8 @@ mod smlib {
     #[test]
     fn a_shell_hint_names_the_kernels_own_cause() {
         use crate::offset_backend::thinner_shell_hint;
-        use tanitcore_ops::{Error as Ops, OffsetRefusal as Why, Unsoundness};
         use tanit_smlib::Error as SmError;
+        use tanitcore_ops::{Error as Ops, OffsetRefusal as Why, Unsoundness};
         let typed = |why| SmError::RefusedWithDiagnostic { refusal: Ops::OffsetRefused { face: None, why }, diagnostic: "offset::…".into() };
         let cases = [
             (typed(Why::EdgeVanishes), "an edge of the wall closes to nothing"),
@@ -863,8 +863,8 @@ mod smlib {
     #[test]
     fn a_shell_where_the_walls_meet_asks_for_a_thinner_wall_than_the_refused_one() {
         use crate::offset_backend::thinner_shell_hint;
-        use tanitcore_ops::{Error as Ops, OffsetRefusal as Why};
         use tanit_smlib::Error as SmError;
+        use tanitcore_ops::{Error as Ops, OffsetRefusal as Why};
         let failure = SmError::RefusedWithDiagnostic {
             refusal: Ops::OffsetRefused { face: None, why: Why::WallsMeetAcross { distance: -2.0, largest: 2.0 } },
             diagnostic: "offset::…".into(),

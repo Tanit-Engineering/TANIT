@@ -336,10 +336,10 @@ fn a_fold_names_the_least_wall_over_every_face() {
 #[test]
 fn analytic_shells_keep_their_closed_forms() {
     use offset_fixture::{planar_faces_at, shell};
+    use std::f64::consts::PI;
     use tanitcore::kernel::UpstreamFixes;
     use tanitcore::math::Point3;
     use tanitcore::primitive::api_primitives::{create_cylinder, create_sphere, create_torus};
-    use std::f64::consts::PI;
     let fixed = || {
         let mut k = Kernel::default();
         for name in UpstreamFixes::NAMES {
@@ -1020,6 +1020,8 @@ fn unmerged_inset_whose_crossing_check_runs_out_after_a_crossing_is_refused() {
 #[test]
 fn s2a_sheets_analytic_exact_inverted_spine_and_derived_reach() {
     use offset_fixture::planar_faces_at;
+    use std::collections::BTreeSet;
+    use std::f64::consts::PI;
     use tanitcore::blend::fillet_executive::api::fillet_edges;
     use tanitcore::geom::axis2_placement::Axis2Placement;
     use tanitcore::geom::extent2d::Extent2d;
@@ -1033,8 +1035,6 @@ fn s2a_sheets_analytic_exact_inverted_spine_and_derived_reach() {
     use tanitcore::query::api_queries::surface_closest_point;
     use tanitcore::surface::cone::Cone;
     use tanitcore::surface::surface::p2::SurfaceKind;
-    use std::collections::BTreeSet;
-    use std::f64::consts::PI;
 
     let mut k = Kernel {
         fixes: tanitcore::kernel::UpstreamFixes::all(),
@@ -1830,6 +1830,7 @@ fn s2a_verify_closed_certifies_via_curve_on_surfaces_and_detects_defects() {
 
 #[test]
 fn s2b_plane_intersections_global_closest_point_and_strict_branch_selection() {
+    use std::f64::consts::PI;
     use tanitcore::curve::curve::{Curve, CurveKind};
     use tanitcore::curve::ellipse::{Ellipse, EllipseOptions};
     use tanitcore::curve::line::Line;
@@ -1841,7 +1842,6 @@ fn s2b_plane_intersections_global_closest_point_and_strict_branch_selection() {
         closest_param_on_curve, plane_plane_line, select_curve_for_endpoints, solve_three_planes,
         trim_curve_between_points,
     };
-    use std::f64::consts::PI;
 
     let k = Kernel::default();
     let tol = 1e-5;
@@ -2319,6 +2319,7 @@ fn s2b_plane_intersections_global_closest_point_and_strict_branch_selection() {
 #[test]
 fn s2b_classify_edge_pair_sharp_tangent_step_and_tilting_spline() {
     use offset_fixture::planar_faces_at;
+    use std::collections::BTreeSet;
     use tanitcore::blend::fillet_executive::api::fillet_edges;
     use tanitcore::math::Point3;
     use tanitcore::offset::construction::mitres::edges::classify_edge_pair;
@@ -2328,7 +2329,6 @@ fn s2b_classify_edge_pair_sharp_tangent_step_and_tilting_spline() {
     use tanitcore::topology::brep::p4::stitch_faces;
     use tanitcore::topology::edgeuse::p1 as eu1;
     use tanitcore::topology::{face, loopuse};
-    use std::collections::BTreeSet;
 
     let mut k = Kernel {
         fixes: tanitcore::kernel::UpstreamFixes::all(),
@@ -3261,12 +3261,12 @@ fn s2b_unified_step_walls_preserve_exact_conics_and_analytic_recognition() {
 #[test]
 fn s2c_box_shell_and_solid_offset_close_exactly() {
     use offset_fixture::planar_faces_at;
+    use std::collections::BTreeSet;
     use tanitcore::math::Point3;
     use tanitcore::offset::construction::mitres::{
         build_raw_offset_surface, MitreOptions, OffsetSpec,
     };
     use tanitcore::primitive::api_primitives::create_box;
-    use std::collections::BTreeSet;
 
     let mut k = Kernel::default();
     let mut body = create_box(&mut k, Point3::new(0.0, 0.0, 0.0), 40.0, 30.0, 10.0).unwrap();
@@ -3362,13 +3362,13 @@ fn s2c_box_shell_and_solid_offset_close_exactly() {
 #[test]
 fn s2c_analytic_solids_cylinder_sphere_torus_close_and_collapse() {
     use offset_fixture::planar_faces_at;
+    use std::collections::BTreeSet;
     use tanitcore::math::Point3;
     use tanitcore::offset::construction::mitres::{
         build_raw_offset_surface, MitreOptions, OffsetSpec, SheetRole,
     };
     use tanitcore::offset::construction::sheets::SheetClass;
     use tanitcore::primitive::api_primitives::{create_cylinder, create_sphere, create_torus};
-    use std::collections::BTreeSet;
 
     let mut k = Kernel::default();
 
@@ -3583,13 +3583,13 @@ fn s2c_parabolic_sheet_thicken_one_sided_symmetric_and_fold_refusal() {
 
 #[test]
 fn s2c_k4_vertex_mitre_graph_splits_non_concurring_apex() {
+    use std::collections::BTreeMap;
     use tanitcore::math::Point3;
     use tanitcore::offset::construction::mitres::{
         build_raw_offset_surface, MitreKind, MitreOptions, OffsetSpec,
     };
     use tanitcore::primitive::api_primitives::create_pyramid;
     use tanitcore::topology::brep::p1 as bp1;
-    use std::collections::BTreeMap;
 
     let mut k = Kernel::default();
     let mut pyr = create_pyramid(&mut k, Point3::new(0.0, 0.0, 0.0), 20.0, 15.0).unwrap();
@@ -3645,6 +3645,7 @@ fn s2c_k4_vertex_mitre_graph_splits_non_concurring_apex() {
 #[test]
 fn s2c_rig_316_step_walls_collapsed_spine_and_inverted_round_close() {
     use offset_fixture::planar_faces_at;
+    use std::collections::BTreeSet;
     use tanitcore::blend::fillet_executive::api::fillet_edges;
     use tanitcore::math::Point3;
     use tanitcore::offset::construction::mitres::{
@@ -3652,7 +3653,6 @@ fn s2c_rig_316_step_walls_collapsed_spine_and_inverted_round_close() {
     };
     use tanitcore::offset::construction::sheets::SheetClass;
     use tanitcore::primitive::api_primitives::create_box;
-    use std::collections::BTreeSet;
 
     // 40 x 30 x 10 box with bottom outline filleted at radius `r`, shelled `t = -2.0` open
     // at the bottom (tangency-labs/tanit#316, ruling D1).
@@ -3735,13 +3735,13 @@ fn s2c_rig_316_step_walls_collapsed_spine_and_inverted_round_close() {
 #[test]
 fn s2c_rig_cov_shell_again_step_walls_splice_into_sharp_neighbours() {
     use offset_fixture::{planar_faces_at, shell};
+    use std::collections::BTreeSet;
     use tanitcore::blend::fillet_executive::api::fillet_edges;
     use tanitcore::math::Point3;
     use tanitcore::offset::construction::mitres::{
         build_raw_offset_surface, MitreOptions, OffsetSpec, SheetRole,
     };
     use tanitcore::primitive::api_primitives::create_box;
-    use std::collections::BTreeSet;
 
     // 70 x 50 x 30 box with R6 vertical rounds, shelled 2 mm open on top, then Stage S2 run
     // for a second 0.5 mm shell open at the inner flat wall y = -23 (D2).
@@ -3805,6 +3805,7 @@ fn s2c_rig_cov_shell_again_step_walls_splice_into_sharp_neighbours() {
 #[test]
 fn s2c_shell_rig_sweep_closes_across_varied_solids() {
     use offset_fixture::planar_faces_at;
+    use std::collections::BTreeSet;
     use tanitcore::blend::fillet_executive::api::fillet_edges;
     use tanitcore::math::Point3;
     use tanitcore::offset::construction::mitres::{
@@ -3812,7 +3813,6 @@ fn s2c_shell_rig_sweep_closes_across_varied_solids() {
     };
     use tanitcore::offset::construction::sheets::SheetClass;
     use tanitcore::primitive::api_primitives::{create_box, create_cone, create_wedge};
-    use std::collections::BTreeSet;
 
     let mut k = Kernel {
         fixes: tanitcore::kernel::UpstreamFixes::all(),
@@ -3968,6 +3968,7 @@ fn s2c_shell_rig_sweep_closes_across_varied_solids() {
 
 #[test]
 fn s2c_vertices_strict_refusals_and_rank2_two_tangent_edge_split() {
+    use std::collections::BTreeSet;
     use tanitcore::curve::curve::Curve;
     use tanitcore::curve::line::Line;
     use tanitcore::geom::extent2d::Extent2d;
@@ -3982,7 +3983,6 @@ fn s2c_vertices_strict_refusals_and_rank2_two_tangent_edge_split() {
     use tanitcore::offset::curve_on_surfaces::curve_on_surfaces;
     use tanitcore::surface::plane::Plane;
     use tanitcore::topology::FaceuseId;
-    use std::collections::BTreeSet;
 
     let k = Kernel::default();
     let tol = 1e-5;
@@ -4335,6 +4335,7 @@ fn s2c_vertices_strict_refusals_and_rank2_two_tangent_edge_split() {
 
 #[test]
 fn s2c_k5_pentagonal_pyramid_multi_edge_vertex_graph_splice() {
+    use std::collections::BTreeMap;
     use tanitcore::curve::curve::Curve;
     use tanitcore::curve::line::Line;
     use tanitcore::math::Point3;
@@ -4346,7 +4347,6 @@ fn s2c_k5_pentagonal_pyramid_multi_edge_vertex_graph_splice() {
     use tanitcore::topology::brep::p2::caller_cache_key;
     use tanitcore::topology::brep::p5::{stitch_and_orient_with_identity, StitchAndOrientOptions};
     use tanitcore::topology::brep::p8::create_planar_face_with_3d_curves;
-    use std::collections::BTreeMap;
 
     let mut k = Kernel::default();
     let mut brep = new_brep(&mut k, USE_DEFAULT, USE_DEFAULT).unwrap();
@@ -4477,6 +4477,7 @@ fn s2c_k5_pentagonal_pyramid_multi_edge_vertex_graph_splice() {
 
 #[test]
 fn s2c_review_regressions_near_parallel_tilted_and_midpoint() {
+    use std::collections::BTreeSet;
     use tanitcore::curve::curve::CurveKind;
     use tanitcore::geom::extent2d::Extent2d;
     use tanitcore::geom::vector2d::Vec2;
@@ -4492,7 +4493,6 @@ fn s2c_review_regressions_near_parallel_tilted_and_midpoint() {
     use tanitcore::topology::brep::p1 as bp1;
     use tanitcore::topology::edgeuse::{p1 as eu1, p3 as eu3};
     use tanitcore::topology::{edge, FaceuseId};
-    use std::collections::BTreeSet;
 
     let k = Kernel::default();
     let domain = Extent2d::from_bounds(-20.0, -20.0, 20.0, 20.0);
@@ -4723,13 +4723,13 @@ fn s2c_review_regressions_near_parallel_tilted_and_midpoint() {
 #[test]
 fn s3_box_shell_closed_and_open_top_arrangement_and_windings() {
     use offset_fixture::planar_faces_at;
+    use std::collections::BTreeSet;
     use tanitcore::math::Point3;
     use tanitcore::offset::construction::arrangement::{build_arrangement, ArrangementOptions};
     use tanitcore::offset::construction::mitres::{
         build_raw_offset_surface, MitreOptions, OffsetSpec,
     };
     use tanitcore::primitive::api_primitives::create_box;
-    use std::collections::BTreeSet;
 
     let mut k = Kernel::default();
 
@@ -4808,6 +4808,7 @@ fn s3_box_shell_closed_and_open_top_arrangement_and_windings() {
 
 #[test]
 fn s3_thin_floor_coincident_planes_cancel_multiplicity() {
+    use std::collections::BTreeSet;
     use tanitcore::boolean::api_brep::boolean_difference;
     use tanitcore::math::Point3;
     use tanitcore::offset::construction::arrangement::{build_arrangement, ArrangementOptions};
@@ -4815,7 +4816,6 @@ fn s3_thin_floor_coincident_planes_cancel_multiplicity() {
         build_raw_offset_surface, MitreOptions, OffsetSpec,
     };
     use tanitcore::primitive::api_primitives::create_box;
-    use std::collections::BTreeSet;
 
     let mut k = Kernel::default();
     let base = create_box(&mut k, Point3::new(0.0, 0.0, 0.0), 30.0, 20.0, 10.0).unwrap();
@@ -4854,6 +4854,7 @@ fn s3_thin_floor_coincident_planes_cancel_multiplicity() {
 
 #[test]
 fn s3_plate_with_hole_and_crossing_offsets_no_skip_list() {
+    use std::collections::BTreeSet;
     use tanitcore::boolean::api_brep::boolean_difference;
     use tanitcore::math::Point3;
     use tanitcore::offset::construction::arrangement::{build_arrangement, ArrangementOptions};
@@ -4861,7 +4862,6 @@ fn s3_plate_with_hole_and_crossing_offsets_no_skip_list() {
         build_raw_offset_surface, MitreOptions, OffsetSpec,
     };
     use tanitcore::primitive::api_primitives::{create_box, create_cylinder};
-    use std::collections::BTreeSet;
 
     let mut k = Kernel::default();
     let base = create_box(&mut k, Point3::new(0.0, 0.0, 0.0), 40.0, 30.0, 12.0).unwrap();
@@ -4902,13 +4902,13 @@ fn s3_plate_with_hole_and_crossing_offsets_no_skip_list() {
 
 #[test]
 fn s3_thicken_parabolic_sheet_and_analytic_solids_arrangement() {
+    use std::collections::BTreeSet;
     use tanitcore::math::Point3;
     use tanitcore::offset::construction::arrangement::{build_arrangement, ArrangementOptions};
     use tanitcore::offset::construction::mitres::{
         build_raw_offset_surface, MitreOptions, OffsetSpec,
     };
     use tanitcore::primitive::api_primitives::{create_sphere, create_torus};
-    use std::collections::BTreeSet;
 
     let mut k = Kernel::default();
 
@@ -4996,6 +4996,7 @@ fn s3_thicken_parabolic_sheet_and_analytic_solids_arrangement() {
 
 #[test]
 fn s4_shell_box_closed_open_top_and_outward_labels_and_shells() {
+    use std::collections::BTreeSet;
     use tanitcore::math::Point3;
     use tanitcore::offset::construction::arrangement::{build_arrangement, ArrangementOptions};
     use tanitcore::offset::construction::labels::{label_arrangement, CellLabel, PieceRole};
@@ -5005,7 +5006,6 @@ fn s4_shell_box_closed_open_top_and_outward_labels_and_shells() {
     use tanitcore::primitive::api_primitives::create_box;
     use tanitcore::query::api_queries::face_bounding_box;
     use tanitcore::topology::brep::p1 as bp1;
-    use std::collections::BTreeSet;
 
     let mut k = Kernel::default();
     let mut box_b = create_box(&mut k, Point3::new(0.0, 0.0, 0.0), 20.0, 20.0, 20.0).unwrap();
@@ -5106,6 +5106,7 @@ fn s4_shell_box_closed_open_top_and_outward_labels_and_shells() {
 
 #[test]
 fn s4_no_room_refusal_cube_and_swallowtail_torus() {
+    use std::collections::BTreeSet;
     use tanitcore::error::offset::OffsetFailure;
     use tanitcore::error::{ErrorKind, Reason, SM_ERR_INVALID_INPUT};
     use tanitcore::math::Point3;
@@ -5115,7 +5116,6 @@ fn s4_no_room_refusal_cube_and_swallowtail_torus() {
         build_raw_offset_surface, MitreOptions, OffsetSpec,
     };
     use tanitcore::primitive::api_primitives::{create_box, create_torus};
-    use std::collections::BTreeSet;
 
     let mut k = Kernel::default();
     let mut cube = create_box(&mut k, Point3::new(0.0, 0.0, 0.0), 10.0, 10.0, 10.0).unwrap();
@@ -5222,6 +5222,7 @@ fn s4_no_room_refusal_cube_and_swallowtail_torus() {
 
 #[test]
 fn s4_thin_floor_545_and_crossing_plate_labels() {
+    use std::collections::BTreeSet;
     use tanitcore::boolean::api_brep::boolean_difference;
     use tanitcore::math::Point3;
     use tanitcore::offset::construction::arrangement::{build_arrangement, ArrangementOptions};
@@ -5230,7 +5231,6 @@ fn s4_thin_floor_545_and_crossing_plate_labels() {
         build_raw_offset_surface, MitreOptions, OffsetSpec,
     };
     use tanitcore::primitive::api_primitives::{create_box, create_cylinder};
-    use std::collections::BTreeSet;
 
     let mut k = Kernel::default();
 
@@ -5301,6 +5301,7 @@ fn s4_thin_floor_545_and_crossing_plate_labels() {
 
 #[test]
 fn s4_walls_touch_rig_4711_and_non_manifold_vertex() {
+    use std::collections::{BTreeMap, BTreeSet};
     use tanitcore::boolean::api_brep::{boolean_difference, piecewise_merge};
     use tanitcore::error::offset::{OffsetFailure, WallContact};
     use tanitcore::error::{ErrorKind, SM_ERR_OFFSET_WALLS_TOUCH};
@@ -5319,7 +5320,6 @@ fn s4_walls_touch_rig_4711_and_non_manifold_vertex() {
     use tanitcore::topology::brep::p1 as bp1;
     use tanitcore::topology::edgeuse::p1 as eu1;
     use tanitcore::topology::face::p2 as face2;
-    use std::collections::{BTreeMap, BTreeSet};
 
     // 1. Rig 4711: 60x40x10 block minus r3 hole at (22.5, 7) and 10x10 notch (x=25..35, front),
     //    shelled open at z == 0. At t = -2.0 the hole wall offset (r=5) touches the front wall
@@ -6251,13 +6251,13 @@ fn slanted_alike_l_sheet(k: &mut Kernel) -> Brep {
 #[test]
 fn s5_shell_box_closed_open_top_outward_and_solid_offset() {
     use offset_fixture::planar_faces_at;
+    use std::collections::BTreeSet;
     use tanitcore::math::Point3;
     use tanitcore::offset::construction::extract::{construct_offset_solid, ConstructionOptions};
     use tanitcore::offset::construction::mitres::OffsetSpec;
     use tanitcore::primitive::api_primitives::create_box;
     use tanitcore::query::api_queries::brep_material_census;
     use tanitcore::topology::brep::p1 as bp1;
-    use std::collections::BTreeSet;
 
     let mut k = Kernel::default();
     let opts = ConstructionOptions::default();
@@ -6379,6 +6379,8 @@ fn s5_shell_box_closed_open_top_outward_and_solid_offset() {
 #[test]
 fn s5_analytic_solids_cup_sphere_torus_and_disc_rounds() {
     use offset_fixture::planar_faces_at;
+    use std::collections::BTreeSet;
+    use std::f64::consts::PI;
     use tanitcore::blend::fillet_executive::api::fillet_edges;
     use tanitcore::curve::curve::CurveKind;
     use tanitcore::error::{ErrorKind, Reason, SM_ERR_INVALID_INPUT};
@@ -6389,8 +6391,6 @@ fn s5_analytic_solids_cup_sphere_torus_and_disc_rounds() {
         create_box, create_cylinder, create_sphere, create_torus,
     };
     use tanitcore::query::api_queries::brep_material_census;
-    use std::collections::BTreeSet;
-    use std::f64::consts::PI;
 
     let opts = ConstructionOptions::default();
 
@@ -6642,6 +6642,8 @@ fn s5_thicken_parabolic_sheet_one_sided_symmetric_two_spans_and_fold() {
 #[test]
 fn s5_rigs_545_4711_316_cov_shell_again_and_crossing_plate() {
     use offset_fixture::{planar_faces_at, shell};
+    use std::collections::BTreeSet;
+    use std::f64::consts::PI;
     use tanitcore::blend::fillet_executive::api::fillet_edges;
     use tanitcore::boolean::api_brep::boolean_difference;
     use tanitcore::error::{ErrorKind, SM_ERR_OFFSET_WALLS_TOUCH};
@@ -6651,8 +6653,6 @@ fn s5_rigs_545_4711_316_cov_shell_again_and_crossing_plate() {
     use tanitcore::primitive::api_primitives::{create_box, create_cylinder};
     use tanitcore::query::api_queries::{brep_material_census, face_bounding_box};
     use tanitcore::topology::brep::p1 as bp1;
-    use std::collections::BTreeSet;
-    use std::f64::consts::PI;
 
     let opts = ConstructionOptions::default();
 

@@ -16,9 +16,9 @@
 use std::collections::{BTreeMap, BTreeSet};
 use tanit_geom::prelude::*;
 
-use tanitcore_record::Vec3;
 use tanit_smlib::history::Order;
 use tanit_smlib::{Brep, CheckLevel, Error as SmError};
+use tanitcore_record::Vec3;
 
 use crate::body::Body;
 use crate::history::{Change, EdgeOrigin, FaceOrigin, History};

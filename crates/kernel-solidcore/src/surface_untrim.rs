@@ -10,8 +10,8 @@
 //! own edges. The body goes to SMLib tagged as operand 0, so the result's history comes from
 //! SMLib's tags: the untrimmed face is the face it was, trimmed differently.
 
-use tanitcore_record::Vec3;
 use tanit_smlib::trim::Holes;
+use tanitcore_record::Vec3;
 
 use crate::body::Body;
 use crate::history::{Change, FaceOrigin};
@@ -141,9 +141,9 @@ mod tests {
     use super::*;
     use crate::{extrude, measure};
     use cad_geom::det::DetMath;
-    use tanitcore_record::{Loop2, Plane, Region2, Seg2, Vec2};
     use std::f64::consts::PI;
     use tanit_geom::prelude::*;
+    use tanitcore_record::{Loop2, Plane, Region2, Seg2, Vec2};
 
     fn rel(a: f64, b: f64) -> f64 {
         (a - b).abs() / b.abs().max(1e-9)

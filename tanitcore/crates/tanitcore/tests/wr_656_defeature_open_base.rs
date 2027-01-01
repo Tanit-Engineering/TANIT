@@ -16,6 +16,7 @@
 mod offset_fixture;
 
 use offset_fixture::volume;
+use std::f64::consts::PI;
 use tanitcore::blend::feature_executive::{FeatureExecutive, RebuildBrepType};
 use tanitcore::blend::fillet_executive::api::fillet_edges;
 use tanitcore::boolean::api_brep::boolean_difference;
@@ -27,7 +28,6 @@ use tanitcore::topology::brep::p1;
 use tanitcore::topology::brep::p2::is_manifold_solid;
 use tanitcore::topology::edge;
 use tanitcore::{Brep, EntityRef, Kernel, SolidError};
-use std::f64::consts::PI;
 
 fn p(x: f64, y: f64, z: f64) -> Point3 {
     Point3::new(x, y, z)

@@ -13,8 +13,8 @@ use std::panic::Location;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, OnceLock};
 
-use tanitcore_record::brep::Brep;
 use tanit_kernel_api::HeldBody;
+use tanitcore_record::brep::Brep;
 
 /// A held body and its record once made ([`crate::body::RecordCell::Held`]).
 pub(crate) struct HeldCell {
@@ -384,9 +384,9 @@ pub fn record_reads() -> RecordReads {
 mod tests {
     use super::*;
     use crate::Body;
-    use tanitcore_record::Vec3;
     use tanit_geom::prelude::*;
     use tanit_kernel_api::{BackendError, BackendId, Exported};
+    use tanitcore_record::Vec3;
 
     /// A kernel that holds a solidcore record as its own form and gives it back when asked: the
     /// least a held body can be, so every read of its record is one the router counted.
@@ -1311,8 +1311,8 @@ mod tests {
     /// refused as solidcore refuses it.
     #[test]
     fn a_held_bodys_parts_are_its_kernels_in_ids_of_its_own() {
-        use tanitcore_record::brep::history::{EdgeOrigin, FaceOrigin};
         use tanit_kernel_api::{HeldHistory, HeldLoop, HeldShell, HeldTopology};
+        use tanitcore_record::brep::history::{EdgeOrigin, FaceOrigin};
         /// The kernel's ids: the record's indices moved up by this much.
         const K: u64 = 1000;
         #[derive(Debug)]

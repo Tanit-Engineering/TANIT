@@ -1,10 +1,10 @@
 //! solidcore's points and picks ([`Points`]): each the tanitcore-ops call this crate's callers
 //! made before the interface existed, its refusal's words kept whole.
 
+use tanit_kernel_api::points::{Distance, EdgeEnd, PointSetSummary, Points, PointsRefused};
 use tanitcore_ops::{measure, pick};
 use tanitcore_record::brep::Brep;
 use tanitcore_record::{Plane, Vec3};
-use tanit_kernel_api::points::{Distance, EdgeEnd, PointSetSummary, Points, PointsRefused};
 
 use super::Solidcore;
 

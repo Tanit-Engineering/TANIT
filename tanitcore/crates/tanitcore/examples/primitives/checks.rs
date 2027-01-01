@@ -3,6 +3,7 @@
 //! the public API and prove each is a closed manifold solid with the analytic
 //! Euler-Poincare characteristic, volume, area and bounding box.
 
+use std::f64::consts::PI;
 use tanitcore::geom::attribute::{AttributeStore, ObjectKey};
 use tanitcore::kernel::Kernel;
 use tanitcore::mass::integrator::properties::{
@@ -16,7 +17,6 @@ use tanitcore::topology::brep::p2::is_manifold_solid;
 use tanitcore::topology::edge as el;
 use tanitcore::topology::face::p2 as fl;
 use tanitcore::topology::Brep;
-use std::f64::consts::PI;
 
 /// Relative tolerance of the analytic comparisons.
 pub const REL_TOL: f64 = 1e-9;

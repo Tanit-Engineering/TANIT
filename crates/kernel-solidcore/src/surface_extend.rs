@@ -76,12 +76,12 @@
 use std::collections::{BTreeMap, BTreeSet};
 use tanit_geom::prelude::*;
 
+use tanit_smlib::trim::{Continuation, Measure};
 use tanitcore_ops::eval_curve::ExactCurve;
 use tanitcore_ops::extend::PastCorner;
 use tanitcore_ops::ruled_strip::{Reach, far_tolerance, ruling_angle};
 use tanitcore_record::Vec3;
 use tanitcore_record::brep::{self};
-use tanit_smlib::trim::{Continuation, Measure};
 
 use crate::body::Body;
 use crate::history::{Change, FaceOrigin, FaceProv};
@@ -2369,8 +2369,8 @@ mod tests {
     use super::*;
     use crate::{measure, patch_region};
     use cad_geom::det::DetMath;
-    use tanitcore_record::{Loop2, Plane, Region2, Seg2, Vec2};
     use std::f64::consts::{FRAC_PI_2, FRAC_PI_4, PI, SQRT_2};
+    use tanitcore_record::{Loop2, Plane, Region2, Seg2, Vec2};
 
     /// The neighbouring piece's conversion for the join keeps its errors, as
     /// [`a_kernel_defect_joining_the_edges_is_internal`] keeps the join's: a kernel defect

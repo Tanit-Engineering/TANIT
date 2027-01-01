@@ -1,8 +1,8 @@
 //! SolidCore implements the path and cage geometry behind a pipe feature.
 use super::Solidcore;
-use tanitcore_ops::form_pipe;
 use tanit_kernel_api::Vec3;
 use tanit_kernel_api::pipe::{CagePiece, JunctionPort, PipeGeometry, PipeRefused, PreparedPaths, SweptCage};
+use tanitcore_ops::form_pipe;
 
 fn refused(error: impl std::fmt::Display) -> PipeRefused {
     PipeRefused(error.to_string())

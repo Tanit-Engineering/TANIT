@@ -68,9 +68,9 @@ fn foreign_and_unowned_geometry_remains_filtered() {
 
 #[test]
 fn separate_bodies_emit_distinct_notification_identities() {
+    use std::sync::{Arc, Mutex};
     use tanitcore::geom::context::NotifyCallback;
     use tanitcore::geom::object::{NotifyOperation, ObjectRef};
-    use std::sync::{Arc, Mutex};
     #[derive(Debug)]
     struct Recorder(Arc<Mutex<Vec<ObjectRef>>>);
     impl NotifyCallback for Recorder {

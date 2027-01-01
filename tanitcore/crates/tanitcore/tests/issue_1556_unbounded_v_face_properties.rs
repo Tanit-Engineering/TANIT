@@ -5,13 +5,13 @@
 //! the thin cylinder's side). solidcore starts the integrals at the lowest v of the face's
 //! UV trim curves instead.
 #![allow(clippy::unwrap_used, clippy::indexing_slicing)]
+use std::f64::consts::PI;
 use tanitcore::mass::integrator::properties::face_centroid;
 use tanitcore::math::{Point3, INFINITE_PARAMETER};
 use tanitcore::primitive::api_primitives::create_cylinder;
 use tanitcore::topology::brep::p1::faces;
 use tanitcore::topology::face::p2::{set_uv_domain, uv_domain};
 use tanitcore::Kernel;
-use std::f64::consts::PI;
 
 const ACCURACY: f64 = 1e-6;
 

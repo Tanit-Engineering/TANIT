@@ -7,8 +7,8 @@
 //! solidcore's error is [`KernelError`] itself, so the words a user reads can't change; it sorts
 //! into [`tanit_kernel_api::BackendError`] for anything that compares kernels.
 
-use tanitcore_record::brep::Brep;
 use tanit_kernel_api::{Backend, BackendId, ExactBody, ExactExported, Exported, OpKind, Support};
+use tanitcore_record::brep::Brep;
 
 mod affine;
 mod axes;
@@ -94,8 +94,8 @@ impl Backend for Solidcore {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use tanitcore_record::Vec3;
     use tanit_kernel_api::BackendError;
+    use tanitcore_record::Vec3;
 
     #[test]
     fn errors_keep_their_words_both_ways() {

@@ -4,10 +4,10 @@
 //!
 //! [`Measures::pull_side_facts`]: tanit_kernel_api::Measures::pull_side_facts
 
+use tanit_kernel_api::pull_side::{Catch, FaceFacts, Lie, PlaneFaces, Pull, Shape, Tangent};
 use tanitcore_ops::face_surface::Analytic;
 use tanitcore_ops::pull_side as ps;
 use tanitcore_record::Vec3;
-use tanit_kernel_api::pull_side::{Catch, FaceFacts, Lie, PlaneFaces, Pull, Shape, Tangent};
 
 use crate::{Body, FaceSurface, KernelError, Result};
 

@@ -940,11 +940,7 @@ fn dialog_layout_annotations_are_checked_at_load() {
     ));
     assert!(refused(json!({}), json!({"x-tanit-section":"Size","x-tanit-section-open":false}), "x-tanit-section-open"));
     assert!(refused(json!({"x-tanit-sections":"collapsible"}), json!({"x-tanit-section-open":false}), "x-tanit-section-open"));
-    assert!(refused(
-        json!({"x-tanit-sections":"collapsible"}),
-        json!({"x-tanit-section":"","x-tanit-section-open":false}),
-        "x-tanit-section-open"
-    ));
+    assert!(refused(json!({"x-tanit-sections":"collapsible"}), json!({"x-tanit-section":"","x-tanit-section-open":false}), "x-tanit-section-open"));
     assert!(refused(
         json!({"x-tanit-sections":"collapsible"}),
         json!({"x-tanit-section":"   ","x-tanit-section-open":false}),

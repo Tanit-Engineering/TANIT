@@ -988,8 +988,7 @@ mod tests {
         assert!(edit_json(&mut none, Shape::McpServers, EXE, true, Mode::Remove).unwrap().is_empty());
         assert_eq!(none.trim_end(), "{\"k\": 1}");
         // TOML.
-        let mut toml =
-            "[mcp_servers.other]\ncommand = \"o\"\n\n[mcp_servers.tanit]\ncommand = \"/old/tanit-cli\"\nargs = [\"mcp\"]\n".to_owned();
+        let mut toml = "[mcp_servers.other]\ncommand = \"o\"\n\n[mcp_servers.tanit]\ncommand = \"/old/tanit-cli\"\nargs = [\"mcp\"]\n".to_owned();
         assert_eq!(edit_toml(&mut toml, EXE, false, Mode::Remove).unwrap(), [("tanit", Change::Removed)]);
         assert!(toml.contains("[mcp_servers.other]") && !toml.contains("tanit"), "{toml}");
     }

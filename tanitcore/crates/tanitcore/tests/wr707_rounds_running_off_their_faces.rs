@@ -14,6 +14,7 @@
     clippy::indexing_slicing
 )]
 
+use std::f64::consts::PI;
 use tanitcore::blend::definition_check::surface_kind_name;
 use tanitcore::blend::fillet_executive::api::{fillet_edges, fillet_edges_rolling_past};
 use tanitcore::blend::fillet_executive::NoRoomReason;
@@ -30,7 +31,6 @@ use tanitcore::topology::brep::p1::regions;
 use tanitcore::topology::brep::validation::{check_brep, CheckLevel};
 use tanitcore::topology::EdgeId;
 use tanitcore::{Brep, Kernel, SolidError};
-use std::f64::consts::PI;
 
 fn kernel() -> Kernel {
     Kernel {

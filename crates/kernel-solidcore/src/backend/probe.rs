@@ -1,10 +1,10 @@
 //! solidcore's body probes, tolerances and surface evaluation ([`Probes`]): one
 //! `tanitcore_ops::Body::probe` session per call, its answers the kernel's own.
 
+use tanit_kernel_api::{BodyProbe, PointMaterial, ProbeHit, Probes, SplineNet, WallQuery, WallRun, WallScan, WallVerdict};
 use tanitcore_ops::probe::{Classifier, Probe, SurfaceEvaluator, zone_tolerance_for_size};
 use tanitcore_ops::wall_scan as ops_wall;
 use tanitcore_record::brep::Surface;
-use tanit_kernel_api::{BodyProbe, PointMaterial, ProbeHit, Probes, SplineNet, WallQuery, WallRun, WallScan, WallVerdict};
 
 use super::Solidcore;
 use crate::body::Body;
@@ -117,9 +117,9 @@ impl Probes for Solidcore {
 
 #[cfg(test)]
 mod tests {
+    use tanit_kernel_api::{Curves, Probes};
     use tanitcore_record::Vec3;
     use tanitcore_record::brep::{Curve, Surface};
-    use tanit_kernel_api::{Curves, Probes};
 
     use crate::backend::Solidcore;
 

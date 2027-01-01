@@ -7,6 +7,7 @@
 //! tighter. Each piece's end is now evaluated from the piece's own span (the one-sided
 //! limit from inside it), the only path.
 #![allow(clippy::unwrap_used, clippy::indexing_slicing, clippy::panic)]
+use std::f64::consts::PI;
 use tanitcore::blend::fillet_executive::api::create_face_from_surface;
 use tanitcore::curve::curve::Curve;
 use tanitcore::geom::attribute::{AttributeStore, ObjectKey};
@@ -35,7 +36,6 @@ use tanitcore::topology::brep::p3::{
 use tanitcore::topology::face::p2::{OdeIsoCurveLength, PrecisePropertyLayout, PPF_ALL};
 use tanitcore::topology::Brep;
 use tanitcore::Kernel;
-use std::f64::consts::PI;
 
 const RADIUS: f64 = 5.0;
 const HEIGHT: f64 = 10.0;

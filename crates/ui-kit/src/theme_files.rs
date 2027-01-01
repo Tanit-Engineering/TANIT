@@ -2389,8 +2389,7 @@ mod tests {
 
     #[test]
     fn a_short_file_sets_only_its_colours() {
-        let t = parse(r##"{"format":"tanit-theme/1","name":"My Theme!","base":"light","colors":{"panel":"#102030","axis_z":"#0000ff80"}}"##)
-            .unwrap();
+        let t = parse(r##"{"format":"tanit-theme/1","name":"My Theme!","base":"light","colors":{"panel":"#102030","axis_z":"#0000ff80"}}"##).unwrap();
         assert_eq!((t.id.as_str(), t.name.as_str(), t.base), ("my-theme", "My Theme!", Base::Light));
         let p = resolve(&t);
         assert_eq!(p.panel, Color32::from_rgb(0x10, 0x20, 0x30));
@@ -2402,9 +2401,8 @@ mod tests {
     /// Move gizmo lists colour every axis, the triad over the gizmo and `axis_*` over both.
     #[test]
     fn older_triad_and_gizmo_keys_colour_every_axis() {
-        let file = |colors: &str| {
-            resolve(&parse(&format!(r#"{{"format":"tanit-theme/1","name":"Old","base":"dark","colors":{{{colors}}}}}"#)).unwrap())
-        };
+        let file =
+            |colors: &str| resolve(&parse(&format!(r#"{{"format":"tanit-theme/1","name":"Old","base":"dark","colors":{{{colors}}}}}"#)).unwrap());
         let (r, g, b, w) =
             (Color32::from_rgb(0xfb, 0x49, 0x34), Color32::from_rgb(0xb8, 0xbb, 0x26), Color32::from_rgb(0x83, 0xa5, 0x98), Color32::WHITE);
         let triad = r##""triad":["#fb4934","#b8bb26","#83a598"]"##;
@@ -2420,9 +2418,8 @@ mod tests {
 
     #[test]
     fn older_navigator_colour_keys_read_as_the_new_names() {
-        let file = |colors: &str| {
-            resolve(&parse(&format!(r#"{{"format":"tanit-theme/1","name":"Old","base":"dark","colors":{{{colors}}}}}"#)).unwrap())
-        };
+        let file =
+            |colors: &str| resolve(&parse(&format!(r#"{{"format":"tanit-theme/1","name":"Old","base":"dark","colors":{{{colors}}}}}"#)).unwrap());
         let old = file(r##""cube_face":"#102030","cube_border":"#112233","cube_text":"#223344","cube_hover":"#334455""##);
         assert_eq!(old.navigator_face, Color32::from_rgb(0x10, 0x20, 0x30));
         assert_eq!(old.navigator_border, Color32::from_rgb(0x11, 0x22, 0x33));

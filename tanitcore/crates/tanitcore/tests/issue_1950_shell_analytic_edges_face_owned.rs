@@ -29,6 +29,7 @@ mod tanit_fixes;
 #[path = "support/volume_leak.rs"]
 mod volume_leak;
 use offset_fixture::{planar_faces_at, shell, volume};
+use tanit_fixes::tanit_fixes;
 use tanitcore::boolean::api_brep as boolean;
 use tanitcore::curve::curve::Curve;
 use tanitcore::geom::vector3d::{Point3, Vec3};
@@ -39,7 +40,6 @@ use tanitcore::query::api_queries::brep_is_manifold_solid;
 use tanitcore::sweep::api_brep as sweeps;
 use tanitcore::topology::proto_topology::p1::api_transform::{api_rotate, TransformObject};
 use tanitcore::{Brep, Kernel};
-use tanit_fixes::tanit_fixes;
 
 /// TANIT's volume of the shelled plate (without the flag).
 const RIG_VOLUME: f64 = 10400.2131;

@@ -2261,12 +2261,7 @@ mod card_tests {
         }));
         // An ACP default keeps the API fixture noncurrent; baseline capability polling is unchanged.
         h.app.preferences.agents = vec![
-            AgentConfig {
-                id: "acp-public".into(),
-                name: "Public ACP".into(),
-                command: "tanit-fixture-agent --acp".into(),
-                ..Default::default()
-            },
+            AgentConfig { id: "acp-public".into(), name: "Public ACP".into(), command: "tanit-fixture-agent --acp".into(), ..Default::default() },
             AgentConfig {
                 id: "api-public".into(),
                 name: "Public endpoint".into(),

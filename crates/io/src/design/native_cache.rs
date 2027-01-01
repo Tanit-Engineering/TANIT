@@ -829,8 +829,7 @@ fn standing(manifest: &Value, document: &[u8]) -> Option<CacheStanding> {
     if !(is("format", FORMAT) && is("producer", PRODUCER) && is("kernel", &kernel) && is("document", &digest(document))) {
         return None;
     }
-    let ours =
-        is("evaluation", &evaluation()) && source_trusted(env!("TANIT_EVALUATION_SOURCE"), cfg!(any(test, feature = "trust-unknown-source")));
+    let ours = is("evaluation", &evaluation()) && source_trusted(env!("TANIT_EVALUATION_SOURCE"), cfg!(any(test, feature = "trust-unknown-source")));
     Some(if ours { CacheStanding::Current } else { CacheStanding::Stale })
 }
 

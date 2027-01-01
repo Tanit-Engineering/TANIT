@@ -11,8 +11,8 @@
 use std::collections::BTreeSet;
 use tanit_geom::prelude::*;
 
-use tanitcore_record::{Plane, Region2, Seg2, Vec2, Vec3};
 use tanit_geom::{Aabb3, Mesh};
+use tanitcore_record::{Plane, Region2, Seg2, Vec2, Vec3};
 
 use crate::Result;
 use crate::body::Body;
@@ -376,8 +376,8 @@ pub fn compose(prov: &mut History, operand: usize, tool: &[FaceOrigin]) {
 #[cfg(test)]
 mod tests {
     use cad_geom::det::DetMath;
-    use tanitcore_record::Vec3;
     use tanit_geom::prelude::*;
+    use tanitcore_record::Vec3;
 
     use super::{Change, FaceOrigin, trace};
     use crate::{BoolOp, boolean, box_solid, cylinder};

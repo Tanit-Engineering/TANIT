@@ -15,6 +15,7 @@
 //! computation. A moment through zero (a centred static moment) is held to that size,
 //! not to its own value.
 #![allow(clippy::unwrap_used, clippy::indexing_slicing, clippy::panic)]
+use std::f64::consts::{FRAC_PI_2, FRAC_PI_4, PI};
 use tanitcore::curve::curve::Curve;
 use tanitcore::geom::extent1d::Extent1d;
 use tanitcore::geom::vector3d::Vec3;
@@ -23,7 +24,6 @@ use tanitcore::math::det;
 use tanitcore::nurbs::b_spline_curve::BSplineCurve;
 use tanitcore::nurbs::math::CPoint;
 use tanitcore::Kernel;
-use std::f64::consts::{FRAC_PI_2, FRAC_PI_4, PI};
 
 /// The moment groups' powers of length, in the order of `PreciseProperties::moments`:
 /// area static, second, products, axial; then the same of the volume.

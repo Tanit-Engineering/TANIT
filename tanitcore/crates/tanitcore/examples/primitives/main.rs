@@ -40,8 +40,8 @@
 mod checks;
 
 use checks::{Evaluation, Spec, Value};
-use tanitcore::math::Point3;
 use std::fmt::Write as _;
+use tanitcore::math::Point3;
 
 fn main() -> Result<(), String> {
     let mut args = std::env::args().skip(1);

@@ -10,8 +10,8 @@
 //! corner turns into the offset the offset curves overlap and every rule trims them where they
 //! cross.
 use cad_geom::det::DetMath;
-use tanitcore_record::{Region2, Seg2, Vec2};
 use tanit_geom::prelude::*;
+use tanitcore_record::{Region2, Seg2, Vec2};
 
 use crate::Result;
 

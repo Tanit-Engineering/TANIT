@@ -6,8 +6,8 @@
 use cad_geom::det::DetMath;
 use std::f64::consts::PI;
 
-use tanitcore_record::{Loop2, Plane, Region2, Seg2, Vec2, Vec3};
 use tanit_geom::Seg2Geom;
+use tanitcore_record::{Loop2, Plane, Region2, Seg2, Vec2, Vec3};
 
 use crate::build::{box_solid, extrude};
 use crate::extrude_tapered;

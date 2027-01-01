@@ -21,12 +21,12 @@
 //! with one tangent plane (G1) at every station, a fillet's boundary included, and never an
 //! authored split.
 use cad_geom::det::DetMath;
+use tanit_geom::Mesh;
+use tanit_geom::prelude::*;
 use tanitcore_ops::eval_curve::ExactCurve;
 use tanitcore_ops::eval_surface::ExactSurface;
 use tanitcore_record::Vec3;
 use tanitcore_record::brep::{Brep, Loop, Shell, Surface};
-use tanit_geom::Mesh;
-use tanit_geom::prelude::*;
 
 use crate::body::Body;
 

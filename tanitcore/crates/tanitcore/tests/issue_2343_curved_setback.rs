@@ -24,6 +24,7 @@
     clippy::panic,
     clippy::indexing_slicing
 )] // test helpers
+use std::f64::consts::PI;
 use tanitcore::blend::blend_corner::BlendCornerEvent;
 use tanitcore::blend::blend_refusal::{BlendRefusal, SetbackTooLongWhy, SetbackTooShortWhy};
 use tanitcore::blend::blend_setback::SpringCurve;
@@ -59,7 +60,6 @@ use tanitcore::topology::brep::validation::{check_brep, CheckLevel};
 use tanitcore::topology::face::p4 as face4;
 use tanitcore::topology::{edge, EdgeId, FaceId, VertexId};
 use tanitcore::{Brep, Kernel};
-use std::f64::consts::PI;
 
 /// Every fix.
 fn all_fixes() -> Kernel {

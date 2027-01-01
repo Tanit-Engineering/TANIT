@@ -28,10 +28,10 @@
 //! When none of that applies, SMLib's full check (the one operations run on their results)
 //! decides the answer: "nothing to repair" only when it passes, else the tests it fails.
 
+use tanit_geom::prelude::*;
 use tanitcore_ops::eval_curve::ExactCurve;
 use tanitcore_record::Vec3;
 use tanitcore_record::brep::{self as b, Brep};
-use tanit_geom::prelude::*;
 
 use crate::body::{Body, surface_kind};
 use crate::{Continuity, KernelError, Result};

@@ -301,8 +301,8 @@ fn classify_pieces_unbudgeted(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use tanitcore_record::{Seg2, Vec3};
     use std::f64::consts::{FRAC_1_SQRT_2, PI};
+    use tanitcore_record::{Seg2, Vec3};
 
     fn half(start: f64) -> Seg2 {
         Seg2::Arc {

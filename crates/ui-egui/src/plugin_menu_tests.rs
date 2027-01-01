@@ -965,8 +965,7 @@ fn layout_annotations_draw_headings_fold_sections_follow_units_and_link_help() {
     assert_eq!(layouts[1].unit_from.as_deref(), Some("a_units"));
     assert_eq!(layouts[1].help.as_deref(), Some("https://example.com/width"));
     assert_eq!((layouts[3].section.as_deref(), layouts[3].collapsible), (Some(""), false), "an empty heading is a divider");
-    let plain =
-        form(&json!({"type":"object","properties":{"w":{"type":"number","x-tanit-section":"Size","x-tanit-help":"http://example.com"}}}));
+    let plain = form(&json!({"type":"object","properties":{"w":{"type":"number","x-tanit-section":"Size","x-tanit-help":"http://example.com"}}}));
     let plain = plain.unwrap();
     assert!(!plain[0].0.layout.collapsible, "headings fold only when the schema asks");
     assert_eq!(plain[0].0.layout.help, None, "only https links are drawn");
@@ -1615,7 +1614,8 @@ fn conditional_defaults_cascade_and_hidden_empty_fields_do_not_gate_run() {
 
 #[test]
 fn conditional_dialog_and_composed_input_share_hidden_controllers() {
-    let controller = json!({"gate":{"type":"boolean","default":false},"mode":{"type":"boolean","default":true,"x-tanit-visible-when":{"field":"gate","eq":true}}});
+    let controller =
+        json!({"gate":{"type":"boolean","default":false},"mode":{"type":"boolean","default":true,"x-tanit-visible-when":{"field":"gate","eq":true}}});
     let dependent = json!({"mode":{"type":"boolean"},"secret":{"type":"integer","default":7,"x-tanit-visible-when":{"field":"mode","eq":true}}});
     let composed =
         json!({"type":"object","additionalProperties":true,"properties":controller,"oneOf":[{"required":["secret"],"properties":dependent}]});
@@ -3154,8 +3154,7 @@ fn a_profile_field_keeps_profiles_from_several_sketches() {
     }
     h.app.run("select.clear", json!({})).unwrap();
     let mut make = entry("make", "edit", json!([]));
-    make.input_schema =
-        json!({"type":"object","properties":{"profiles":{"type":"array","x-tanit-selection":{"version":1,"accept":["profile"]}}}});
+    make.input_schema = json!({"type":"object","properties":{"profiles":{"type":"array","x-tanit-selection":{"version":1,"accept":["profile"]}}}});
     h.app.plugin_menu.listed = vec![listed("shapes", vec![make])];
     h.app.plugin_menu.loaded = true;
     open_entry(&mut h.app, 0, 0);

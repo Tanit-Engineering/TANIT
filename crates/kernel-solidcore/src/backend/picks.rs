@@ -1,9 +1,9 @@
 //! solidcore's face and edge picks ([`FacePicks`]): the calls of this crate's topology,
 //! surface-kind, curvature-comb and split-face modules, unchanged.
 
-use tanitcore_record::Vec3;
 use tanit_geom::Mesh;
 use tanit_kernel_api::picks::{CylinderFace, EdgeCircle, FacePicks, PieceSides};
+use tanitcore_record::Vec3;
 
 use super::Solidcore;
 use crate::Result;

@@ -33,6 +33,7 @@
 #[path = "support/tanit_fixes.rs"]
 mod tanit_fixes;
 
+use std::f64::consts::FRAC_PI_4;
 use tanitcore::blend::blend_corner::BlendCornerEvent;
 use tanitcore::blend::fillet_executive::p1::{FilletLaw, FilletLawKind};
 use tanitcore::blend::fillet_executive::session::FilletSession;
@@ -58,7 +59,6 @@ use tanitcore::topology::loopuse;
 use tanitcore::topology::topology::NotifyRecords;
 use tanitcore::topology::{edge, Brep, EdgeId};
 use tanitcore::Kernel;
-use std::f64::consts::FRAC_PI_4;
 
 /// TANIT's whole preset (`support/tanit_fixes.rs`). That includes the 5d2635d36 bump's
 /// other fixes (tangency-labs/tanit#11875: `closed_smooth_pole_tangent_limit`; its
@@ -746,6 +746,7 @@ fn a_cancel_during_the_run_on_check_comes_back() {
 /// transform, as TANIT's extrude, box and move make them.
 mod crease_end {
     use super::{assert_rel, blend, measured, tanit_kernel, volume, Kind};
+    use std::f64::consts::FRAC_PI_4;
     use tanitcore::boolean::api_brep::{boolean_difference, boolean_union};
     use tanitcore::eval::Frame;
     use tanitcore::math::det;
@@ -756,7 +757,6 @@ mod crease_end {
     use tanitcore::topology::brep::mirror::transform_matrix;
     use tanitcore::topology::Brep;
     use tanitcore::Kernel;
-    use std::f64::consts::FRAC_PI_4;
 
     /// The polygon `pts` (counter-clockwise in `frame`) extruded from level `lo` to `hi`
     /// along the frame's normal.

@@ -37,6 +37,7 @@
     clippy::indexing_slicing
 )] // test helpers
 
+use std::f64::consts::PI;
 use tanitcore::blend::blend_corner::end::ROLLS_INTO_SMOOTH_END;
 use tanitcore::blend::fillet_executive::session::FilletSession;
 use tanitcore::blend::fillet_geom::p1::FilletErrorType;
@@ -57,7 +58,6 @@ use tanitcore::topology::edgeuse::p1 as eu1;
 use tanitcore::topology::edgeuse::p3::{evaluate_binormal, BinormalOptions};
 use tanitcore::topology::Brep;
 use tanitcore::topology::EdgeId;
-use std::f64::consts::PI;
 
 /// The edge nearest `p`.
 fn pick(k: &Kernel, b: &Brep, p: [f64; 3]) -> EdgeId {

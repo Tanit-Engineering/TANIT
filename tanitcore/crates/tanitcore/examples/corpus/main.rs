@@ -62,6 +62,14 @@
 //!                 "seconds" } ] }
 //! ```
 
+use std::collections::BTreeMap;
+use std::fmt::Write as _;
+use std::path::{Path, PathBuf};
+use std::process::{Command, Stdio};
+use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::{Mutex, PoisonError};
+use std::thread::{self, JoinHandle};
+use std::time::{Duration, Instant};
 use tanitcore::geom::attribute::{AttributeStore, ObjectKey};
 use tanitcore::geom::object::ObjectRef;
 use tanitcore::kernel::Kernel;
@@ -82,14 +90,6 @@ use tanitcore::topology::part_file::{read_part_from_file, PartEnv};
 use tanitcore::topology::topology::NotifyRecords;
 use tanitcore::topology::{Brep, EdgeId, EdgeuseId, FaceId};
 use tanitcore::{EntityRef, SolidError};
-use std::collections::BTreeMap;
-use std::fmt::Write as _;
-use std::path::{Path, PathBuf};
-use std::process::{Command, Stdio};
-use std::sync::atomic::{AtomicUsize, Ordering};
-use std::sync::{Mutex, PoisonError};
-use std::thread::{self, JoinHandle};
-use std::time::{Duration, Instant};
 
 /// Upstream's test models, relative to this crate.
 const DEFAULT_DIR: &str = concat!(

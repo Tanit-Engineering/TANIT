@@ -3,8 +3,8 @@
 //! where the circle does: at some positions of the ball every size past one of them was refused.
 
 use cad_geom::det::DetMath;
-use tanitcore_record::Vec3;
 use std::f64::consts::PI;
+use tanitcore_record::Vec3;
 
 use Blend::{Chamfer, Round};
 use Form::{Ball, Bore, Boss, Pocket};

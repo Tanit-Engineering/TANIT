@@ -2,11 +2,11 @@
 //! pcurves: a quadrature for the sign of a shell's volume or a winding number. Moved here from
 //! TANIT's record evaluator (`tanit_kernel_services::brep::eval`), as it was: its pieces and
 //! pcurve points are solidcore's (`tanitcore_ops::pcurve`), so it belongs to the kernel adapter.
+use tanit_geom::prelude::*;
 use tanitcore_ops::eval_surface::ExactSurface;
 use tanitcore_ops::pcurve::FluxPcurve;
 use tanitcore_record::Vec3;
 use tanitcore_record::brep::Curve2;
-use tanit_geom::prelude::*;
 
 /// Four-point Gauss–Legendre nodes and weights on `[−1, 1]`.
 const GAUSS4: [(f64, f64); 4] = [

@@ -1,7 +1,7 @@
 //! Closed mesh fixtures use explicit input triangles, independent of a display tessellator.
 
-use tanitcore_kernel::math::det;
 use std::f64::consts::{FRAC_PI_2, PI, TAU};
+use tanitcore_kernel::math::det;
 
 use tanitcore_kernel::surface::face_surface::{face_surface, record_face};
 use tanitcore_kernel::surface::surface::{Surface, SurfaceKind};

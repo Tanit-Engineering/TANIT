@@ -1,6 +1,6 @@
-use tanitcore_record::Vec3;
 use tanit_geom::Aabb3;
 use tanit_geom::prelude::*;
+use tanitcore_record::Vec3;
 
 use crate::Result;
 use crate::body::Body;
@@ -320,8 +320,8 @@ pub fn turn_to_parallel(
     face_normal: [f64; 3],
     line: [f64; 3],
 ) -> std::result::Result<f64, tanit_kernel_api::measure::ParallelTurnError> {
-    use tanitcore_ops::measure::ParallelTurnError as Ops;
     use tanit_kernel_api::measure::ParallelTurnError as Api;
+    use tanitcore_ops::measure::ParallelTurnError as Ops;
     tanitcore_ops::measure::turn_to_parallel(axis, face_normal, line).map_err(|e| match e {
         Ops::NotASide => Api::NotASide,
         Ops::NotALine => Api::NotALine,
@@ -633,8 +633,8 @@ mod tests {
     // A body's measured volume does not depend on where it sits: the same revolved ring of cones
     // and cylinders, moved far from the origin, measures what it measures at the origin.
     use crate::{revolve, transform};
-    use tanitcore_record::{Loop2, Plane, Region2, Vec2};
     use std::f64::consts::{PI, TAU};
+    use tanitcore_record::{Loop2, Plane, Region2, Vec2};
 
     /// Ring cross-section in (radius, height): cones top and bottom, cylinders inside and out.
     const PROFILE: [(f64, f64); 6] = [(5.0, 0.0), (9.0, 0.0), (11.0, 2.0), (11.0, 6.0), (8.0, 8.0), (5.0, 8.0)];

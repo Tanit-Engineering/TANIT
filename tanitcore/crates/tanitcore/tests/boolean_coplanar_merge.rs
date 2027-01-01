@@ -136,11 +136,11 @@ fn interleaved_grids_on_one_plane_classify_no_coincident_edges_at_face_splits() 
 /// its sides are planes, its top a cubic B-spline that waves between 1.4 and 2.6 high, so it
 /// runs over the grid's strips of height 1 and dips into those of height 2.
 fn wavy_diagonal_strip(k: &mut Kernel, n: u32, w: f64) -> tanitcore::Brep {
+    use std::f64::consts::{FRAC_1_SQRT_2, SQRT_2};
     use tanitcore::curve::curve::Curve;
     use tanitcore::math::Vec3;
     use tanitcore::primitive::api_curves::{create_curve, create_line_segment};
     use tanitcore::sweep::api_brep::create_linear_sweep;
-    use std::f64::consts::{FRAC_1_SQRT_2, SQRT_2};
     let length = 2.0 * w * f64::from(n) * SQRT_2;
     let at =
         |s: f64, z: f64| Point3::new(FRAC_1_SQRT_2 * s + 0.5 * w, FRAC_1_SQRT_2 * s - 0.5 * w, z);

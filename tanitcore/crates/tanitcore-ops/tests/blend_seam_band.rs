@@ -793,9 +793,9 @@ fn a_rim_cut_by_a_smaller_cylinder_blends_past_its_seam() {
 /// while leaving the volume of the cut and rounded part invariant (#24782).
 #[test]
 fn a_swept_cut_rounds_at_the_cylinder_seam() {
+    use std::f64::consts::PI;
     use tanitcore_ops::sweep::{extrude, sweep_placed, Curve, DraftCorner, SweepFrame};
     use tanitcore_ops::tangent_chain;
-    use std::f64::consts::PI;
 
     all_fixes();
     for (seam, angle) in [

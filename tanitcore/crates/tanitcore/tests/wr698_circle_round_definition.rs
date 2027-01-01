@@ -622,8 +622,8 @@ fn evaluate_section_measure(k: &Kernel, s: &Surface) -> Vec<u64> {
 /// there: each thread's results are one kernel's alone, bit for bit.
 #[test]
 fn a_rebuilt_round_shared_between_threads_gives_one_thread_s_results() {
-    use tanitcore::surface::procedural_blend::convert::{rebuild, to_record};
     use std::sync::Arc;
+    use tanitcore::surface::procedural_blend::convert::{rebuild, to_record};
     let k = kernel();
     let (s, _, _) = root_round(&k);
     let SurfaceKind::ProceduralBlend(pb) = s.kind() else {

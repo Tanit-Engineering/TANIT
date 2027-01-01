@@ -21,6 +21,7 @@
     clippy::panic,
     clippy::indexing_slicing
 )] // test helpers
+use std::f64::consts::PI;
 use tanitcore::blend::blend_corner::chamfer::ChamferWidth;
 use tanitcore::blend::blend_corner::BlendChamferCorner;
 use tanitcore::blend::definition_check::{
@@ -54,7 +55,6 @@ use tanitcore::topology::face::p2 as face2;
 use tanitcore::topology::topology_traverser::Marks;
 use tanitcore::topology::{edge, EdgeId, FaceId, VertexId};
 use tanitcore::{Brep, Kernel};
-use std::f64::consts::PI;
 
 /// Every fix.
 fn all_fixes() -> Kernel {

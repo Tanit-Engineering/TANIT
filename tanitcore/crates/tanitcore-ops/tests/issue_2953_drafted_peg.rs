@@ -24,10 +24,10 @@ mod common;
 
 use common::edge_at;
 use serde_json::Value;
+use std::io::Read as _;
 use tanitcore_ops::blend::{blend, Blend, Corners};
 use tanitcore_ops::{session, Body, CheckLevel};
 use tanitcore_record::brep::Brep as Record;
-use std::io::Read as _;
 
 const CASE: &str = "report-drafted-peg-front-and-concave-rounds-together-r2";
 const CORPUS: &str = concat!(

@@ -3,17 +3,17 @@
 //! (`surface_cvs::edit_faces`), the record they make taken back as a body whose faces and edges
 //! are the input's, each in its place.
 
+use tanit_kernel_api::nets::{
+    Continuity, CreaseRun, EdgeEdit, EdgeEdited, EditLimits, FaceEdit, FaceEdited, GapLaw, GapOutlier, GapTrend, KnotCheck, KnotSkip, NearPair,
+    NetCheck, NetDirection, NetEdit, NetEditRefused, NetEdited, NetShape, RemovedKnot, RunGap,
+};
+use tanit_kernel_api::{ControlNets, FaceNet, NetRefused};
 use tanitcore_ops::continuity::ContinuityTolerances as OpsTolerances;
 use tanitcore_ops::surface_cvs::{
     CreaseRun as OpsRun, Direction, EdgeKind, EditLimits as OpsLimits, EditRefusal, EditReport, FaceNet as OpsNet, FaceRebuild, GapTrend as OpsTrend,
     KnotCheck as OpsKnots, KnotSkip as OpsSkip, NetCheck as OpsCheck, NetRefusal, NetShape as OpsShape, RemovedKnot as OpsRemoved, edit_faces,
     face_net_check, face_surface_net,
 };
-use tanit_kernel_api::nets::{
-    Continuity, CreaseRun, EdgeEdit, EdgeEdited, EditLimits, FaceEdit, FaceEdited, GapLaw, GapOutlier, GapTrend, KnotCheck, KnotSkip, NearPair,
-    NetCheck, NetDirection, NetEdit, NetEditRefused, NetEdited, NetShape, RemovedKnot, RunGap,
-};
-use tanit_kernel_api::{ControlNets, FaceNet, NetRefused};
 
 use super::Solidcore;
 use crate::body::Body;
@@ -277,9 +277,9 @@ impl ControlNets for Solidcore {
 
 #[cfg(test)]
 mod tests {
-    use tanitcore_record::Vec3;
     use tanit_kernel_api::nets::MAX_NET_POINTS;
     use tanit_kernel_api::{ControlNets, NetRefused};
+    use tanitcore_record::Vec3;
 
     use crate::backend::Solidcore;
 
@@ -303,8 +303,8 @@ mod tests {
     /// as such, not as G0; an order reached is passed on as it is.
     #[test]
     fn a_continuity_lost_past_g0_is_not_read_as_g0() {
-        use tanitcore_ops::surface_cvs::EditRefusal;
         use tanit_kernel_api::nets::NetEditRefused;
+        use tanitcore_ops::surface_cvs::EditRefusal;
         let lost = |after| EditRefusal::ContinuityLost { edge: 3, before: 1, after, angle_before_deg: 0.0, angle_after_deg: 2.0 };
         let after = |r: NetEditRefused| match r {
             NetEditRefused::ContinuityLost { after, .. } => after,
@@ -318,8 +318,8 @@ mod tests {
     /// with its own code, not as a failure; another failure stays `failed`.
     #[test]
     fn a_stopped_edit_is_passed_on_as_stopped() {
-        use tanitcore_ops::surface_cvs::EditRefusal;
         use tanit_kernel_api::nets::NetEditRefused;
+        use tanitcore_ops::surface_cvs::EditRefusal;
         for e in [tanitcore_ops::Error::Cancelled, tanitcore_ops::Error::OutOfFuel { op: "edit_faces", spent: 10, limit: 5 }] {
             let words = e.to_string();
             let r = super::edit_refused(EditRefusal::Failed(e));

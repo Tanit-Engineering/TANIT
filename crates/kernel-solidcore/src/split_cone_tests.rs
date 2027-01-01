@@ -1,7 +1,7 @@
 //! Split Body by the face of a cone that narrows along its axis (#13917).
 use crate::*;
-use tanitcore_record::{Loop2, Plane, Region2, Vec2, Vec3};
 use tanit_geom::prelude::*;
+use tanitcore_record::{Loop2, Plane, Region2, Vec2, Vec3};
 
 /// #13917: a box split by the side of a tapered extrusion of a circle gives two parts whose
 /// volumes sum to the box's, whether the cone widens along the extrusion (a positive taper) or

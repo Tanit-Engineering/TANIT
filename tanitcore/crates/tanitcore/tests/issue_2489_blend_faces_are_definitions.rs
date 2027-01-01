@@ -543,11 +543,11 @@ fn the_log_changes_no_result() {
 /// cone, `pi r^2 h / 3`, at the apex), with no failure of the whole-body check.
 #[test]
 fn a_cylinder_rim_chamfer_is_a_cone_by_its_definition_up_to_its_apex() {
+    use std::f64::consts::PI;
     use tanitcore::mass::integrator::properties::{brep_volume, PropertyAttributes};
     use tanitcore::math::Point2;
     use tanitcore::surface::surface::SurfaceKind;
     use tanitcore::topology::brep::validation::{check_brep, CheckLevel};
-    use std::f64::consts::PI;
     // (chamfer, the cone's apex height, the body's volume: the cylinder less the ring the
     // cone cuts off, pi (1000 - 10 d^2 + d^3 / 3); the whole cone for d = 10)
     for (d, apex_z, expected) in [
@@ -652,11 +652,11 @@ fn a_cylinder_rim_chamfer_is_a_cone_by_its_definition_up_to_its_apex() {
 /// with no failure of the whole-body check. Each definition reads back from its record.
 #[test]
 fn a_ridge_chamfer_along_or_square_to_the_axis_keeps_its_definition() {
+    use std::f64::consts::PI;
     use tanitcore::mass::integrator::properties::{brep_volume, PropertyAttributes};
     use tanitcore::primitive::api_primitives::create_cone;
     use tanitcore::surface::surface::SurfaceKind;
     use tanitcore::topology::brep::validation::{check_brep, CheckLevel};
-    use std::f64::consts::PI;
     for along in [true, false] {
         let mut k = kernel();
         let (mut b, at, expected) = if along {

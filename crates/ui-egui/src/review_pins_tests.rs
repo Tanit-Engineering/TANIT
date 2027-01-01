@@ -335,8 +335,7 @@ fn a_screenshot_is_cut_to_the_view_and_attached() {
     assert_eq!(tanit_engine::io::markups::image_kind(&bytes), Some("png"));
     let temp = tanit_engine::io::vfs::temp_dir();
     let left = std::fs::read_dir(&temp).into_iter().flatten().flatten().any(|e| {
-        e.file_name().to_string_lossy().ends_with(&format!("-{}.png", shot.token))
-            && e.file_name().to_string_lossy().starts_with("tanit-review-")
+        e.file_name().to_string_lossy().ends_with(&format!("-{}.png", shot.token)) && e.file_name().to_string_lossy().starts_with("tanit-review-")
     });
     assert!(!left, "the screenshot's passing file is removed");
     // Cut to the view: the window's own bar is left out.

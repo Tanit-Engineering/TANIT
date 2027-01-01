@@ -2,10 +2,10 @@
 
 use crate::services::tess::EvaluateMesh as _;
 use cad_geom::det::DetMath;
-use tanitcore_record::Vec3;
-use tanitcore_tess::TessPlan;
 use tanit_geom::Mesh;
 use tanit_geom::prelude::*;
+use tanitcore_record::Vec3;
+use tanitcore_tess::TessPlan;
 
 use std::f64::consts::{PI, TAU};
 

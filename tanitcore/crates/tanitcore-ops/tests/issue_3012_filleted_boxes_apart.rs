@@ -14,13 +14,13 @@
 mod common;
 
 use common::{edge_at, kernel_copy, volume};
+use std::f64::consts::{FRAC_PI_2, PI};
 use tanitcore::surface::surface::SurfaceKind;
 use tanitcore::topology::face::p2 as face;
 use tanitcore::topology::vertex::corner;
 use tanitcore_ops::boolean::boolean;
 use tanitcore_ops::sweep::{extrude, Curve, DraftCorner};
 use tanitcore_ops::{blend, make_box, session, Blend, Body, BooleanOp, CheckLevel, Corners};
-use std::f64::consts::{FRAC_PI_2, PI};
 
 fn rounded_box() -> Body {
     let b = make_box([0.0; 3], [40.0, 30.0, 10.0]).unwrap();

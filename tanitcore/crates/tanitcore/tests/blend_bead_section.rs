@@ -23,6 +23,7 @@
     clippy::indexing_slicing
 )]
 
+use std::f64::consts::{FRAC_PI_2, FRAC_PI_3, PI};
 use tanitcore::blend::fillet_executive::session::FilletSession;
 use tanitcore::blend::foot_blend::FootBlend;
 use tanitcore::blend::weld_bead::{
@@ -65,7 +66,6 @@ use tanitcore::topology::edge;
 use tanitcore::topology::topology::NotifyRecords;
 use tanitcore::topology::{Brep, EdgeId, EdgeuseId, FaceId};
 use tanitcore::EntityRef;
-use std::f64::consts::{FRAC_PI_2, FRAC_PI_3, PI};
 
 /// Square ends at both ends of a span.
 const SQUARE: [BeadEnd; 2] = [BeadEnd::Square; 2];

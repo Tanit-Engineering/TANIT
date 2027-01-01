@@ -55,6 +55,7 @@
 //! over `s` from `U`'s NURBS data, then `S_c` and its partials over the box of `U`'s values
 //! (cut at its knot lines and hulled, as for `S`). No point of either is sampled.
 
+use std::cell::Cell;
 use tanitcore::blend::fillet_section::certificate::{
     curve_derivs_over, nurbs_partials_over_piece, NurbsCurve,
 };
@@ -66,7 +67,6 @@ use tanitcore::kernel::Kernel;
 use tanitcore::math::det;
 use tanitcore::topology::edgeuse::p1 as eu1;
 use tanitcore::topology::{Brep, EdgeId, EdgeuseId};
-use std::cell::Cell;
 
 /// The deepest a piece is halved.
 pub(crate) const MAX_DEPTH: u32 = 30;

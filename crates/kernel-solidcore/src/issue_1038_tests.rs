@@ -1,9 +1,9 @@
 //! #1038: a small hole on a large curved face cuts cleanly, its rim on the face an intersection
 //! edge.
 
+use tanit_geom::prelude::*;
 use tanitcore_record::brep::Curve;
 use tanitcore_record::{Loop2, Plane, Region2, Seg2, Vec2, Vec3};
-use tanit_geom::prelude::*;
 
 use crate::{Body, BoolOp, build::extrude, cylinder, ops::boolean};
 

@@ -440,7 +440,9 @@ fn mouse_test(cdp: &mut Cdp) -> Result<String, String> {
     };
     // The buttons egui holds once two frames have run.
     let held = |cdp: &mut Cdp| -> Result<u64, String> {
-        let v = cdp.eval("(async () => { await window.tanit.request('ui.inspect'); await window.tanit.request('ui.inspect'); return window.tanit.buttons(); })()")?;
+        let v = cdp.eval(
+            "(async () => { await window.tanit.request('ui.inspect'); await window.tanit.request('ui.inspect'); return window.tanit.buttons(); })()",
+        )?;
         v.as_u64().ok_or_else(|| format!("web-api-test: buttons() gave {v}"))
     };
     let expect = |cdp: &mut Cdp, want: u64, what: &str| -> Result<(), String> {

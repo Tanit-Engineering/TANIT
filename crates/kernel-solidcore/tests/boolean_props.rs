@@ -18,8 +18,8 @@ use cad_geom::det::DetMath;
 extern crate tanit_kernel_solidcore as tanit_kernel;
 
 use proptest::prelude::*;
-use tanitcore_record::Vec3;
 use tanit_kernel::{Body, BoolOp, boolean, box_solid, cylinder, measure, sphere, transform};
+use tanitcore_record::Vec3;
 
 /// Relative volume tolerance. The same 0.2 % that `fuzz::boolean_case` uses.
 const REL: f64 = 2e-3;

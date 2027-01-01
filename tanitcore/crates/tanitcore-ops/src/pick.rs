@@ -24,8 +24,8 @@
 //! Indices are the body's native lists', as [`crate::blend`] takes them; a copy keeps the order
 //! ([`Body::copy`]).
 
-use tanitcore::query::api_queries as q;
 use std::collections::BTreeMap;
+use tanitcore::query::api_queries as q;
 
 use tanitcore::error::EntityRef;
 use tanitcore::geom::object::Shape;

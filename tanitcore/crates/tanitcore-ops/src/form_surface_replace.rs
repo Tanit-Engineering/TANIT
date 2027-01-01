@@ -1,9 +1,9 @@
 //! Portable data adapter for exact support-based planar-face replacement.
+use std::collections::BTreeMap;
 use tanitcore::eval::plan::EvalSurface;
 use tanitcore::geom::form_surface_replace as kernel;
 use tanitcore_convert::vec3;
 use tanitcore_record::Plane;
-use std::collections::BTreeMap;
 
 fn plane(plane: &Plane) -> kernel::HalfSpace {
     kernel::HalfSpace::from_axes(vec3(plane.origin), vec3(plane.x), vec3(plane.y))

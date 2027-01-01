@@ -44,6 +44,7 @@
 use goldens::case::repo_root;
 use goldens::{registry, CaseContext};
 use serde_json::Value;
+use std::fmt::Write as _;
 use tanitcore::geom::vector3d::Vec3;
 use tanitcore::kernel::Kernel;
 use tanitcore::math::det;
@@ -51,7 +52,6 @@ use tanitcore::math::PI;
 use tanitcore::nurbs::math::{gamma, CPoint, NOW};
 use tanitcore::surface::cone::Cone;
 use tanitcore::surface::implicit;
-use std::fmt::Write as _;
 
 /// `(case, main's status, the new status)`.
 const ROWS: &[(&str, f64, f64)] = &[("adv_reb_cylarc_s1i0_id_tw", 1000.0, 1001.0)];

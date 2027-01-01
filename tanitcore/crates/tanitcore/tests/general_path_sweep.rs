@@ -36,8 +36,8 @@ use tanitcore::topology::brep::p1;
 use tanitcore::topology::face;
 use tanitcore::{Brep, Kernel};
 
-use tanitcore::math::det;
 use std::collections::{BTreeMap, BTreeSet};
+use tanitcore::math::det;
 
 /// The balance wire's fit points: straights joined by R2 rounds, in mm.
 const FIT: &[(f64, f64, f64)] = &[

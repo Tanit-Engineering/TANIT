@@ -26,6 +26,7 @@
     clippy::indexing_slicing
 )] // test helpers
 
+use std::f64::consts::{FRAC_PI_2, PI};
 use tanitcore::blend::fillet_executive::api::fillet_edges;
 use tanitcore::curve::curve::Curve;
 use tanitcore::geom::axis2_placement::Axis2Placement;
@@ -47,7 +48,6 @@ use tanitcore::sweep::api_brep::create_linear_sweep;
 use tanitcore::topology::edgeuse::p1::{self as eu1, set_uv_trim_curve, UvTrimCurveArg};
 use tanitcore::topology::{edge, face, EdgeId, EdgeuseId, FaceId, VertexId};
 use tanitcore::{Brep, Kernel};
-use std::f64::consts::{FRAC_PI_2, PI};
 
 /// Half a degree: TANIT's smooth-edge angle.
 const SMOOTH: f64 = 0.5 * PI / 180.0;

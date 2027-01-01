@@ -3,8 +3,8 @@
 //!
 //! Deviations: no upstream counterpart. Shoulder decomposition descends at most eight levels.
 
-use tanitcore_kernel::math::det;
 use std::collections::{BTreeMap, VecDeque};
+use tanitcore_kernel::math::det;
 
 use tanitcore_kernel::kernel::Kernel;
 use tanitcore_kernel::math::Vec3;

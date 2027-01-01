@@ -17,12 +17,12 @@
 //! Other supports and interior knots use the five-point stencils on the support.
 
 use cad_geom::det::DetMath;
+use tanit_geom::bspline::{CurveN, HPoint, NurbsSurface};
+use tanit_geom::prelude::*;
 use tanitcore_ops::eval_curve::ExactCurve;
 use tanitcore_ops::eval_surface::ExactSurface;
 use tanitcore_record::Vec3;
 use tanitcore_record::brep::Brep;
-use tanit_geom::bspline::{CurveN, HPoint, NurbsSurface};
-use tanit_geom::prelude::*;
 
 use crate::body::Body;
 use crate::continuity_order::Construction;

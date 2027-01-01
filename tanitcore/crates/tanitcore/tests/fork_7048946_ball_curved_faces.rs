@@ -19,6 +19,7 @@
     clippy::panic,
     clippy::indexing_slicing
 )] // test helpers
+use std::f64::consts::PI;
 use tanitcore::blend::fillet_executive::session::FilletSession;
 use tanitcore::blend::fillet_solver::p1::FilletSurfaceGeneratorType;
 use tanitcore::boolean::api_brep::{boolean_difference, boolean_union};
@@ -42,7 +43,6 @@ use tanitcore::topology::brep::validation::{check_brep, CheckLevel};
 use tanitcore::topology::face::p2 as face2;
 use tanitcore::topology::{edge, EdgeId, VertexId};
 use tanitcore::{Brep, Kernel};
-use std::f64::consts::PI;
 
 /// Every fix.
 fn all_fixes() -> Kernel {

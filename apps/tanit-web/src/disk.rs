@@ -753,17 +753,8 @@ mod tests {
 
     #[test]
     fn only_disk_paths_parse() {
-        for not in [
-            "/opfs/a.tanit",
-            "/downloads/a.step",
-            "/upload/a.step",
-            "/disk/",
-            "/disk/id",
-            "/disk/id/",
-            "/disk//a",
-            "/disk/id/x/y",
-            "a.tanit",
-        ] {
+        for not in ["/opfs/a.tanit", "/downloads/a.step", "/upload/a.step", "/disk/", "/disk/id", "/disk/id/", "/disk//a", "/disk/id/x/y", "a.tanit"]
+        {
             assert_eq!(parse(not), None, "{not}");
         }
     }

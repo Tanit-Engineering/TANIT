@@ -2,10 +2,10 @@
 //! code tanitcore-ops' session leaves for the last call that failed on a thread, which is
 //! kernel-api's own type (tanitcore-failure's), so it passes unchanged.
 
-use tanitcore_ops::cancel::CancelToken;
-use tanitcore_ops::session;
 use tanit_kernel_api::runtime::{FailureCode, Runtime};
 use tanit_kernel_api::{ErrorCode, Rigor};
+use tanitcore_ops::cancel::CancelToken;
+use tanitcore_ops::session;
 
 use super::Solidcore;
 

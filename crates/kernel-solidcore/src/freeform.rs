@@ -6,9 +6,9 @@
 //! Béziers (exact ellipses, parabolas and hyperbolas).
 
 use cad_geom::det::DetMath;
+use tanit_geom::prelude::*;
 use tanitcore_record::brep::{Curve, Curve2, Surface};
 use tanitcore_record::{Plane, Seg2, Vec2, Vec3};
-use tanit_geom::prelude::*;
 
 use crate::{KernelError, Result};
 

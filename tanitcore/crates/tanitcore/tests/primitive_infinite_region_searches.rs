@@ -112,13 +112,7 @@ fn a_box_or_a_cylinder_made_alone_searches_for_its_infinite_region_once() {
     for tanit in [true, false] {
         let p = Point3::new(10.0, 20.0, -1.0);
         let counts = (
-            searches(
-                tanit,
-                |k| create_box(k, p, 8.0, 14.0, 3.0),
-                6,
-                false,
-                336.0,
-            ),
+            searches(tanit, |k| create_box(k, p, 8.0, 14.0, 3.0), 6, false, 336.0),
             searches(
                 tanit,
                 |k| create_cylinder(k, p, 4.0, 14.0),

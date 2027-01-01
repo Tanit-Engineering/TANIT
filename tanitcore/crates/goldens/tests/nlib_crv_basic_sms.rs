@@ -1,9 +1,9 @@
 //! Regression tests for the runner's actual SMS decoder, without C++ linkage.
 
 use goldens::HarnessError;
+use std::fmt::Write;
 use tanitcore::math::det;
 use tanitcore::nurbs::math::NOW;
-use std::fmt::Write;
 
 #[path = "../src/units/fixtures/nlib_crv_basic_sms.rs"]
 mod sms;

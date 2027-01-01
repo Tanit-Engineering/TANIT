@@ -632,11 +632,7 @@ fn exact_kernel() -> Kernel {
 
 #[test]
 fn with_tanit_s_fixes_the_fitted_round_is_its_definition() {
-    check_all(
-        mark_with_section_fixes,
-        tanit_kernel,
-        RoundKind::Procedural,
-    );
+    check_all(mark_with_section_fixes, tanit_kernel, RoundKind::Procedural);
 }
 
 /// The two pipes' union, which upstream's unsplit intersection curves fail with status

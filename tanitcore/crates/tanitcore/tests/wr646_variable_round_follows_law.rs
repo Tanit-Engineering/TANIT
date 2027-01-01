@@ -20,6 +20,7 @@
     clippy::indexing_slicing
 )]
 
+use std::sync::atomic::{AtomicU64, AtomicUsize, Ordering};
 use tanitcore::blend::fillet_executive::session::FilletSession;
 use tanitcore::blend::fillet_standard_solver::p1::FilletLaw;
 use tanitcore::geom::attribute::{AttributeStore, ObjectKey};
@@ -37,7 +38,6 @@ use tanitcore::surface::surface::SurfaceKind;
 use tanitcore::topology::face::p2 as face;
 use tanitcore::topology::{edge, EdgeId};
 use tanitcore::{Brep, Kernel};
-use std::sync::atomic::{AtomicU64, AtomicUsize, Ordering};
 
 fn volume(k: &Kernel, b: &mut Brep) -> f64 {
     let store = AttributeStore::default();

@@ -17,8 +17,8 @@
 //! revolutions); the face in the start plane is the start cap, the one in the end plane (or,
 //! where the sweep has no end plane, the planar face left over) the end cap.
 
-use tanitcore_record::{Plane, Region2, Seg2, Vec3};
 use tanit_geom::prelude::*;
+use tanitcore_record::{Plane, Region2, Seg2, Vec3};
 
 use crate::body::Body;
 use crate::numbered::{NumberedLoop, NumberedRegion};
@@ -130,10 +130,10 @@ mod imp {
     use cad_geom::det::DetMath;
     use std::collections::BTreeSet;
 
-    use tanitcore_ops::sweep::Curve as SkinCurve;
-    use tanitcore_ops::sweep::railed::{RailFit as SkinFit, RailLoft, SpaceRailSection as SkinSection};
     use tanit_smlib::Brep;
     use tanit_smlib::sweeps::{Affine, Curve, DraftCorner, Ends, SweepFrame};
+    use tanitcore_ops::sweep::Curve as SkinCurve;
+    use tanitcore_ops::sweep::railed::{RailFit as SkinFit, RailLoft, SpaceRailSection as SkinSection};
 
     use tanitcore_record::{Loop2, Vec2};
 
@@ -3258,10 +3258,10 @@ mod tests {
     /// the nearest-parameter search's answer; the curve's own points are always near.
     #[test]
     fn the_span_box_prefilter_skips_only_edges_out_of_reach() {
+        use tanit_geom::prelude::*;
         use tanitcore_ops::eval_curve::ExactCurve;
         use tanitcore_record::Vec3;
         use tanitcore_record::brep::Curve as RecordCurve;
-        use tanit_geom::prelude::*;
         let spans = 30;
         let count = spans + 3;
         let mut knots = vec![0.0; 4];

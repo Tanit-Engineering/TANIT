@@ -1,7 +1,7 @@
 //! solidcore's line solves ([`Lines`]): `tanitcore_ops::lines`, the kernel's own.
 
-use tanitcore_ops::lines;
 use tanit_kernel_api::Lines;
+use tanitcore_ops::lines;
 
 use super::Solidcore;
 

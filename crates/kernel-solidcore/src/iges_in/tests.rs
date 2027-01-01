@@ -1,8 +1,8 @@
 use super::*;
 use crate::{Body, BoolOp, ExportBody, StepHeader, boolean, box_solid, cylinder, fillet, iges_export_bodies, measure, sphere, torus};
 use cad_geom::det::DetMath;
-use tanitcore_record::Vec3;
 use tanit_geom::prelude::*;
+use tanitcore_record::Vec3;
 
 fn rel(a: f64, b: f64) -> f64 {
     (a - b).abs() / b.abs().max(1e-9)

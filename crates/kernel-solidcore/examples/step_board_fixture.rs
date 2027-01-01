@@ -22,8 +22,8 @@ fn main() {
 }
 
 mod run {
-    use tanitcore_record::Vec3;
     use tanit_kernel::{Body, ExportBody, ExportProduct, StepHeader, box_solid, cylinder, fillet, step_export_products};
+    use tanitcore_record::Vec3;
 
     /// A count from `TANIT_<name>`, or `default` when it is unset.
     fn count(name: &str, default: usize) -> Result<usize, String> {

@@ -1152,10 +1152,7 @@ impl RuntimeManifest {
                         .as_str()
                         .is_some_and(|text| !text.trim().is_empty() && text.chars().count() <= 60 && !text.chars().any(char::is_control)))
             {
-                return Err(invalid(
-                    format!("{field}.x-tanit-submit-label"),
-                    "must be single-line text of 1 to 60 characters on a command entry",
-                ));
+                return Err(invalid(format!("{field}.x-tanit-submit-label"), "must be single-line text of 1 to 60 characters on a command entry"));
             }
             if entry.input_schema.get("x-tanit-preview").is_some_and(|preview| preview != &Value::Bool(false)) {
                 return Err(invalid(format!("{field}.x-tanit-preview"), "must be false when present"));

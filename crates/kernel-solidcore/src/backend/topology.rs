@@ -45,8 +45,8 @@ impl Topologies for Solidcore {
 
 #[cfg(test)]
 mod tests {
-    use tanitcore_record::Vec3;
     use tanit_kernel_api::{FaceLoop, Topologies, TopologyCounts};
+    use tanitcore_record::Vec3;
 
     use crate::backend::Solidcore;
 

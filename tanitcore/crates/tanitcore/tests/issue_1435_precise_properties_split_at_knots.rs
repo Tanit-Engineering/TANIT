@@ -12,6 +12,7 @@
     clippy::panic,
     clippy::indexing_slicing
 )]
+use std::f64::consts::PI;
 use tanitcore::geom::attribute::{AttributeStore, ObjectKey};
 use tanitcore::mass::integrator::properties::{
     brep_area, brep_mass_properties, face_area, PropertyAttributes,
@@ -22,7 +23,6 @@ use tanitcore::primitive::api_primitives::{
 };
 use tanitcore::topology::brep::p1::faces;
 use tanitcore::Kernel;
-use std::f64::consts::PI;
 
 const ACCURACY: f64 = 1e-8;
 const REL: f64 = 1e-9;

@@ -615,19 +615,6 @@ pub use sew::SurfSpec;
 pub use sew::sew;
 pub use sew::sew_touching;
 pub use sew::sew_touching_traced;
-/// What [`chamfers_as_before_scope`] holds.
-pub use tanitcore_ops::ChamfersAsBeforeScope;
-pub use tanitcore_ops::edge_contacts::{EdgeOnFace, FlushEdges, SideEdges, flush_edges};
-pub use tanitcore_ops::error::{DomeRefusal, DomeShape};
-pub use tanitcore_ops::measure::angle_between_deg;
-pub use tanitcore_ops::measure::coaxial_overlap;
-pub use tanitcore_ops::measure::cone_radius;
-pub use tanitcore_ops::measure::distance_to_line;
-pub use tanitcore_ops::measure::frame_z_deviation;
-pub use tanitcore_ops::measure::rigid_pose_delta;
-pub use tanitcore_tess::DisplayGuide;
-pub use tanitcore_tess::DisplayGuidePoint;
-pub use tanitcore_tess::GuidedMesh;
 /// TANIT's kernel interface: the trait each kernel's adapter implements, its operations,
 /// inputs and errors.
 pub use tanit_kernel_api as api;
@@ -649,6 +636,19 @@ pub use tanit_smlib::stop::Stop;
 /// A limit on the kernel work of a call, in the kernel's checks for a stop (a count of work, the
 /// same on every machine): for work that may go nowhere, stopped rather than left to run.
 pub use tanit_smlib::stop::within_polls;
+/// What [`chamfers_as_before_scope`] holds.
+pub use tanitcore_ops::ChamfersAsBeforeScope;
+pub use tanitcore_ops::edge_contacts::{EdgeOnFace, FlushEdges, SideEdges, flush_edges};
+pub use tanitcore_ops::error::{DomeRefusal, DomeShape};
+pub use tanitcore_ops::measure::angle_between_deg;
+pub use tanitcore_ops::measure::coaxial_overlap;
+pub use tanitcore_ops::measure::cone_radius;
+pub use tanitcore_ops::measure::distance_to_line;
+pub use tanitcore_ops::measure::frame_z_deviation;
+pub use tanitcore_ops::measure::rigid_pose_delta;
+pub use tanitcore_tess::DisplayGuide;
+pub use tanitcore_tess::DisplayGuidePoint;
+pub use tanitcore_tess::GuidedMesh;
 
 pub use tanit_smlib::trace as smlib_trace;
 /// Solidcore's own profiler, written as JSON Lines (feature `tanitcore-profile`): the kernel's
@@ -927,8 +927,8 @@ pub use tanit_kernel_api::error::{KernelError, Result};
 /// carries; `None` where it names none.
 #[allow(deprecated)] // tanitcore-ops' bare status, until #25054 moves this reader
 pub(crate) fn call_error(error: &tanit_smlib::Error) -> tanit_kernel_api::CallError {
-    use tanitcore_ops::Error as Ops;
     use tanit_smlib::Error as SmError;
+    use tanitcore_ops::Error as Ops;
     let status = match error {
         SmError::Status(s)
         | SmError::Refused(Ops::Status(s) | Ops::BlendFailed { status: s, .. })
@@ -944,8 +944,8 @@ pub(crate) fn call_error(error: &tanit_smlib::Error) -> tanit_kernel_api::CallEr
 
 /// The interface's cause of solidcore's refusal to move faces, for those it names.
 fn offset_cause(refusal: &tanitcore_ops::Error) -> Option<tanit_kernel_api::OffsetCause> {
-    use tanitcore_ops::error::{OffsetRefusal as Why, Unsoundness};
     use tanit_kernel_api::OffsetCause as Cause;
+    use tanitcore_ops::error::{OffsetRefusal as Why, Unsoundness};
     let tanitcore_ops::Error::OffsetRefused { why, .. } = refusal else { return None };
     Some(match why {
         Why::FaceCloses { .. } => Cause::FaceCloses,

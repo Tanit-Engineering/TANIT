@@ -167,8 +167,8 @@ fn a_rational_quarter_circle_comes_back_as_a_rational_spline() {
 #[test]
 #[allow(clippy::disallowed_methods)] // closed-form test oracle, not ops computing geometry
 fn curves_crossing_a_closed_cylinders_seam_drop_as_two_pieces_and_cut() {
-    use tanitcore_ops::trim::split_face_by_curves;
     use std::f64::consts::PI;
+    use tanitcore_ops::trim::split_face_by_curves;
 
     let (r, a, d, tol) = (10.0_f64, 3.0_f64, 20.0_f64, 1e-6_f64);
     let can = make_cylinder([0.0; 3], r, 40.0).unwrap();

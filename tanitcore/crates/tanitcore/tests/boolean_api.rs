@@ -10,6 +10,7 @@ use tanitcore::math::det;
 #[path = "support/tanit_fixes.rs"]
 mod tanit_fixes;
 
+use std::f64::consts::PI;
 use tanitcore::boolean::api_brep::{boolean_difference, boolean_intersection, boolean_union};
 use tanitcore::curve::curve::Curve;
 use tanitcore::geom::attribute::{AttributeStore, ObjectKey};
@@ -27,7 +28,6 @@ use tanitcore::topology::brep::validation::{check_brep, CheckLevel};
 use tanitcore::topology::proto_topology::p1::api_transform::{api_rotate, TransformObject};
 use tanitcore::topology::Brep;
 use tanitcore::Kernel;
-use std::f64::consts::PI;
 
 /// Relative volume tolerance: the integrator runs at accuracy 1e-7.
 const VOLUME_REL_TOL: f64 = 1e-6;

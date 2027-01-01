@@ -45,6 +45,7 @@ mod offset_fixture;
 mod tanit_fixes;
 
 use offset_fixture::{planar_faces_at, volume, Notifications};
+use tanit_fixes::tanit_fixes;
 use tanitcore::curve::curve::p2::{Curve, CurveKind};
 use tanitcore::geom::attribute::{AttributeStore, ObjectKey};
 use tanitcore::kernel::UpstreamFixes;
@@ -57,7 +58,6 @@ use tanitcore::topology::brep::validation::{check_brep, CheckLevel};
 use tanitcore::topology::database_io::FileType;
 use tanitcore::topology::topology::NotifyRecords;
 use tanitcore::{Brep, Kernel};
-use tanit_fixes::tanit_fixes;
 
 /// `SmBrep::ReadFromFile` of the rig's operand.
 fn operand(k: &mut Kernel) -> Brep {

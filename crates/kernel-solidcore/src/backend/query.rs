@@ -1,12 +1,12 @@
 //! solidcore's exact record queries ([`Queries`]): ops' `Query` itself, each method the call
 //! this crate's callers made before the interface existed.
 
+use tanit_kernel_api::query::{AxialExtent, OutlineStretch, Queries, QueryRefused, SurfacePoint};
+use tanit_kernel_services::brep::eval::SurfaceEval;
 use tanitcore_ops::face_surface::FaceSurface;
 use tanitcore_ops::query::Query;
 use tanitcore_record::Vec3;
 use tanitcore_record::brep::{Brep, Surface};
-use tanit_kernel_api::query::{AxialExtent, OutlineStretch, Queries, QueryRefused, SurfacePoint};
-use tanit_kernel_services::brep::eval::SurfaceEval;
 
 use super::Solidcore;
 

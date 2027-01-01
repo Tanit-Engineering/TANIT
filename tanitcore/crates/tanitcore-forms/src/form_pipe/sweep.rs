@@ -2,10 +2,10 @@
 
 use super::{bad, length};
 use crate::form_cage::{CageGeometry, MAX_FACES, MAX_POINTS};
+use std::f64::consts::{PI, TAU};
 use tanitcore_kernel::eval::vec::VecExt;
 use tanitcore_kernel::math::det;
 use tanitcore_kernel::{Result, Vec3};
-use std::f64::consts::{PI, TAU};
 
 /// Maximum gap between source path endpoints that are meant to join.
 pub const JOIN_TOLERANCE: f64 = 1e-7;

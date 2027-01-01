@@ -1,11 +1,11 @@
 //! Control-cage coordinates and topology for subdivision primitive families.
 //! All sampling counts are bounded before constructing coordinates or faces.
 
+use std::collections::BTreeMap;
+use std::f64::consts::{PI, TAU};
 use tanitcore_kernel::geom::affine_fit;
 use tanitcore_kernel::math::det;
 use tanitcore_kernel::{Result, SolidError, Vec3};
-use std::collections::BTreeMap;
-use std::f64::consts::{PI, TAU};
 
 pub mod extrusion;
 pub mod projection;

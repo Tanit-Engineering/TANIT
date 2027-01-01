@@ -1,10 +1,10 @@
 //! A regular chart fitted to a singular tensor chart's exact boundary. The
 //! reported distance is sampled in both directions, independently of the guide
 //! points, just as subdivision-to-NURBS fitting reports a sampled distance.
-use tanitcore_ops::form_fill::rechart as geometry;
 use tanit_geom::bspline::{HPoint, NurbsSurface};
 use tanit_geom::fill_general::{Across, MAX_FILL_POINTS};
 use tanit_geom::fill_iso::{IsoEdge, IsoFill, IsoSpec, iso_fill};
+use tanitcore_ops::form_fill::rechart as geometry;
 
 use crate::{KernelError, Result};
 

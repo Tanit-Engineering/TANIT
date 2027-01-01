@@ -9,10 +9,10 @@
 //! curvature in the line's direction times the surface normal, `κₙ n` with
 //! `κₙ = n · S_tt / |S_t|²` (the second fundamental form over the first, in that direction).
 
+use tanit_geom::prelude::*;
 use tanitcore_ops::eval_curve::ExactCurve;
 use tanitcore_ops::eval_surface::ExactSurface;
 use tanitcore_record::Vec3;
-use tanit_geom::prelude::*;
 
 use crate::body::Body;
 use crate::iso::IsoLine;

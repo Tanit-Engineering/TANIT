@@ -1325,10 +1325,10 @@ pub(crate) mod trim_blocks {
     use crate::trim_hook::with_hook;
     use crate::trims_on_edges::{certify_brep, TrimCertificate};
     use crate::UnitDiff;
-    use tanitcore::kernel::Kernel;
-    use tanitcore::topology::Brep;
     use std::cell::RefCell;
     use std::rc::Rc;
+    use tanitcore::kernel::Kernel;
+    use tanitcore::topology::Brep;
 
     /// A row: its case, this branch's output digest and main's with trims cleared.
     pub(crate) struct Row {
@@ -1434,14 +1434,14 @@ mod fillet_p3 {
     use crate::trims_on_edges::certify_brep;
     use crate::units::blend_fillet_executive_p3::Runner;
     use crate::{Output, UnitDiff};
+    use std::cell::RefCell;
+    use std::ops::Range;
+    use std::rc::Rc;
     use tanitcore::kernel::Kernel;
     use tanitcore::mass::enclosure::VolumeSign;
     use tanitcore::math::Point3;
     use tanitcore::topology::brep::p1;
     use tanitcore::topology::Brep;
-    use std::cell::RefCell;
-    use std::ops::Range;
-    use std::rc::Rc;
 
     struct Row {
         case: &'static str,

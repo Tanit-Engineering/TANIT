@@ -5,8 +5,8 @@
 
 use std::sync::Arc;
 
-use tanitcore_record::{Plane, Region2, Vec3};
 use tanit_kernel_api::{BoolOp, ExtrudeSides, HeldBody, HeldSplitTool, Primitive};
+use tanitcore_record::{Plane, Region2, Vec3};
 
 use crate::SplitTool;
 

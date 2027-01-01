@@ -47,9 +47,9 @@ use tanitcore::topology::{edgeuse, face};
 use tanitcore::SolidError;
 use tanitcore::{Brep, Kernel};
 
-use tanitcore::math::det;
 use std::collections::{BTreeMap, BTreeSet};
 use std::f64::consts::{PI, TAU};
+use tanitcore::math::det;
 
 const O: Point3 = Point3::new(0.0, 0.0, 0.0);
 const Z: Vec3 = Vec3::new(0.0, 0.0, 1.0);

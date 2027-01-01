@@ -475,8 +475,8 @@ mod tests {
     use crate::blend::Faces;
     use crate::{box_solid, fillet, measure};
     use cad_geom::det::DetMath;
-    use tanitcore_ops::eval_curve::ExactCurve;
     use tanit_geom::prelude::*;
+    use tanitcore_ops::eval_curve::ExactCurve;
 
     /// The 20 mm box and the three edges at its corner (20, 0, 20): `a` along y, `b` along x,
     /// `c` up.
@@ -849,8 +849,8 @@ mod tests {
     ///    `R = 3` vertical) compose and rebase cleanly across sequential later corners.
     #[test]
     fn reblend_preserves_earlier_turn_choice_and_history() {
-        use tanitcore_record::{Loop2, Plane, Region2, Vec2};
         use std::f64::consts::{FRAC_1_SQRT_2, FRAC_PI_2, FRAC_PI_4, PI};
+        use tanitcore_record::{Loop2, Plane, Region2, Vec2};
 
         // Clean 90° L-block (height 10): 5 convex 90° corners and 1 reflex 90° corner B at (15, 15).
         // Base area = 30*30 - 15*15 = 675, volume = 6750, perimeter L0 = 120.

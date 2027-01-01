@@ -3,6 +3,9 @@
 
 use cad_geom::det::DetMath;
 
+use tanit_geom::UnitVec3;
+use tanit_geom::prelude::*;
+use tanit_kernel_api::HeldSurface;
 pub use tanitcore_ops::axial_section::AxialPiece;
 use tanitcore_ops::axial_section::Revolved;
 use tanitcore_ops::eval_surface::ExactSurface as RecordSurfaceEval;
@@ -10,9 +13,6 @@ use tanitcore_ops::face_surface::{Exact, FaceSurface as ExactSurface};
 use tanitcore_record::Vec3;
 use tanitcore_record::brep::blend::{BlendDefinition, ExactClassRecord};
 use tanitcore_record::brep::{Brep, Curve, Face, Surface};
-use tanit_geom::UnitVec3;
-use tanit_geom::prelude::*;
-use tanit_kernel_api::HeldSurface;
 
 use crate::offset::{Surf, surf_of};
 use crate::{Body, KernelError, Result};

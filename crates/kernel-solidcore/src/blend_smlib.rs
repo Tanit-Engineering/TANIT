@@ -174,8 +174,8 @@ mod imp {
     use std::collections::BTreeSet;
     use tanit_geom::prelude::*;
 
-    use tanitcore_record::Vec3;
     use tanit_smlib::{Blend, Brep, ChamferSecond, CheckLevel, Error as SmError, Turn};
+    use tanitcore_record::Vec3;
 
     use super::Kind;
     use crate::blend_variable::RadiusSpline;

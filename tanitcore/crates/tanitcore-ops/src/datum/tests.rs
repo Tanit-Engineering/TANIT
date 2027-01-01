@@ -44,8 +44,8 @@
 
 use super::*;
 use crate::{make_box, make_cylinder, make_sphere};
-use tanitcore_record::brep::{Brep, Curve, Frame, Surface};
 use std::f64::consts::FRAC_PI_2;
+use tanitcore_record::brep::{Brep, Curve, Frame, Surface};
 
 const X: Point = [1.0, 0.0, 0.0];
 const Y: Point = [0.0, 1.0, 0.0];

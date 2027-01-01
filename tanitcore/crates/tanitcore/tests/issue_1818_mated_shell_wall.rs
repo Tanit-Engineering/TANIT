@@ -31,6 +31,7 @@ mod offset_fixture;
 mod tanit_fixes;
 
 use offset_fixture::{offset_full, planar_faces_at, volume, Notifications};
+use tanit_fixes::tanit_fixes;
 use tanitcore::curve::curve::Curve;
 use tanitcore::curve::ellipse::Ellipse;
 use tanitcore::geom::axis2_placement::Axis2Placement;
@@ -46,7 +47,6 @@ use tanitcore::sweep::api_surfaces::create_skin_primitive;
 use tanitcore::topology::brep::is_outward_solid;
 use tanitcore::topology::brep::validation::{check_brep, CheckLevel};
 use tanitcore::{Brep, Kernel};
-use tanit_fixes::tanit_fixes;
 
 /// The issue's loft: a 40 x 40 square (or, for the control, a circle r 15) at z = 0 to a
 /// circle r 15 at z = 60, each section four curves, the circle's quarter arcs starting at

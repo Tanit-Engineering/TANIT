@@ -10,10 +10,10 @@
 //! can face each other, or stand at right angles, and which way each is wound and where each
 //! starts is decided in the frame that travels along the centerline, not in space.
 
+use tanit_geom::prelude::*;
 use tanitcore_ops::sweep::centerline::straightened_planes;
 use tanitcore_ops::sweep::controlled::Piece;
 use tanitcore_record::{Loop2, Plane, Vec3};
-use tanit_geom::prelude::*;
 
 use crate::body::Body;
 use crate::build::PathSeg;

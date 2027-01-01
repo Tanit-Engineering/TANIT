@@ -1,11 +1,11 @@
 //! solidcore's developable surfaces ([`Developables`]): each the tanitcore-ops call
 //! (`tanitcore_ops::develop`), its refusal named by the kernel's reason.
 
+use tanit_kernel_api::{DevelopRefused, Developables, FlatEdge};
 use tanitcore_ops::develop as ops;
 use tanitcore_ops::develop::DevelopFailure;
 use tanitcore_record::brep::{Curve, Curve2, Surface};
 use tanitcore_record::{Seg2, Vec2, Vec3};
-use tanit_kernel_api::{DevelopRefused, Developables, FlatEdge};
 
 use super::Solidcore;
 

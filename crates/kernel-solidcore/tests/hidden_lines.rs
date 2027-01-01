@@ -8,10 +8,10 @@ extern crate tanit_kernel_solidcore as tanit_kernel;
 use std::f64::consts::{FRAC_PI_2, FRAC_PI_3, PI};
 use tanit_geom::prelude::*;
 
-use tanitcore_record::brep;
-use tanitcore_record::{Loop2, Plane, Region2, Seg2, Vec2, Vec3};
 use tanit_kernel::hlr::{self, Line, Options, Placement, Source, Visibility, hidden_lines, prepare, view};
 use tanit_kernel::*;
+use tanitcore_record::brep;
+use tanitcore_record::{Loop2, Plane, Region2, Seg2, Vec2, Vec3};
 
 const TOLERANCE: f64 = 1e-3;
 

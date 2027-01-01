@@ -30,8 +30,8 @@ use tanitcore::topology::brep::p2::is_manifold_solid;
 use tanitcore::topology::brep::validation::{check_brep, CheckLevel};
 use tanitcore::{Brep, Kernel};
 
-use tanitcore::math::det;
 use std::f64::consts::PI;
+use tanitcore::math::det;
 
 const R: f64 = 37.0;
 

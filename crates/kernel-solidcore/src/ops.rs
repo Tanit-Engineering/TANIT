@@ -3,9 +3,9 @@
 
 use crate::placement::Rigid;
 use cad_geom::det::DetMath;
+use tanit_geom::prelude::*;
 use tanitcore_record::Vec3;
 use tanitcore_record::brep::part;
-use tanit_geom::prelude::*;
 
 use crate::body::Body;
 use crate::history::{BodyHistory, History};

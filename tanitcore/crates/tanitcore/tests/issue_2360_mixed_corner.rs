@@ -34,6 +34,7 @@
     clippy::indexing_slicing
 )] // test helpers
 
+use std::f64::consts::PI;
 use tanitcore::blend::fillet_executive::api::fillet_edges;
 use tanitcore::boolean::api_brep::boolean_difference;
 use tanitcore::geom::attribute::{AttributeStore, ObjectKey};
@@ -52,7 +53,6 @@ use tanitcore::topology::brep::validation::{check_brep, CheckLevel};
 use tanitcore::topology::topology::NotifyRecords;
 use tanitcore::topology::{Brep, EdgeId};
 use tanitcore::EntityRef;
-use std::f64::consts::PI;
 
 fn key_of(e: EntityRef) -> ObjectRef {
     let (type_code, kind, i) = match e {

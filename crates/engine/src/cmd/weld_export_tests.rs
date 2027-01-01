@@ -79,10 +79,7 @@ fn the_json_list_holds_each_weld_with_its_sides_and_null_for_what_no_record_hold
     let reply = run(&mut s, json!({}));
     assert_eq!((&reply["format"], &reply["welds"], reply.get("rows"), reply.get("path")), (&json!("json"), &json!(2), None, None), "{reply}");
     let list: Value = serde_json::from_str(reply["text"].as_str().unwrap()).unwrap();
-    assert_eq!(
-        (&list["format"], &list["version"], &list["units"]),
-        (&json!("tanit.weld_qa"), &json!(1), &json!({"length": "mm", "ndt": "percent"}))
-    );
+    assert_eq!((&list["format"], &list["version"], &list["units"]), (&json!("tanit.weld_qa"), &json!(1), &json!({"length": "mm", "ndt": "percent"})));
     // In number order, not the order saved.
     let welds = list["welds"].as_array().unwrap();
     assert_eq!(welds.iter().map(|w| &w["number"]).collect::<Vec<_>>(), [&json!(1), &json!(3)]);

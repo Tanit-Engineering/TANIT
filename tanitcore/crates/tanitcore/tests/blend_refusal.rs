@@ -25,6 +25,7 @@
     clippy::indexing_slicing
 )] // test helpers
 
+use std::f64::consts::PI;
 use tanitcore::blend::blend_refusal::{
     chain_continuation, round_too_small, tangent_chain, BlendRefusal, NotBlendable,
     SetbackTooLongWhy, SetbackTooShortWhy,
@@ -45,7 +46,6 @@ use tanitcore::primitive::api_primitives::{create_box, create_cylinder};
 use tanitcore::query::api_queries::edge_closest_point;
 use tanitcore::sweep::api_brep::create_linear_sweep;
 use tanitcore::topology::{edge, Brep, EdgeId, VertexId};
-use std::f64::consts::PI;
 
 /// A point on the plate's R2 corner arc at x > 0.
 const CORNER: [f64; 3] = [3.414_213_56, 32.525_324_7, 2.0];

@@ -6,8 +6,8 @@ use tanitcore::math::det;
 mod fixtures;
 
 use fixtures::parse_sms;
-use tanitcore::nurbs::math::NOW;
 use std::fmt::Write;
+use tanitcore::nurbs::math::NOW;
 
 const PATH: &str = "fixture.sms";
 

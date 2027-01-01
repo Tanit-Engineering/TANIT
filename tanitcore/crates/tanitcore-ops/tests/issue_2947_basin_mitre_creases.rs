@@ -25,6 +25,7 @@ mod common;
 
 use common::{edge_at, kernel_copy, rel, volume};
 use serde_json::Value;
+use std::io::Read as _;
 use tanitcore::math::Point3;
 use tanitcore::nurbs::knots::Side;
 use tanitcore::query::api_queries::{edge_closest_point, surface_closest_point};
@@ -35,7 +36,6 @@ use tanitcore::Kernel;
 use tanitcore_ops::blend::{blend, Blend, Corners};
 use tanitcore_ops::{session, Body};
 use tanitcore_record::brep::Brep as Record;
-use std::io::Read as _;
 
 const CASES: [&str; 3] = [
     "1080-fillet-sloped-basin-1-mm-rim-r4-2-edges",

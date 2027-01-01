@@ -26,6 +26,7 @@ use tanitcore::Vec3;
 #[path = "../../solidcore/tests/support/tanit_fixes.rs"]
 mod tanit_fixes;
 
+use std::f64::consts::{FRAC_PI_2, PI, TAU};
 use tanitcore_ops::boolean::boolean;
 use tanitcore_ops::sweep::controlled::{sweep_controlled, ControlledSweep, Piece, SweptFaces};
 use tanitcore_ops::sweep::Curve;
@@ -33,7 +34,6 @@ use tanitcore_ops::{
     make_box, make_cylinder, make_sphere, session, Body, BooleanOp, CheckLevel, Error,
 };
 use tanitcore_record::brep::{Brep as Record, Curve2, Loop, Surface};
-use std::f64::consts::{FRAC_PI_2, PI, TAU};
 
 const L: f64 = 10.0;
 const STOCK_VOLUME: f64 = 3.0 * 6.0 * 8.0;

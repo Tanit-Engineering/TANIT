@@ -372,11 +372,8 @@ mod tests {
     }
 
     fn bar() -> MenuBar {
-        let recent = vec![
-            entry("ui.file.open_recent", "/a.tanit").with(json!({"path": "/a.tanit"})),
-            Item::sep(),
-            entry("ui.file.clear_recent", "Clear"),
-        ];
+        let recent =
+            vec![entry("ui.file.open_recent", "/a.tanit").with(json!({"path": "/a.tanit"})), Item::sep(), entry("ui.file.clear_recent", "Clear")];
         MenuBar {
             title: "Craft".into(),
             version: "1.0".into(),

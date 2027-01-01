@@ -3884,9 +3884,7 @@ fn signature_report(report: &tanit_io::ProvenanceReport) -> SignatureReport {
         tanit_io::ProvenanceStatus::Valid => ("valid", None),
         tanit_io::ProvenanceStatus::NotCovered => ("not_covered", None),
         tanit_io::ProvenanceStatus::Invalid(why) => ("invalid", Some(why.clone())),
-        tanit_io::ProvenanceStatus::Unsupported(version) => {
-            ("unsupported", Some(format!("a newer TANIT wrote this signature (format {version})")))
-        }
+        tanit_io::ProvenanceStatus::Unsupported(version) => ("unsupported", Some(format!("a newer TANIT wrote this signature (format {version})"))),
     };
     let records = report
         .records

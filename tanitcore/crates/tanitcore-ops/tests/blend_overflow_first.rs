@@ -28,8 +28,7 @@ use tanitcore::topology::topology::NotifyRecords;
 use tanitcore::Vec3;
 use tanitcore_ops::{blend, session, Blend, Body, CheckLevel, Corners};
 
-const PLATE: &[u8] =
-    include_bytes!("../../solidcore/tests/data/issue_2364_tanit_5158_plate.smb");
+const PLATE: &[u8] = include_bytes!("../../solidcore/tests/data/issue_2364_tanit_5158_plate.smb");
 const NOTCHED: &[u8] =
     include_bytes!("../../solidcore/tests/data/issue_2364_tanit_1080_notched_block.smb");
 
@@ -135,8 +134,8 @@ fn the_notched_block_s_second_rounds_meet_the_first() {
 /// four corner arcs, one tangent chain (tangency-labs/tanit#10843: a mask's 1.1 rim with a
 /// 1.3 round round its top).
 fn rounded_plate(h: f64) -> (Body, Vec<usize>) {
-    use tanitcore_ops::sweep::{extrude, Curve, DraftCorner};
     use std::f64::consts::{FRAC_1_SQRT_2, FRAC_PI_2, PI};
+    use tanitcore_ops::sweep::{extrude, Curve, DraftCorner};
     let line = |a: [f64; 2], b: [f64; 2]| Curve::Line {
         start: [a[0], a[1], 0.0],
         end: [b[0], b[1], 0.0],
@@ -443,8 +442,8 @@ fn a_bore_near_the_corner_blocks_the_wall_height_certificate() {
 /// fails the test instead of running on.
 #[test]
 fn the_fuzz_round_near_a_focal_distance_builds_within_its_budget() {
-    use tanitcore_ops::blend::{blend_ordered, BlendOptions};
     use std::io::Read;
+    use tanitcore_ops::blend::{blend_ordered, BlendOptions};
     session::set_thread_fixes(tanit_fixes::tanit_fix_names()).unwrap();
     let gz: &[u8] = include_bytes!("data/atomic_seed2_b27.bodies.json.gz");
     let mut text = String::new();

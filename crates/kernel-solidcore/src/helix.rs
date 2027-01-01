@@ -1,9 +1,9 @@
 //! Helical sweeps (coils, springs) and lofts to a point (pyramids, cones).
 
 use cad_geom::det::DetMath;
-use tanitcore_record::{Loop2, Plane, Region2, Vec2, Vec3};
 use tanit_geom::Mesh;
 use tanit_geom::prelude::*;
+use tanitcore_record::{Loop2, Plane, Region2, Vec2, Vec3};
 
 use crate::body::Body;
 use crate::{KernelError, Result};

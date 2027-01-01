@@ -1,9 +1,9 @@
 //! solidcore's placement maths ([`Affine`]): each the tanitcore-ops call this crate's callers
 //! made before the interface existed, its refusal's words kept whole.
 
+use tanit_kernel_api::{Affine, AffineRefused, AxisRefusal, LoopPlacement, Matrix, SignedArea};
 use tanitcore_ops::{affine as ops, prism};
 use tanitcore_record::{Loop2, Region2, Seg2, Vec2};
-use tanit_kernel_api::{Affine, AffineRefused, AxisRefusal, LoopPlacement, Matrix, SignedArea};
 
 use super::Solidcore;
 

@@ -1610,10 +1610,7 @@ fn unclean_exit(dir: &Path, build: &Build, journal: &Path) {
     // stopped recording (it may have been in a command), is still reported.
     let up = j.phase.as_ref().is_some_and(|(p, _)| p == RUNNING);
     if up && j.complete && native.is_none() && doing.is_none() && j.stuck.is_none() && was != "?" && was != build.version {
-        tanit_geom::note!(
-            "TANIT: {was} (started {when}) ended without a clean exit between commands; not reported, as this is {}",
-            build.version
-        );
+        tanit_geom::note!("TANIT: {was} (started {when}) ended without a clean exit between commands; not reported, as this is {}", build.version);
         return;
     }
     let field = |k: &str| native.as_ref().and_then(|n| n.get(k)).and_then(Value::as_str).map(|v| limited(v, 300));

@@ -9,9 +9,9 @@ extern crate tanit_kernel_solidcore as tanit_kernel;
 use std::f64::consts::PI;
 use tanit_geom::prelude::*;
 
-use tanitcore_record::{Loop2, Plane, Region2, Seg2, Vec2, Vec3};
 use tanit_kernel::history::FaceOrigin;
 use tanit_kernel::*;
+use tanitcore_record::{Loop2, Plane, Region2, Seg2, Vec2, Vec3};
 
 const RADIUS: f64 = 24.0;
 const CENTRE: f64 = -10.0;

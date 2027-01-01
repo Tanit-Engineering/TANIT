@@ -16,6 +16,7 @@ use tanitcore::math::det;
 
 #[path = "support/volume_leak.rs"]
 mod volume_leak;
+use std::f64::consts::PI;
 use tanitcore::blend::blend_corner::{BlendCornerEvent, BlendEnd};
 use tanitcore::blend::fillet_corner::p3::FilletCornerKind;
 use tanitcore::blend::fillet_executive::session::FilletSession;
@@ -34,7 +35,6 @@ use tanitcore::topology::brep::validation::{check_brep, CheckLevel};
 use tanitcore::topology::vertex::corner;
 use tanitcore::topology::{edge, vertex, EdgeId};
 use tanitcore::{Brep, Kernel};
-use std::f64::consts::PI;
 
 /// Every fix.
 fn all_fixes() -> Kernel {

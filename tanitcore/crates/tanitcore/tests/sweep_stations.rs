@@ -26,6 +26,7 @@
     clippy::indexing_slicing
 )] // test helpers
 
+use std::f64::consts::{FRAC_PI_2, FRAC_PI_4, PI, TAU};
 use tanitcore::curve::curve::Curve;
 use tanitcore::math::det;
 use tanitcore::math::{Point3, Vec3};
@@ -36,7 +37,6 @@ use tanitcore::sweep::stations::{
     stations, Laws, Orientation, Path, Piece, RailFit, Station, Stop,
 };
 use tanitcore::Kernel;
-use std::f64::consts::{FRAC_PI_2, FRAC_PI_4, PI, TAU};
 
 fn apply(s: &Station, v: Vec3) -> Vec3 {
     s.m[0] * v.x + s.m[1] * v.y + s.m[2] * v.z

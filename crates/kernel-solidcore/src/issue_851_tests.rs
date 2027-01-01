@@ -2,9 +2,9 @@
 use crate::services::tess::EvaluateMesh as _;
 use crate::*;
 use cad_geom::det::DetMath;
-use tanitcore_record::Vec3;
 use std::f64::consts::PI;
 use tanit_geom::MeshGeom;
+use tanitcore_record::Vec3;
 
 const R_WALL: f64 = 21.0;
 const HEIGHT: f64 = 10.0;

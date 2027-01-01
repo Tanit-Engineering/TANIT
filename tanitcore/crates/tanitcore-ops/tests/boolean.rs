@@ -13318,8 +13318,8 @@ fn a_groove_whose_tube_seam_lies_along_a_flat_ring_is_cut() {
 #[test]
 #[allow(clippy::disallowed_methods)] // closed-form numerical oracle in test
 fn cylinder_cut_by_internally_tangent_torus_satisfies_volume_identities() {
-    use tanitcore_ops::{make_cylinder, make_torus};
     use std::f64::consts::FRAC_PI_2;
+    use tanitcore_ops::{make_cylinder, make_torus};
 
     // Exact analytic volumes:
     //   V(A) = pi * 5^2 * 20
@@ -13409,8 +13409,8 @@ fn cylinder_cut_by_internally_tangent_torus_satisfies_volume_identities() {
 #[test]
 #[allow(clippy::disallowed_methods)] // closed-form numerical oracle in test
 fn cylinder_cut_by_top_tangent_torus_satisfies_volume_identities() {
-    use tanitcore_ops::make_torus;
     use std::f64::consts::FRAC_PI_2;
+    use tanitcore_ops::make_torus;
 
     // Exact analytic volumes:
     //   V(A) = pi * 2.5^2 * 27.5
@@ -13557,8 +13557,8 @@ fn cylinder_cut_by_top_tangent_torus_satisfies_volume_identities() {
 #[test]
 #[allow(clippy::disallowed_methods)] // independent exact volume oracle, not ops computing geometry
 fn cylinder_and_quarter_turn_revolve_with_tangent_rim_arch_agree_in_both_orders() {
-    use tanitcore_ops::{make_cylinder, session};
     use std::f64::consts::FRAC_PI_2;
+    use tanitcore_ops::{make_cylinder, session};
 
     let under_circle = |r: f64, a: f64, h: f64| -> f64 {
         if a >= r {
@@ -14423,8 +14423,7 @@ fn issue_32157_thin_spherical_shell_passes_inner_shell_check() {
         if all_on {
             all_fixes();
         } else {
-            session::set_thread_fixes(tanit_fixes::tanit_fix_names().iter().copied())
-                .unwrap();
+            session::set_thread_fixes(tanit_fixes::tanit_fix_names().iter().copied()).unwrap();
         }
         for &(label, side, r, dr, shift) in cases {
             let center = [
@@ -14567,8 +14566,7 @@ fn issue_31831_viviani_cylinder_breakout_near_sphere_pole() {
         if all_on {
             all_fixes();
         } else {
-            session::set_thread_fixes(tanit_fixes::tanit_fix_names().iter().copied())
-                .unwrap();
+            session::set_thread_fixes(tanit_fixes::tanit_fix_names().iter().copied()).unwrap();
         }
         for &(label, r_sph, g, turned, shift) in cases {
             let r_cyl = r_sph * 0.5;
@@ -14802,8 +14800,7 @@ fn issue_32155_linked_tori_touching_along_two_circles_intersect_empty() {
         if all_on {
             all_fixes();
         } else {
-            session::set_thread_fixes(tanit_fixes::tanit_fix_names().iter().copied())
-                .unwrap();
+            session::set_thread_fixes(tanit_fixes::tanit_fix_names().iter().copied()).unwrap();
         }
         for &(label, s, turned, shift) in cases {
             let a = make_torus([0.0; 3], 30.0 * s, 15.0 * s).unwrap();

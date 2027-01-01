@@ -761,8 +761,7 @@ mod tests {
         let exe = std::env::current_exe().unwrap();
         let mut starts = 0;
         let crashes = dir.join("crashes");
-        let env =
-            [(TEST_ENV, OsString::from(mode)), (TEST_DIR, dir.clone().into_os_string()), ("TANIT_CRASH_DIR", crashes.clone().into_os_string())];
+        let env = [(TEST_ENV, OsString::from(mode)), (TEST_DIR, dir.clone().into_os_string()), ("TANIT_CRASH_DIR", crashes.clone().into_os_string())];
         let code = run(&exe, &args(), &env, Some(&crashes), stop, |_| starts += 1);
         let log = std::fs::read_to_string(dir.join("out.txt")).unwrap_or_default().lines().map(str::to_string).collect();
         (code, log, starts)

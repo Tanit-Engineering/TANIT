@@ -45,9 +45,9 @@
 //! ([`tanitcore_ops::sweep::railed::section_frames_ordered`]): this module only turns picks into
 //! the body's edges and the frames into solidcore's, and checks the continuity a bridge builds.
 
+use tanit_geom::prelude::*;
 use tanitcore_ops::sweep::railed;
 use tanitcore_record::Vec3;
-use tanit_geom::prelude::*;
 
 use crate::body::Body;
 use crate::bridge::{Continuity, Frame};

@@ -3550,8 +3550,8 @@ mod tests {
     /// of [`a_two_sided_chamfer_that_is_not_carried_on_keeps_smlibs_error`] (its status 1001).
     #[allow(deprecated)] // tanitcore-ops' bare status is one of the wrapper errors
     fn wrapper_errors() -> Vec<tanit_smlib::Error> {
-        use tanitcore_ops::Error as Ops;
         use tanit_smlib::Error as E;
+        use tanitcore_ops::Error as Ops;
         let body = boss_on_rounded_plate();
         let (sb, _) = crate::native::smlib_body_ordered(&body).unwrap();
         let tol = body.size() * 0.05 + 1e-3;

@@ -1,4 +1,5 @@
 //! API copies retain real caller bindings through later public transforms.
+use std::sync::{Arc, Mutex};
 use tanitcore::geom::attribute::ObjectKey;
 use tanitcore::geom::context::NotifyCallback;
 use tanitcore::geom::object::{NotifyOperation, ObjectRef};
@@ -8,7 +9,6 @@ use tanitcore::query::contact::penetration;
 use tanitcore::topology::brep::{p1, p2, p3};
 use tanitcore::topology::proto_topology::p1::api_transform::{api_translate, TransformObject};
 use tanitcore::{Brep, EntityRef, Kernel};
-use std::sync::{Arc, Mutex};
 
 fn key(entity: EntityRef, domain: u64) -> ObjectRef {
     let reference = p3::topology_ref(0, entity);

@@ -2,8 +2,8 @@
 //! cylinders encloses the target and only touches the sphere.
 use crate::history::BodyHistory;
 use crate::{Body, BoolOp};
-use tanitcore_record::{Loop2, Plane, Region2, Seg2, Vec2, Vec3};
 use std::f64::consts::{FRAC_PI_2, PI};
+use tanitcore_record::{Loop2, Plane, Region2, Seg2, Vec2, Vec3};
 
 fn dome() -> Body {
     let profile = Region2 {

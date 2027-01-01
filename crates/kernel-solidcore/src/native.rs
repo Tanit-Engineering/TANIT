@@ -497,9 +497,9 @@ mod smlib_import_tests;
 mod tests {
     use super::*;
     use serde_json::Value;
-    use tanitcore_record::Vec3;
     use std::sync::Arc;
     use tanit_geom::prelude::*;
+    use tanitcore_record::Vec3;
 
     #[test]
     fn face_edge_numbering_verifies_vertex_permutations_without_geometric_matching() {

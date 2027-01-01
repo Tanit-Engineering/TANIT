@@ -1,0 +1,1 @@
+// annular_samples stub

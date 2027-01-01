@@ -1,6 +1,8 @@
 //! solidcore's curves and fitting ([`Curves`]): each the tanitcore-ops call this crate's callers
 //! made before the interface existed, its refusal's words kept whole.
 
+use tanit_kernel_api::curves::{BezierChain, EllipseArc, RationalCurveRef, RimError, RimPiece};
+use tanit_kernel_api::{CurveAt, CurveOrder, CurveRefused, CurveSample, Curves};
 use tanitcore_ops::eval_curve::ExactCurve;
 use tanitcore_ops::{curve, curve_fit, curve_knots, fit_projection, pcurve, point_identity, rational_rim, spline, sweep};
 use tanitcore_record::brep::{Curve, Curve2};
@@ -9,8 +11,6 @@ use tanitcore_record::curve_query::{
 };
 use tanitcore_record::projection::PlanarSpline;
 use tanitcore_record::{Plane, Seg2, Vec2};
-use tanit_kernel_api::curves::{BezierChain, EllipseArc, RationalCurveRef, RimError, RimPiece};
-use tanit_kernel_api::{CurveAt, CurveOrder, CurveRefused, CurveSample, Curves};
 
 use super::Solidcore;
 

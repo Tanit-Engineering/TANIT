@@ -335,9 +335,9 @@ fn issue_398_by_step() {
 /// 3 + 2√2) and the shell's volume the closed form, both integrated to 1e-12.
 #[test]
 fn issue_398_open_top_shell_floor_meets_the_corner_cones_in_exact_circles() {
+    use std::f64::consts::{PI, SQRT_2};
     use tanitcore::mass::integrator::properties::{brep_volume, face_area, PropertyAttributes};
     use tanitcore::topology::topology_traverser::face_edges;
-    use std::f64::consts::{PI, SQRT_2};
     let mut k = Kernel::default();
     k.fixes.fillet_chamfer_cone_on_arc = true;
     let b = part(&mut k);

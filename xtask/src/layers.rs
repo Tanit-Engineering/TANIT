@@ -1296,9 +1296,8 @@ mod tests {
                     for workspace in [true, false] {
                         let v = check(&[c(plugin, &[(dep, kind, workspace)])]);
                         assert!(
-                            v.iter().any(
-                                |v| matches!(v, Violation::PluginDependsOnTANIT { krate, dep: found, .. } if krate == plugin && found == dep)
-                            ),
+                            v.iter()
+                                .any(|v| matches!(v, Violation::PluginDependsOnTANIT { krate, dep: found, .. } if krate == plugin && found == dep)),
                             "{plugin}: {dep} [{kind:?}], workspace={workspace}"
                         );
                     }
@@ -1370,11 +1369,7 @@ mod tests {
     const PUB: &str = "# public\ntanitcore-ops\ntanitcore-tess\ntanitcore-record\n";
 
     fn seam_crate(dep: &str, kind: DepKind, from_solidcore: bool) -> Crate {
-        Crate {
-            name: "tanit-doc".into(),
-            path: "crates/doc".into(),
-            deps: vec![Dep { name: dep.into(), kind, workspace: false, from_solidcore }],
-        }
+        Crate { name: "tanit-doc".into(), path: "crates/doc".into(), deps: vec![Dep { name: dep.into(), kind, workspace: false, from_solidcore }] }
     }
 
     #[test]

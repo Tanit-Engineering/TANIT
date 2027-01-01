@@ -1,8 +1,8 @@
 //! solidcore's blend sections ([`Sections`]): the tanitcore-ops calls this crate's callers made
 //! before the interface existed, their refusals' words kept whole.
 
-use tanitcore_ops::sweep::railed;
 use tanit_kernel_api::sections::{BlendFrame, FramesRefused, Sections, TurnRefusal};
+use tanitcore_ops::sweep::railed;
 
 use super::Solidcore;
 

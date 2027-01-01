@@ -8,10 +8,10 @@ use cad_geom::det::DetMath;
 
 extern crate tanit_kernel_solidcore as tanit_kernel;
 
-use tanitcore_record::{Loop2, Plane, Region2, Seg2, Vec2, Vec3};
 use std::f64::consts::{FRAC_1_SQRT_2, FRAC_PI_2, PI, TAU};
 use tanit_geom::MeshGeom;
 use tanit_kernel::{BoolOp, boolean, box_solid, measure, revolve};
+use tanitcore_record::{Loop2, Plane, Region2, Seg2, Vec2, Vec3};
 
 const R: f64 = 3.0;
 

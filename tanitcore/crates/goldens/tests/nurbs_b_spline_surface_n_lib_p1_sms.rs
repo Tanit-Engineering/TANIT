@@ -6,8 +6,8 @@ use tanitcore::math::det;
 #[path = "../src/units/fixtures/nurbs_b_spline_surface_n_lib_p1_sms.rs"]
 mod sms;
 
-use tanitcore::nurbs::math::NOW;
 use std::fmt::Write;
+use tanitcore::nurbs::math::NOW;
 
 const PATH: &str = "test/surface.sms";
 

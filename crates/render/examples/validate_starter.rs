@@ -423,9 +423,7 @@ fn validate(root: &Path) -> Result<Report> {
     let mut report = Report { schema: "tanit-native-starter-check/1", ..Default::default() };
     let surfaces: Surfaces = serde_json::from_slice(&read_bounded(root, &format!("{PACK}/materials/manifest.json"), 4 * 1024 * 1024)?)?;
     require(
-        surfaces.schema == "tanit-authored-surface-manifest/1"
-            && surfaces.generator_version == "1.0.0"
-            && surfaces.license == "MIT OR Apache-2.0",
+        surfaces.schema == "tanit-authored-surface-manifest/1" && surfaces.generator_version == "1.0.0" && surfaces.license == "MIT OR Apache-2.0",
         "unknown surface manifest",
     )?;
     require(

@@ -463,9 +463,7 @@ mod tests {
         assert_eq!(problems(&docs, &files), Vec::<String>::new());
         // A dev skill cited at its old place, a README that misses one, and one name in both folders.
         let docs = [
-            router(
-                "| a | `skills/tanit-a/SKILL.md` |\n| d | `.agents/skills/tanit-d/SKILL.md` |\n| a2 | `.agents/skills/tanit-a/SKILL.md` |",
-            ),
+            router("| a | `skills/tanit-a/SKILL.md` |\n| d | `.agents/skills/tanit-d/SKILL.md` |\n| a2 | `.agents/skills/tanit-a/SKILL.md` |"),
             doc("skills/tanit-a/SKILL.md", "---\nname: tanit-a\ndescription: Use when a.\n---\nSee skills/tanit-d.\n"),
             doc(".agents/skills/tanit-d/SKILL.md", &dev),
             doc(".agents/skills/tanit-a/SKILL.md", SKILL),
@@ -507,10 +505,8 @@ mod tests {
 
     #[test]
     fn a_skills_own_relative_path_resolves_from_its_folder() {
-        let docs = [
-            router("| a | `skills/tanit-a/SKILL.md` |"),
-            doc("skills/tanit-a/SKILL.md", &format!("{SKILL}`docs/scripts/x.py` `docs/other/y.py`")),
-        ];
+        let docs =
+            [router("| a | `skills/tanit-a/SKILL.md` |"), doc("skills/tanit-a/SKILL.md", &format!("{SKILL}`docs/scripts/x.py` `docs/other/y.py`"))];
         let p = problems(&docs, &["skills/tanit-a/SKILL.md", "skills/tanit-a/docs/scripts/x.py"]);
         assert_eq!(p, ["skills/tanit-a/SKILL.md: `docs/other/y.py` does not exist"]);
     }
@@ -533,8 +529,7 @@ mod tests {
 
     #[test]
     fn a_skill_that_does_not_exist_is_reported() {
-        let docs =
-            [router("| a | `skills/tanit-a/SKILL.md` |\n| b | `skills/tanit-b/SKILL.md` |"), doc("skills/tanit-a/SKILL.md", SKILL)];
+        let docs = [router("| a | `skills/tanit-a/SKILL.md` |\n| b | `skills/tanit-b/SKILL.md` |"), doc("skills/tanit-a/SKILL.md", SKILL)];
         let p = problems(&docs, &["skills/tanit-a/SKILL.md"]);
         assert!(p.contains(&"AGENTS.md: `skills/tanit-b` does not exist".to_string()), "{p:?}");
         assert!(p.contains(&"AGENTS.md: the router table lists skills/tanit-b/SKILL.md, which has no SKILL.md".to_string()), "{p:?}");
@@ -566,8 +561,7 @@ mod tests {
 
     #[test]
     fn front_matter_must_match_the_folder() {
-        let docs =
-            [router("| a | `skills/tanit-a/SKILL.md` |"), doc("skills/tanit-a/SKILL.md", "---\nname: other\ndescription: \"\"\n---\n")];
+        let docs = [router("| a | `skills/tanit-a/SKILL.md` |"), doc("skills/tanit-a/SKILL.md", "---\nname: other\ndescription: \"\"\n---\n")];
         let p = problems(&docs, &["skills/tanit-a/SKILL.md"]);
         assert_eq!(
             p,
@@ -624,10 +618,7 @@ mod tests {
     fn mentions_are_found() {
         assert_eq!(command_mentions("run cargo xtask ci, cargo xtask lists --fix; `cargo xtask`"), ["ci", "lists"]);
         assert_eq!(skill_mentions("skills/a-b/SKILL.md, ~/.claude/skills/x, skills/<name>, skills/README.md."), ["skills/a-b", "skills/README.md"]);
-        assert_eq!(
-            skill_mentions("`.agents/skills/tanit-x/SKILL.md`, x.agents/skills/y, skills/z"),
-            [".agents/skills/tanit-x", "skills/z"]
-        );
+        assert_eq!(skill_mentions("`.agents/skills/tanit-x/SKILL.md`, x.agents/skills/y, skills/z"), [".agents/skills/tanit-x", "skills/z"]);
     }
 
     /// The real AGENTS.md and skills pass, so a broken citation fails `cargo test -p xtask`.

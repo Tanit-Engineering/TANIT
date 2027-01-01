@@ -56,10 +56,7 @@ fn one_format_newer_with_nothing_unknown_opens_with_the_same_bodies() {
     assert_eq!(bodies.len(), 1);
     assert_eq!(opened.features, original.features);
     let notice = opened.newer_file.as_ref().unwrap().notice();
-    assert_eq!(
-        notice,
-        format!("Saved by a newer TANIT (format {}, this version reads up to {FORMAT}). If something's missing, update.", FORMAT + 1)
-    );
+    assert_eq!(notice, format!("Saved by a newer TANIT (format {}, this version reads up to {FORMAT}). If something's missing, update.", FORMAT + 1));
     assert!(opened.newer_file.as_ref().unwrap().not_understood.is_empty());
     // Saved, it still says what it is; read again, the same.
     let again = saved(&opened);

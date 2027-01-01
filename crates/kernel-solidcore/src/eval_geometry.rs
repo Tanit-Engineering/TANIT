@@ -3,14 +3,14 @@ use crate::{Body, KernelError, Result};
 
 mod trim_orientation;
 use crate::services::brep::eval::CurveEval;
-use tanitcore_ops::eval_curve::ExactCurve;
-use tanitcore_record::Vec3;
-use tanitcore_record::brep::{self as b, Curve, Loop};
 use tanit_geom::{
     prelude::*,
     tess::{EvalCurve, EvalSurface},
 };
 use tanit_kernel_api::body_values::BoundaryEdge;
+use tanitcore_ops::eval_curve::ExactCurve;
+use tanitcore_record::Vec3;
+use tanitcore_record::brep::{self as b, Curve, Loop};
 
 /// An exact edge and its oriented original parameter interval.
 #[derive(Clone, Debug)]

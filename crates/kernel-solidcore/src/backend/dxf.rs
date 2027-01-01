@@ -2,9 +2,9 @@
 //! before the interface existed, its values converted field for field and its refusals' words
 //! kept whole.
 
+use tanit_kernel_api::dxf::{Bounds, Dxf, EllipseSupport, PathRefusal, PathShape, PathStyle, ScalarEncoding, Vertex};
 use tanitcore_ops::dxf::{export, import};
 use tanitcore_record::{Seg2, Vec2};
-use tanit_kernel_api::dxf::{Bounds, Dxf, EllipseSupport, PathRefusal, PathShape, PathStyle, ScalarEncoding, Vertex};
 
 use super::Solidcore;
 

@@ -1,5 +1,5 @@
-use tanitcore_record::Vec3;
 use tanit_geom::prelude::*;
+use tanitcore_record::Vec3;
 
 use crate::*;
 

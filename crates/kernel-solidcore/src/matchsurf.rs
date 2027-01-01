@@ -17,11 +17,11 @@
 //! beyond that order, and no surface can be told to carry a condition the target has not got.
 
 use cad_geom::det::DetMath;
+use tanit_geom::prelude::*;
 use tanitcore_ops::eval_curve::ExactCurve;
 use tanitcore_ops::eval_surface::ExactSurface;
 use tanitcore_record::Vec3;
 use tanitcore_record::brep::{self as b};
-use tanit_geom::prelude::*;
 
 use crate::body::Body;
 use crate::bridge::{self, Continuity, Frame};

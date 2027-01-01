@@ -4,9 +4,9 @@
 
 pub use cad_mesh::{Mesh, MeshBufferLimits};
 
+use std::collections::HashMap;
 use tanitcore_record::Vec3;
 use tanitcore_record::brep::{Brep, Surface};
-use std::collections::HashMap;
 
 /// Whether the straight chord between `pa` and `pb` on `face_idx` lies on the exact B-rep surface
 /// with zero chord sag: any chord on a plane, an axial ruling on a cylinder, or a generator

@@ -1,11 +1,11 @@
 //! solidcore's planar projection ([`Projections`]): each the tanitcore-ops call this crate's
 //! callers made before the interface existed, its refusal's words kept whole.
 
+use tanit_kernel_api::{ProjectionRefused, Projections};
 use tanitcore_ops::{conic_projection as conic, outline, spline_projection as spline};
 use tanitcore_record::brep::{Brep, Curve};
 use tanitcore_record::projection::{OutlinePiece, PlanarPiece, PlanarSpline, PlaneRelation, Projection};
 use tanitcore_record::{Plane, Seg2, Vec2, Vec3};
-use tanit_kernel_api::{ProjectionRefused, Projections};
 
 use super::Solidcore;
 

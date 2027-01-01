@@ -1,7 +1,7 @@
 use crate::services::tess::EvaluateMesh as _;
 use cad_geom::det::DetMath;
-use tanitcore_record::{Loop2, Plane, Region2, Seg2, Vec2, Vec3};
 use tanit_geom::prelude::*;
+use tanitcore_record::{Loop2, Plane, Region2, Seg2, Vec2, Vec3};
 
 use crate::Body;
 

@@ -7,8 +7,8 @@ use tanitcore::math::det;
 mod sms;
 
 use sms::{knot_count, parse_sms, ParsedSrf};
-use tanitcore::nurbs::math::NOW;
 use std::fmt::Write;
+use tanitcore::nurbs::math::NOW;
 
 const PATH: &str = "offset-reader.sms";
 

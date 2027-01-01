@@ -23,8 +23,8 @@
 //! Points of a curve are placed on each patch by inversion (`invert::Side`),
 //! and each patch's domain clips it by parameters, never by distance.
 
-use tanitcore::geom::expansion::{dot2, two_sum};
 use std::f64::consts::TAU;
+use tanitcore::geom::expansion::{dot2, two_sum};
 
 use crate::patches::algebraic::{Algebraic, Fitter};
 use crate::patches::field::Field;

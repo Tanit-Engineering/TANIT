@@ -668,10 +668,10 @@ fn top_front(b: &Body) -> usize {
 /// blend, the body as it was.
 #[test]
 fn a_finish_judge_runs_as_the_blend_runs_and_never_refuses_a_valid_result() {
+    use std::sync::Mutex;
     use tanitcore_ops::body::FinishJudge;
     use tanitcore_ops::cancel::{self, CancelToken};
     use tanitcore_ops::fuel::{self, Fuel};
-    use std::sync::Mutex;
 
     /// Per judge call: the faces of the copy it got (counted by a call of its own), whether a
     /// token was over it, and its fuel.
@@ -18880,12 +18880,12 @@ fn tube_arc(center: [f64; 2], radius: f64, start: f64, end: f64) -> Curve {
 /// right-hand side into the bore up to that first round.
 #[test]
 fn small_tab_side_round_ends_on_its_earlier_round() {
+    use std::f64::consts::TAU;
     use tanitcore::blend::fillet_section::station::as_b_spline;
     use tanitcore::surface::implicit::{lies_on, Implicit};
     use tanitcore::topology::face::p2 as face;
     use tanitcore_ops::boolean::boolean;
     use tanitcore_ops::BooleanOp;
-    use std::f64::consts::TAU;
 
     all_fixes();
     let bore: f64 = 29.0;
@@ -24979,9 +24979,9 @@ fn mixed_valence3_saddle_torus_exact_volume() {
 /// and the whole body passes the level-2 check.
 #[test]
 fn a_rim_round_ending_on_a_notch_of_a_large_ring_keeps_its_trims_on_its_edges() {
+    use std::f64::consts::{FRAC_PI_2, TAU};
     use tanitcore::geom::tol::ScaledZero;
     use tanitcore_ops::{boolean::boolean, make_torus, BooleanOp};
-    use std::f64::consts::{FRAC_PI_2, TAU};
     all_fixes();
     let major = 500.0;
     let torus = make_torus([0.0; 3], major, 0.5).unwrap();
@@ -26021,8 +26021,8 @@ fn tab_overhanging_rounded_edge_takes_bottom_front_round() {
 /// chamfers on its rim (both solid and shelled) with the same exact volume as at the origin.
 #[test]
 fn cylinder_far_from_origin_in_x_and_y_takes_unequal_distance_chamfer() {
-    use tanitcore_ops::offset::shell;
     use std::f64::consts::PI;
+    use tanitcore_ops::offset::shell;
 
     all_fixes();
 
@@ -26918,8 +26918,8 @@ fn rounds_either_side_of_a_pocket_across_their_edge_run_on_across_it() {
 /// the filled part the round is built on first.
 #[test]
 fn a_round_run_on_across_a_pocket_is_judged_once_on_the_body_kept() {
-    use tanitcore_ops::body::FinishJudge;
     use std::sync::Mutex;
+    use tanitcore_ops::body::FinishJudge;
 
     /// The faces of each copy the judge got.
     static SEEN: Mutex<Vec<usize>> = Mutex::new(Vec::new());
@@ -27907,8 +27907,7 @@ fn issue_31043_shallow_valley_crease_round_across_sliver_and_split_band() {
 
     for all_on in [true, false] {
         if all_on {
-            tanitcore_ops::session::set_thread_fixes(tanit_fixes::tanit_fix_names())
-                .unwrap();
+            tanitcore_ops::session::set_thread_fixes(tanit_fixes::tanit_fix_names()).unwrap();
         } else {
             tanitcore_ops::session::set_thread_fixes(std::iter::empty::<&str>()).unwrap();
         }
@@ -28629,11 +28628,11 @@ fn issue_31631_round_foot_of_one_overlapping_boss() {
 /// holds the loft's seam.
 #[test]
 fn issue_31040_round_half_lofted_tube_holding_loft_seam() {
+    use std::f64::consts::{FRAC_PI_2, TAU};
     use tanitcore_ops::blend::{blend_ordered, BlendOptions};
     use tanitcore_ops::boolean::{boolean, BooleanOp};
     use tanitcore_ops::sweep::{loft, Curve};
     use tanitcore_ops::tangent::edges_smooth_ordered;
-    use std::f64::consts::{FRAC_PI_2, TAU};
 
     let build_half_tube = |seam: f64| {
         let tube = |less: f64| {

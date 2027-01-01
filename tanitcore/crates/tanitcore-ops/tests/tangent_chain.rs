@@ -20,6 +20,7 @@
     clippy::indexing_slicing
 )] // test helpers
 
+use std::f64::consts::{FRAC_PI_2, PI};
 use tanitcore_ops::blend::tangent_chain;
 use tanitcore_ops::boolean::{boolean, BooleanOp};
 use tanitcore_ops::pick::{edge_end, EdgeEnd};
@@ -29,7 +30,6 @@ use tanitcore_ops::tangent::{
 };
 use tanitcore_ops::{make_box, Body};
 use tanitcore_record::brep::{Brep as Record, Surface};
-use std::f64::consts::{FRAC_PI_2, PI};
 
 const H: f64 = 4.0;
 /// TANIT's smooth-edge angle, the caller's: half a degree.

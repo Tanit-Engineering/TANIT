@@ -827,8 +827,7 @@ mod tests {
         assert_eq!(open_url_argument(args(&["--open-url", crafted])), Some(Some(crafted.to_string())));
         // Split into more arguments (the Windows command line ends `"%1"` at the quote): only the
         // first is the link, and the rest is never read as options or files.
-        let split =
-            args(&["--open-url", "tanit://workshop/plugin/maker/gears", "--control", "1234", "--theme-file", "/tmp/x.json", "/etc/passwd"]);
+        let split = args(&["--open-url", "tanit://workshop/plugin/maker/gears", "--control", "1234", "--theme-file", "/tmp/x.json", "/etc/passwd"]);
         assert_eq!(open_url_argument(split), Some(Some("tanit://workshop/plugin/maker/gears".to_string())));
         // Options before it are ignored too, and a second `--open-url` is only text.
         let before = args(&["--control", "1234", "--open-url", "tanit://workshop/model/a/b", "--open-url", "tanit://workshop/model/c/d"]);
@@ -1425,10 +1424,7 @@ mod tests {
         let d = scratch("concurrent");
         let path = d.join("app.ron");
         let save = |size: usize| {
-            std::collections::HashMap::from([
-                ("tanit.prefs".to_string(), format!("{{\"grid\":{size}}}")),
-                ("window".to_string(), "x".repeat(size)),
-            ])
+            std::collections::HashMap::from([("tanit.prefs".to_string(), format!("{{\"grid\":{size}}}")), ("window".to_string(), "x".repeat(size))])
         };
         let (long, short) = (save(200_000), save(10));
         let whole = |text: &str| ron::from_str::<std::collections::HashMap<String, String>>(text).is_ok_and(|kv| kv == long || kv == short);

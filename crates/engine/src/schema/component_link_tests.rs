@@ -276,10 +276,7 @@ fn the_check_names_what_is_wrong_with_a_key() {
     assert_eq!(issues("component.replace_with_link", json!({"component": 1})), Vec::<String>::new());
     assert_eq!(issues("component.replace_with_link", json!({"component": 1, "path": 3})), ["`with` or `path` is required"]);
     assert_eq!(issues("component.relink", json!({"component": 1, "path": "b.tanit", "paths": 1})).len(), 1);
-    assert_eq!(
-        issues("component.relink", json!({"component": 1, "path": "b.tanit", "occurrence": -1})),
-        ["`occurrence` must be a placement id"]
-    );
+    assert_eq!(issues("component.relink", json!({"component": 1, "path": "b.tanit", "occurrence": -1})), ["`occurrence` must be a placement id"]);
 }
 
 fn folder(name: &str) -> PathBuf {

@@ -1,12 +1,12 @@
 //! solidcore's datum constructions ([`Datums`]): the record's values in and out of tanitcore-ops'
 //! datum constructions, the refusals typed. Each expected value is a closed form.
 #![allow(clippy::unwrap_used, clippy::panic)]
-use tanitcore_ops::datum::DatumRefusal;
-use tanitcore_record::brep::Curve;
-use tanitcore_record::{Plane, Vec3};
 use tanit_geom::UnitVec3;
 use tanit_geom::prelude::*;
 use tanit_kernel_api::datum::{DatumRefused, Datums};
+use tanitcore_ops::datum::DatumRefusal;
+use tanitcore_record::brep::Curve;
+use tanitcore_record::{Plane, Vec3};
 
 use crate::backend::Solidcore;
 use crate::point_path::{SpaceBezier, record_curves};

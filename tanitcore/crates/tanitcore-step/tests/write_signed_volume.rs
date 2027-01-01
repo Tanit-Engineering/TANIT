@@ -1224,6 +1224,7 @@ fn a_sphere_a_cone_and_a_torus_are_written_right_side_out() {
 /// solid needs no face turned over, is valid, and has the same volume.
 #[test]
 fn an_inside_out_torus_is_written_right_side_out_and_reads_back() {
+    use std::f64::consts::PI;
     use tanitcore::curve::curve::CurveKind;
     use tanitcore::geom::axis2_placement::Axis2Placement;
     use tanitcore::mass::integrator::properties::brep_volume_default;
@@ -1232,7 +1233,6 @@ fn an_inside_out_torus_is_written_right_side_out_and_reads_back() {
     use tanitcore::topology::brep::sheet::sheet_on;
     use tanitcore::topology::brep::validation::{CheckLevel, check_brep};
     use tanitcore_convert::brep::to_kernel_body;
-    use std::f64::consts::PI;
     let mut kernel = Kernel::default();
     let frame = Axis2Placement::new(Point3::new(3.0, 4.0, 5.0), Vec3::new(1.0, 0.0, 0.0), Vec3::new(0.0, 1.0, 0.0));
     let torus = Torus::create_canonical(&kernel, &frame, 5.0, 1.5, TorusOptions { inside_out: true, ..TorusOptions::default() }, None).unwrap();
@@ -1652,9 +1652,9 @@ fn same_sense_follows_swapped_and_inside_out_parameterisations() {
 /// orientation and signed volume (Steinmetz-corrected) intact.
 #[test]
 fn equal_diameter_perpendicular_intersecting_holes_are_written_valid_and_right_side_out() {
+    use std::f64::consts::PI;
     use tanitcore::geom::axis2_placement::Axis2Placement;
     use tanitcore::topology::brep::p5::transform;
-    use std::f64::consts::PI;
 
     let mut kernel = Kernel::default();
     let r = 5.0_f64;
@@ -1705,13 +1705,13 @@ fn equal_diameter_perpendicular_intersecting_holes_are_written_valid_and_right_s
 /// re-importing through `tanitcore_step` preserves exact face count, manifoldness, and volume.
 #[test]
 fn tight_corner_concave_and_convex_step_export_and_reimport_match_faces_and_volume() {
+    use std::f64::consts::PI;
     use tanitcore::blend::fillet_executive::api::fillet_edges;
     use tanitcore::mass::integrator::properties::brep_mass_properties_default;
     use tanitcore::query::api_queries::{edge_closest_point, get_faces};
     use tanitcore::topology::EdgeId;
     use tanitcore::topology::brep::p2::is_manifold_solid;
     use tanitcore::topology::brep::validation::{CheckLevel, check_brep};
-    use std::f64::consts::PI;
 
     let pick = |k: &Kernel, b: &Brep, p: [f64; 3]| -> EdgeId {
         let q = Point3::new(p[0], p[1], p[2]);

@@ -8,8 +8,8 @@
 
 use std::f64::consts::FRAC_PI_2;
 
-use tanitcore_record::{Loop2, Plane, Region2, Vec2, Vec3};
 use tanit_geom::prelude::*;
+use tanitcore_record::{Loop2, Plane, Region2, Vec2, Vec3};
 
 use crate::{PathSeg, sweep};
 

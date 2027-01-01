@@ -1,10 +1,10 @@
 //! Typed counterparts of the genuine detached `SmRegion` objects in attribute fixtures.
 
+use std::collections::BTreeMap;
 use tanitcore::geom::attribute::ObjectKey;
 use tanitcore::topology::shell::{RegionLookup, RegionRef};
 use tanitcore::topology::{Brep, BrepId, Region, RegionId};
 use tanitcore::{Result, SolidError};
-use std::collections::BTreeMap;
 
 /// Live region records and only an object-key-to-arena-key identity mapping.
 /// The native fixture constructs `SmRegion()` without an owner; no region flags

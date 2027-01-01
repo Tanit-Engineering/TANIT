@@ -5,8 +5,8 @@
 //! `merged_vertex_rows`, which replays the bodies' vertex tolerances); with none, [`observe`]
 //! does nothing.
 
-use tanitcore::topology::Brep;
 use std::cell::RefCell;
+use tanitcore::topology::Brep;
 
 /// A hook run on each observed body.
 pub(crate) type Hook = Box<dyn FnMut(&mut Brep)>;

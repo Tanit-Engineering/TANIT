@@ -769,14 +769,7 @@ fn skill_reference_falls_back_to_skill_md_when_reference_md_is_absent() {
 #[test]
 fn skill_reference_refuses_unknown_names_and_paths_with_available_choices() {
     let mut s = server();
-    let skills = [
-        "tanit-checking",
-        "tanit-editing",
-        "tanit-mechanisms",
-        "tanit-modeling",
-        "tanit-reporting",
-        "tanit-sheetmetal",
-    ];
+    let skills = ["tanit-checking", "tanit-editing", "tanit-mechanisms", "tanit-modeling", "tanit-reporting", "tanit-sheetmetal"];
     for skill in ["unknown", "../tanit-modeling", "/tmp/tanit-modeling"] {
         let r = raw_tool(&mut s, "skill_reference", json!({"skill": skill}));
         assert_eq!(r["result"]["isError"], true, "{r}");
@@ -8669,7 +8662,8 @@ fn a_side_call_the_system_gives_no_thread_takes_its_turn() {
         s.serve(std::io::BufReader::new(stdin), stdout).unwrap();
     });
 
-    let open = json!({"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "open", "arguments": {"path": "part.tanit", "new_tab": true}}});
+    let open =
+        json!({"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "open", "arguments": {"path": "part.tanit", "new_tab": true}}});
     writeln!(to_server, "{open}").unwrap();
     let deadline = Instant::now() + Duration::from_secs(10);
     while !open_started.load(Ordering::SeqCst) && Instant::now() < deadline {

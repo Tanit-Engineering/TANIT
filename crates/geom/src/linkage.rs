@@ -33,8 +33,8 @@
 //! Input is hostile: orders are capped at [`MAX_CONTINUITY`], and every evaluation is checked.
 
 use cad_values::Vec3;
-pub use tanitcore_nurbs::form_fill::linkage::{Jet, MAX_CONTINUITY, Target};
 use tanit_kernel_api::eval::SurfaceEval;
+pub use tanitcore_nurbs::form_fill::linkage::{Jet, MAX_CONTINUITY, Target};
 
 /// Read the exact source partials; tanitcore-nurbs constructs the directed height jet.
 pub fn surface_jet(s: &(impl SurfaceEval + ?Sized), uv: [f64; 2], normal: Vec3, leave: Vec3, order: usize) -> Option<Jet> {

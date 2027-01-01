@@ -5,6 +5,7 @@
 //! 5f1547971e2f487323aa5aabd47e0dc9c2ced9b52871e32d3c691e0ae0448bd9.
 //! The archived recipe order is X, Y, Z; each axis has its central cut followed
 //! by the eight off-center grid cuts. Times are observations, not performance gates.
+use std::time::Instant;
 use tanitcore::boolean::api_brep::boolean_difference;
 use tanitcore::geom::attribute::{AttributeStore, ObjectKey};
 use tanitcore::mass::integrator::properties::{brep_volume, PropertyAttributes};
@@ -13,7 +14,6 @@ use tanitcore::topology::brep::p1::{edges, faces, vertices};
 use tanitcore::topology::brep::p3::brep_copy;
 use tanitcore::topology::brep::validation::{check_brep, CheckLevel};
 use tanitcore::{Kernel, Point3};
-use std::time::Instant;
 
 /// A 45-unit cube keeps 20/27 of its volume at each of two Menger levels.
 const EXPECTED_VOLUME: f64 = 45.0 * 45.0 * 45.0 * 20.0 * 20.0 / (27.0 * 27.0);

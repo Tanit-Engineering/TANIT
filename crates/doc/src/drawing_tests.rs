@@ -660,10 +660,7 @@ fn damaged_files_are_refused_and_never_patched() {
     let design_format = crate::format::format_string(crate::format::FORMAT);
     assert_eq!(Drawing::from_json(&design).unwrap_err().to_string(), format!("not a TANIT drawing (format `{design_format}`)"));
     let drawing_format = DRAWING.format_string(current);
-    assert_eq!(
-        crate::Document::from_json(&d.to_json().unwrap()).unwrap_err().to_string(),
-        format!("not a TANIT design (format `{drawing_format}`)")
-    );
+    assert_eq!(crate::Document::from_json(&d.to_json().unwrap()).unwrap_err().to_string(), format!("not a TANIT design (format `{drawing_format}`)"));
     // Not an object, not JSON, nested too deeply, too large.
     assert_eq!(Drawing::from_json("[]").unwrap_err().to_string(), "not a TANIT drawing (expected a JSON object)");
     assert!(Drawing::from_json("").unwrap_err().to_string().starts_with("not a TANIT drawing: "));

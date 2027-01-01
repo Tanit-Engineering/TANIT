@@ -1,11 +1,11 @@
 //! solidcore's body-making operations ([`Modelling`]): each the call this crate made before the
 //! interface existed.
 
-use tanitcore_record::brep::history::FaceProv;
-use tanitcore_record::{Loop2, Plane, Region2, Vec3};
 use tanit_kernel_api::assembly::Assembly;
 use tanit_kernel_api::{Axis2, BoolOp, ChamferSide, ExtrudeSides, FilletTurn, Modelling, Primitive, RevolveSides, Taper, TrimKeep};
 use tanit_kernel_api::{Helix, PathSpan, PointPath, RailFit, SweepOptions};
+use tanitcore_record::brep::history::FaceProv;
+use tanitcore_record::{Loop2, Plane, Region2, Vec3};
 
 use crate::SplitTool;
 

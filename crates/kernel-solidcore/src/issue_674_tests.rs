@@ -1,9 +1,9 @@
 //! Partial planar contact must sew a solid without displacing or inventing material.
 use crate::*;
 use cad_geom::det::DetMath;
-use tanitcore_record::Vec3;
 use std::f64::consts::PI;
 use tanit_geom::prelude::*;
+use tanitcore_record::Vec3;
 
 #[test]
 fn split_contact_arc_crossing_one_edge_twice_preserves_the_body() {

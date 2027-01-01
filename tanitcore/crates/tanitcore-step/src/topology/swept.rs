@@ -24,9 +24,9 @@ use tanitcore_record::brep::{Curve as BCurve, Surface as BSurface};
 use super::{MAX_NESTING, R, frame, map_bspline_curve, unsupported, v3};
 use crate::assembly::SweptSurface;
 use crate::geom::{Axis1, Curve, P3, Placement, Surface};
+use std::sync::Arc;
 use tanitcore::math::det;
 use tanitcore_record::brep::Frame;
-use std::sync::Arc;
 
 /// Margin around a face's parameters on a profile, as a fraction of their span.
 const MARGIN: f64 = 0.1;

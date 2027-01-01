@@ -9,6 +9,7 @@
     clippy::indexing_slicing
 )]
 
+use std::f64::consts::PI;
 use tanitcore::boolean::api_brep::boolean_difference;
 use tanitcore::curve::curve::Curve;
 use tanitcore::geom::axis2_placement::Axis2Placement;
@@ -35,7 +36,6 @@ use tanitcore::topology::face::p2 as face2;
 use tanitcore::topology::vertexuse as vu1;
 use tanitcore::topology::{Brep, EdgeId, EdgeuseId, FaceId, VertexId, VertexuseId};
 use tanitcore::{EntityRef, Kernel};
-use std::f64::consts::PI;
 
 /// A `side` by `side` by 10 plate with an `n` by `n` grid of circular holes of
 /// radius 3 spaced by 20, swept linearly along +Z with caps.

@@ -11,10 +11,10 @@
 //! therefore one line across the box, cut where it crosses the loops.
 
 use cad_geom::det::DetMath;
+use tanit_geom::prelude::*;
 use tanitcore_ops::eval_surface::ExactSurface;
 use tanitcore_record::Vec3;
 use tanitcore_record::brep;
-use tanit_geom::prelude::*;
 
 use crate::body::Body;
 use crate::point_path::{MAX_CURVE_POINTS, curve_path};

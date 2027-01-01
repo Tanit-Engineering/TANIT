@@ -5217,7 +5217,10 @@ mod tests {
     #[test]
     fn theme_filter_counts_ignore_only_their_own_group() {
         let mut app = SolveApp::new(tanit_engine::Session::default(), Default::default());
-        let file = crate::theme_files::from_value(&json!({"format":"tanit-theme/1", "name":"Imported maximal", "base":"dark", "colors":{"dialog_footer":"#000000", "form_ink":"#ffffff"}})).unwrap();
+        let file = crate::theme_files::from_value(
+            &json!({"format":"tanit-theme/1", "name":"Imported maximal", "base":"dark", "colors":{"dialog_footer":"#000000", "form_ink":"#ffffff"}}),
+        )
+        .unwrap();
         crate::theme_files::add(&mut app.preferences.custom_themes, file).unwrap();
         let entries = theme_picker::entries(&app);
         let state = theme_picker::State { tone: Some(true), high: Some(false), imported: false, ..Default::default() };
@@ -10608,10 +10611,8 @@ mod tests {
         h.frames(2);
         assert_eq!((Tokens::get().panel, Tokens::get().text), (egui::Color32::from_rgb(0xff, 0xfd, 0xf0), Tokens::light().text));
         assert_eq!((Tokens::get().control_radius, Tokens::get().radius_xl), (0, 16));
-        let invalid = h.call(
-            "ui.prefs",
-            json!({"theme_import": {"format": "tanit-theme/1", "name": "Bad", "base": "dark", "radii": {"control_radius": -1}}}),
-        );
+        let invalid =
+            h.call("ui.prefs", json!({"theme_import": {"format": "tanit-theme/1", "name": "Bad", "base": "dark", "radii": {"control_radius": -1}}}));
         assert!(invalid["error"].as_str().is_some_and(|e| e.contains("radii.control_radius")));
         let out = h.call(
             "ui.prefs",

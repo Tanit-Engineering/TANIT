@@ -18,8 +18,8 @@ use std::cell::RefCell;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 
-use tanitcore_record::brep::Brep as Record;
 use tanit_smlib::CheckLevel;
+use tanitcore_record::brep::Brep as Record;
 
 use crate::body::Body;
 use crate::{KernelError, Result};

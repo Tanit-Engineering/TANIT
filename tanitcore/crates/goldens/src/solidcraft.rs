@@ -2093,10 +2093,7 @@ pub fn run_cases(root: &Path, opts: &CasesOptions) -> ExitCode {
             opts.glob.as_deref().unwrap_or("*")
         );
     }
-    println!(
-        "TANIT-CASES: {} case(s), Rust engine only",
-        cases.len()
-    );
+    println!("TANIT-CASES: {} case(s), Rust engine only", cases.len());
     let mut counts: BTreeMap<&str, usize> = VERDICTS.iter().map(|v| (*v, 0)).collect();
     let mut blocked: BTreeMap<String, usize> = BTreeMap::new();
     let mut entries = Vec::new();

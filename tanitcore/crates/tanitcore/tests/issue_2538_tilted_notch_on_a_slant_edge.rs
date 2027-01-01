@@ -43,6 +43,7 @@
     clippy::field_reassign_with_default
 )] // test
 
+use std::f64::consts::PI;
 use tanitcore::boolean::api_brep::boolean_difference;
 use tanitcore::curve::curve::Curve;
 use tanitcore::geom::attribute::{AttributeStore, ObjectKey};
@@ -57,7 +58,6 @@ use tanitcore::sweep::api_brep::create_rotational_sweep;
 use tanitcore::topology::brep::validation::{check_brep, CheckLevel};
 use tanitcore::topology::Brep;
 use tanitcore::Kernel;
-use std::f64::consts::PI;
 
 /// Tool radius.
 const R: f64 = 8.0;

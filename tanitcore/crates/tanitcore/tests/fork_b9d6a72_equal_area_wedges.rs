@@ -150,10 +150,7 @@ fn sharp_wedge(k: &mut Kernel) -> (f64, bool) {
 #[test]
 fn the_sharp_wedge_takes_off_the_circle_s_area() {
     let want = 10.0 * 9.0 * (3f64.sqrt() - PI / 3.0);
-    for (name, mut k) in [
-        ("gn", Kernel::default()),
-        ("tanit", tanit_kernel()),
-    ] {
+    for (name, mut k) in [("gn", Kernel::default()), ("tanit", tanit_kernel())] {
         let (removed, sound) = sharp_wedge(&mut k);
         println!("{name}: sharp wedge: removed {removed:.9}, want {want:.9}");
         assert!(

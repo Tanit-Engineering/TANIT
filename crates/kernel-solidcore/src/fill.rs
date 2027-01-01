@@ -15,15 +15,15 @@
 //! (`tanit_geom::linkage`).
 
 use cad_geom::det::DetMath;
-use tanitcore_ops::eval_curve::ExactCurve;
-use tanitcore_ops::eval_surface::{ExactSurface, Starts};
-use tanitcore_record::Vec3;
-use tanitcore_record::brep::{self as b, Curve2};
 use tanit_geom::bspline::{HPoint, SplineError};
 use tanit_geom::fill_general::{Across, MAX_FILL_POINTS, Station};
 use tanit_geom::fill_iso::{IsoEdge, IsoFill, IsoSpec};
 use tanit_geom::fill_matched::{MatchedFill, MatchedSpec};
 use tanit_geom::prelude::*;
+use tanitcore_ops::eval_curve::ExactCurve;
+use tanitcore_ops::eval_surface::{ExactSurface, Starts};
+use tanitcore_record::Vec3;
+use tanitcore_record::brep::{self as b, Curve2};
 
 use crate::body::Body;
 
@@ -1170,11 +1170,11 @@ pub(crate) fn face_tolerance(body: &Body) -> f64 {
 #[cfg(test)]
 mod tests {
     use cad_geom::det::DetMath;
+    use tanit_geom::prelude::*;
     use tanitcore_ops::eval_curve::ExactCurve;
     use tanitcore_ops::eval_surface::ExactSurface;
     use tanitcore_record::brep::{self as b};
     use tanitcore_record::{Loop2, Plane, Region2, Vec2, Vec3};
-    use tanit_geom::prelude::*;
 
     use crate::body::Body;
     use crate::boolean_record::tests::{Reach, checked};

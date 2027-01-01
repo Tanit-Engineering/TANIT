@@ -14,6 +14,7 @@
     clippy::indexing_slicing
 )] // test helpers
 
+use std::path::{Path, PathBuf};
 use tanitcore::boolean::api_brep::boolean_difference;
 use tanitcore::curve::curve::Curve;
 use tanitcore::geom::attribute::AttributeStore;
@@ -30,7 +31,6 @@ use tanitcore::topology::brep::validation::{
 use tanitcore::topology::database_io::FileType;
 use tanitcore::topology::topology::NotifyRecords;
 use tanitcore::{Brep, Kernel};
-use std::path::{Path, PathBuf};
 
 /// Reads `bytes` as an ASCII `.smb` and names it by arena identities; `None` when the
 /// reader refuses it.

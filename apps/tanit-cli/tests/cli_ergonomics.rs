@@ -14,8 +14,7 @@ struct Scratch(PathBuf);
 
 impl Scratch {
     fn new(tag: &str) -> Self {
-        let dir =
-            std::env::temp_dir().join(format!("tanit-cli-ergonomics-{tag}-{}-{}", std::process::id(), NEXT.fetch_add(1, Ordering::Relaxed)));
+        let dir = std::env::temp_dir().join(format!("tanit-cli-ergonomics-{tag}-{}-{}", std::process::id(), NEXT.fetch_add(1, Ordering::Relaxed)));
         std::fs::create_dir_all(&dir).unwrap();
         Self(dir)
     }
@@ -350,8 +349,7 @@ fn a_run_leaves_the_step_import_it_converted_for_the_next_one() {
     let run = |name: &str, cache: &str, commands: Value, rest: &[&str]| {
         let script = dir.0.join(name);
         std::fs::write(&script, json!({ "commands": commands }).to_string()).unwrap();
-        let output =
-            cli().arg("run").arg(&script).args(["--quiet"]).args(rest).env("TANIT_IMPORT_CACHE_DIR", dir.0.join(cache)).output().unwrap();
+        let output = cli().arg("run").arg(&script).args(["--quiet"]).args(rest).env("TANIT_IMPORT_CACHE_DIR", dir.0.join(cache)).output().unwrap();
         assert!(output.status.success(), "{name}: {}", String::from_utf8_lossy(&output.stderr));
     };
     let part = dir.0.join("part.step");

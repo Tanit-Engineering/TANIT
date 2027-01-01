@@ -12,6 +12,7 @@
     clippy::indexing_slicing
 )] // test helpers
 
+use std::f64::consts::PI;
 use tanitcore::blend::fillet_executive::api::fillet_edges;
 use tanitcore::math::Point3;
 use tanitcore::primitive::api_primitives::{create_box, create_cylinder, create_torus};
@@ -19,7 +20,6 @@ use tanitcore::query::api_queries::{edge_closest_point, get_edges};
 use tanitcore::query::tangent_edge::{g2_all_along, G2};
 use tanitcore::topology::EdgeId;
 use tanitcore::{Brep, Kernel};
-use std::f64::consts::PI;
 
 /// TANIT's `ANGLE`: half a degree, the tangency asked.
 const SMOOTH: f64 = 0.5 * PI / 180.0;

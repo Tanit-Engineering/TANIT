@@ -22,8 +22,8 @@ use cad_geom::det::DetMath;
 
 extern crate tanit_kernel_solidcore as tanit_kernel;
 
-use tanitcore_record::Vec3;
 use tanit_kernel::{ExportBody, ExportProduct, StepHeader, box_solid, cylinder, measure, step_export_bodies, step_export_products, step_import};
+use tanitcore_record::Vec3;
 
 /// FNV-1a, 64 bits: a stable digest of the written text.
 fn digest(text: &str) -> String {

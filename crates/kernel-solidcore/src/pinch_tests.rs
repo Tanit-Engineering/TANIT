@@ -4,8 +4,8 @@
 //! circle 1e-13 mm past the side) behave like exact ones.
 
 use cad_geom::det::DetMath;
-use tanitcore_record::{Loop2, Plane, Region2, Vec2, Vec3};
 use tanit_geom::MeshGeom;
+use tanitcore_record::{Loop2, Plane, Region2, Vec2, Vec3};
 
 use crate::*;
 

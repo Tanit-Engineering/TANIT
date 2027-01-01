@@ -22,6 +22,7 @@
     clippy::indexing_slicing
 )] // test helpers
 
+use std::collections::BTreeSet;
 use tanitcore::geom::attribute::{AttributeStore, ObjectKey};
 use tanitcore::geom::geom_utility::p2::ContinuityType;
 use tanitcore::geom::object::ObjectRef;
@@ -36,7 +37,6 @@ use tanitcore::topology::edge::NotifyEnv;
 use tanitcore::topology::topology::NotifyRecords;
 use tanitcore::topology::{EdgeId, FaceId};
 use tanitcore::{Brep, EntityRef, Kernel, SolidError};
-use std::collections::BTreeSet;
 
 /// A distinct identity per entity kind and index, under the entity's own type code.
 fn key_of(e: EntityRef) -> ObjectRef {

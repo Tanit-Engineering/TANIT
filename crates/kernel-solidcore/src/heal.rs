@@ -3,10 +3,10 @@
 //! (`Brep::merge_faces`, its `SmBrep::RemoveTopologicalEdgesAndVertices`; its booleans do the
 //! same at their end), keeping apart the faces split on purpose along the body's split lines.
 
+use tanit_geom::prelude::*;
 use tanitcore_ops::eval_curve::ExactCurve;
 use tanitcore_record::Vec3;
 use tanitcore_record::brep::Brep;
-use tanit_geom::prelude::*;
 
 use crate::Result;
 use crate::body::Body;
@@ -163,8 +163,8 @@ mod tests {
     /// with `SMLib healing: operation: invalid argument for SMLib`.
     #[test]
     fn heal_and_offset_face_handle_more_than_max_points_split_edges() {
-        use tanitcore_record::{Loop2, Plane, Region2, Vec2};
         use std::sync::Arc;
+        use tanitcore_record::{Loop2, Plane, Region2, Vec2};
 
         // Extrude a rectangle whose y=0 and y=10 sides are each broken into 1,025 collinear
         // segments: 4 * 1,025 = 4,100 horizontal edges (> MAX_POINTS = 4,096) lie on just four

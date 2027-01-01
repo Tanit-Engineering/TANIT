@@ -2,11 +2,11 @@
 //! No tessellated face names, centroids, or nearest-plane choices are used.
 use super::{Body, FaceSource};
 use crate::{KernelError, Result, guard};
-use tanitcore_record::brep::{self, Surface};
-use tanitcore_record::{Plane, Vec3};
 use std::collections::HashMap;
 use std::sync::Arc;
 use tanit_geom::prelude::*;
+use tanitcore_record::brep::{self, Surface};
+use tanitcore_record::{Plane, Vec3};
 
 /// The oriented plane each face of `body` lies on (in face order): the surface's plane, its
 /// normal turned with the face; none for a face on any other surface. From its record, or for a

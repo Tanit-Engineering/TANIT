@@ -339,6 +339,7 @@ fn beveled_ball_on_plate(k: &mut Kernel) -> Brep {
 /// plate's interior disc. Test the actual trim and the material on both sides.
 #[test]
 fn the_bevel_between_a_ball_and_a_plate_leaves_one_sharp_circle() {
+    use std::f64::consts::PI;
     use tanitcore::boolean::api_brep::boolean_difference;
     use tanitcore::kernel::UpstreamFixes;
     use tanitcore::mass::integrator::properties::{brep_area, brep_volume_default};
@@ -347,7 +348,6 @@ fn the_bevel_between_a_ball_and_a_plate_leaves_one_sharp_circle() {
     use tanitcore::topology::brep::is_outward_solid;
     use tanitcore::topology::edge;
     use tanitcore::Vec3;
-    use std::f64::consts::PI;
 
     // Both cavities stay below the restored top; the closer one clears it by 0.005.
     for (radius, z) in [(0.0_f64, -1.0), (0.1, -1.0), (0.1, -0.105)] {
@@ -1464,6 +1464,7 @@ fn certify_feature(k: &mut Kernel, features: Vec<Option<Brep>>, removed: Removed
 /// An annular groove meets the rest of the turned part at two disjoint circles.
 /// A single patch must use both circles to recover the wall between them.
 mod ring_grooves {
+    use std::f64::consts::PI;
     use tanitcore::blend::feature_executive::{FeatureExecutive, KeptFeature, RebuildBrepType};
     use tanitcore::boolean::api_brep::boolean_union;
     use tanitcore::curve::curve::Curve;
@@ -1483,7 +1484,6 @@ mod ring_grooves {
         edgeuse::p1::uv_trim_curve, face::p4::upward_edgeuses, face::p4::vertices, vertex,
     };
     use tanitcore::{Brep, FaceId, Kernel, SolidError};
-    use std::f64::consts::PI;
 
     struct Groove {
         /// Radii of the opposite wall, and of the grooved wall at z = 0 and 20.

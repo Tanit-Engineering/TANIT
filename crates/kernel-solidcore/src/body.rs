@@ -1,8 +1,8 @@
 use cad_geom::det::DetMath;
-use tanitcore_record::Vec3;
-use tanitcore_record::brep::{self, Brep, Curve, Loop, Shell, Surface};
 use tanit_geom::prelude::*;
 use tanit_geom::{Aabb3, Mesh};
+use tanitcore_record::Vec3;
+use tanitcore_record::brep::{self, Brep, Curve, Loop, Shell, Surface};
 
 use crate::form_cell::FormCell;
 use crate::history::BodyHistory;
@@ -773,11 +773,11 @@ pub use tanit_kernel_api::look::{COLOUR_NAME_MAX, FacePaint, Paint, colour_name}
 /// names it too.
 pub use tanit_kernel_api::body_values::PhysicalMaterial;
 
+/// How [`Body::export_mesh`] meshes (the mesh path's spec and its default smallest angle), and what it reports.
+pub use tanit_kernel_api::mesh_export::{CurvedFaces, FaceModes, MESH_MIN_ANGLE, MeshSpec, PlanStats, PlanarFaces, ShapeLimit, Unshaped};
 /// How closely [`Body::mesh`] follows the exact surfaces, and the facet angle a viewport draws
 /// at: the mesher's own (tanitcore-tess).
 pub use tanitcore_tess::{DISPLAY_ANGLE, MeshTolerance};
-/// How [`Body::export_mesh`] meshes (the mesh path's spec and its default smallest angle), and what it reports.
-pub use tanit_kernel_api::mesh_export::{CurvedFaces, FaceModes, MESH_MIN_ANGLE, MeshSpec, PlanStats, PlanarFaces, ShapeLimit, Unshaped};
 
 pub(crate) fn v3(p: [f64; 3]) -> Vec3 {
     Vec3::new(p[0], p[1], p[2])
@@ -5201,8 +5201,8 @@ impl Body {
         any_of: &[usize],
         limits: &tanit_kernel_api::WallLimits,
     ) -> Result<Vec<tanit_kernel_api::OffsetWall>> {
-        use tanitcore_ops::offset_wall as ow;
         use tanit_kernel_api::{OffsetWall, WallRelation, WallSide};
+        use tanitcore_ops::offset_wall as ow;
         let form = self.exact_form("walls between faces")?;
         let (body, order) = &*form;
         let limits = ow::WallLimits {

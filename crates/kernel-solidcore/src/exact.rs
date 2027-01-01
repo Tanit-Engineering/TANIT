@@ -19,10 +19,10 @@
 //! again. Its history is renumbered into the record's through the faces and edges the assembly
 //! reports each record item came from.
 
+use tanit_kernel_api::{ExactAssembled, ExactBody, ExactBound, ExactEdge, ExactExported, ExactFace, ExactHistory, ExactKind, ExactUse};
 use tanitcore_record::brep::history::{Change, FaceProv, History};
 use tanitcore_record::brep::{Brep, Loop, Shell};
 use tanitcore_step::assembly::{Assembly, Bound, Kind};
-use tanit_kernel_api::{ExactAssembled, ExactBody, ExactBound, ExactEdge, ExactExported, ExactFace, ExactHistory, ExactKind, ExactUse};
 
 use crate::body::Body;
 use crate::history::faces_of;

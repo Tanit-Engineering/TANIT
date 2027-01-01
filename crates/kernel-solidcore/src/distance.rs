@@ -14,12 +14,12 @@ use std::collections::HashMap;
 use std::sync::OnceLock;
 use tanit_geom::prelude::*;
 
+use tanit_geom::mesh_distance::{MeshClosest, TriangleSet};
+use tanit_geom::{Aabb3, Mesh};
 use tanitcore_ops::eval_curve::ExactCurve;
 use tanitcore_ops::eval_surface::ExactSurface;
 use tanitcore_record::Vec3;
 use tanitcore_record::brep::Curve;
-use tanit_geom::mesh_distance::{MeshClosest, TriangleSet};
-use tanit_geom::{Aabb3, Mesh};
 
 use crate::body::{Body, PointClass};
 use crate::surface_kind::{FaceSurface, surface_of};

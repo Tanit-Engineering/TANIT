@@ -1,4 +1,6 @@
 //! Production adapter probe for the independent SMLib comparison.
+use std::collections::BTreeMap;
+use std::sync::{Arc, Mutex};
 use tanitcore::curve::{curve::Curve, line::Line};
 use tanitcore::geom::attribute::{Attribute, AttributeValue, Behavior};
 use tanitcore::geom::context::NotifyCallback;
@@ -10,8 +12,6 @@ use tanitcore::sweep::topology_sweep::{access::SweepAccess, store::SweepStore};
 use tanitcore::topology::brep::p1 as bp;
 use tanitcore::topology::{BrepId, VertexId};
 use tanitcore::{EntityRef, Result, SolidError};
-use std::collections::BTreeMap;
-use std::sync::{Arc, Mutex};
 
 const ATTRIBUTE: u64 = 4242;
 const TYPES: [i64; 4] = [16021, 16016, 16002, 16011];

@@ -17,10 +17,7 @@ const SKILLS: &[Skill] = &[
             ("reference/porting.md", include_str!(concat!(env!("OUT_DIR"), "/package-inputs/skills/tanit-checking/reference/porting.md"))),
         ],
     },
-    Skill {
-        name: "tanit-editing",
-        files: &[("SKILL.md", include_str!(concat!(env!("OUT_DIR"), "/package-inputs/skills/tanit-editing/SKILL.md")))],
-    },
+    Skill { name: "tanit-editing", files: &[("SKILL.md", include_str!(concat!(env!("OUT_DIR"), "/package-inputs/skills/tanit-editing/SKILL.md")))] },
     Skill {
         name: "tanit-mechanisms",
         files: &[

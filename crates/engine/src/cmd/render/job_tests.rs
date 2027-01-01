@@ -3852,10 +3852,8 @@ mod native_camera_queue_preparation {
         }
         let (mut s, host) = fixture(2);
         let seen = Arc::new(AtomicBool::new(false));
-        let probe = DropInScope {
-            path: tanit_io::vfs::temp_dir().join("tanit-batch-scope-drop.hdr").to_string_lossy().into_owned(),
-            seen: seen.clone(),
-        };
+        let probe =
+            DropInScope { path: tanit_io::vfs::temp_dir().join("tanit-batch-scope-drop.hdr").to_string_lossy().into_owned(), seen: seen.clone() };
         s.set_command_check(Some(Arc::new(move |_, _, _| {
             assert!(!probe.path.is_empty());
             Ok(())

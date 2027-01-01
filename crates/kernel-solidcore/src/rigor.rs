@@ -296,8 +296,8 @@ mod tests {
     /// same shell, to the sheets' tolerance.
     #[test]
     fn a_shell_built_fast_has_its_walls_unchecked_taken_and_proved_on_request() {
-        use tanitcore_record::{Loop2, Plane, Vec2, Vec3};
         use tanit_geom::PlaneGeom as _;
+        use tanitcore_record::{Loop2, Plane, Vec2, Vec3};
         let sq = Loop2::polygon(&[Vec2::new(-20.0, -20.0), Vec2::new(20.0, -20.0), Vec2::new(20.0, 20.0), Vec2::new(-20.0, 20.0)]);
         let loft = crate::loft(&[(Plane::XY, sq), (Plane::XY.offset(40.0), Loop2::circle(Vec2::ZERO, 10.0))]).unwrap();
         let top = Vec3::new(0.0, 0.0, 40.0);

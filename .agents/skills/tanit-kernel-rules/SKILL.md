@@ -5,7 +5,7 @@ description: "Use when changing geometry, the kernel or solidcore, or any test o
 
 # Kernel rules
 
-The kernel is `solidcore/`. Where code goes is in `.agents/skills/tanit-layers/SKILL.md`; these are the rules for changing it.
+The kernel is `tanitcore/`. Where code goes is in `.agents/skills/tanit-layers/SKILL.md`; these are the rules for changing it.
 
 ## One implementation
 - Every kernel job (an intersection, a fit, a mesh, a STEP reader, a blend) has exactly one implementation, in solidcore. Two implementations of one job is a bug. One feature's math (a cam profile, a flat pattern, shaft spline teeth) is not a kernel job: it goes in a Tanit feature crate and calls the kernel through `kernel-api` (`.agents/skills/tanit-layers/SKILL.md`).
@@ -24,9 +24,9 @@ The kernel is `solidcore/`. Where code goes is in `.agents/skills/tanit-layers/S
 ## Tests
 - Never take an expected value from your own run, never loosen a bound to fit what the new code produces, never mark a test `#[ignore]`, and never move a known-failing test's inputs until it passes.
 - Changing or deleting a line of an existing test or golden needs a `Test change: <reason>` line in the PR body. The reason derives why the old value was wrong: a certified bound, a rounding analysis, an enclosure, a closed-form answer. "Matches the new output" is not a reason.
-- A bound made "only more conservative" still needs that derivation, and the affected units' results unchanged against the latest `main`'s (`solidcore/crates/goldens/README.md`).
+- A bound made "only more conservative" still needs that derivation, and the affected units' results unchanged against the latest `main`'s (`tanitcore/crates/goldens/README.md`).
 - You may always add a new case beside the old one.
-- A test fixed by your change: drop its line from `tests/KNOWN_FAILING_TESTS` in the same PR. Kernel cases go in `solidcore/crates/solidcore/tests/kernel_cases/` (`.agents/skills/tanit-tests/SKILL.md`).
+- A test fixed by your change: drop its line from `tests/KNOWN_FAILING_TESTS` in the same PR. Kernel cases go in `tanitcore/crates/tanitcore/tests/kernel_cases/` (`.agents/skills/tanit-tests/SKILL.md`).
 
 ## Speed
 - Run `cargo xtask perf --area <area>` (or `--ladder`) before you push a kernel speed change: it builds your branch and main on your machine and compares the rig's cases side by side. CI does not time pull requests; it compares speed nightly on main and opens an issue naming the cases and the day's merged pull requests (`tests/kernel-cases/README.md`, "The speed and quality gate").
@@ -35,4 +35,4 @@ The kernel is `solidcore/`. Where code goes is in `.agents/skills/tanit-layers/S
 - A kernel result change is not a changed default: write `Changes a default: no`.
 - Another result raises its family's number: add `crates/kernel/src/result_versions/pending/<family>-<slug>.txt` with one line, `<family>: <why>`. Never edit the table.
 - Give expected and measured values, and the unit or rig results before and after.
-- Follow `solidcore/AGENTS.md` and its reference docs for the area.
+- Follow `tanitcore/AGENTS.md` and its reference docs for the area.

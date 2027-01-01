@@ -3,8 +3,8 @@
 //! middle of a face.
 use crate::*;
 use cad_geom::det::DetMath;
-use tanitcore_record::Vec3;
 use std::f64::consts::PI;
+use tanitcore_record::Vec3;
 
 const SIDE: f64 = 45.0;
 

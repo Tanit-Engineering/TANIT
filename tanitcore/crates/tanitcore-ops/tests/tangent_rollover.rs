@@ -775,8 +775,8 @@ fn wholly_past(r4: f64, d: f64) -> bool {
 /// traces again from the crossing (`ProcessRollOver`), lies up to about 1.2e-4 from the closed
 /// form (r4 10, d 2) and is not checked; the rail rolled before the trace along x = -36 is.
 fn assert_rim_round_builds(r4: f64, d: f64, corpus: bool) {
-    use tanitcore::query::api_queries::edge_closest_point;
     use std::f64::consts::{FRAC_PI_2, PI};
+    use tanitcore::query::api_queries::edge_closest_point;
     fixes();
     let b = arm_boss_and_foot_round(r4);
     let rim = top_rim(&b, r4);

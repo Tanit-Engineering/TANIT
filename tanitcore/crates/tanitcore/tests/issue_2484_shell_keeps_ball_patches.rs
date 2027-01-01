@@ -13,6 +13,7 @@
     clippy::panic,
     clippy::indexing_slicing
 )] // test helpers
+use std::f64::consts::PI;
 use tanitcore::blend::fillet_executive::session::FilletSession;
 use tanitcore::blend::fillet_solver::p1::FilletSurfaceGeneratorType;
 use tanitcore::geom::attribute::{AttributeStore, ObjectKey};
@@ -31,7 +32,6 @@ use tanitcore::topology::face::p2 as face2;
 use tanitcore::topology::topology_traverser::face_edges;
 use tanitcore::topology::{edge, FaceId};
 use tanitcore::{Brep, Kernel};
-use std::f64::consts::PI;
 
 const A: f64 = 30.0;
 const B: f64 = 20.0;

@@ -1,8 +1,8 @@
 //! solidcore's exchange helpers ([`Exchange`]): each the solidcore call this crate's
 //! `services::step` gave the application before the interface existed.
 
-use tanitcore_record::brep::{Brep, Surface};
 use tanit_kernel_api::{Exchange, StepRefused};
+use tanitcore_record::brep::{Brep, Surface};
 
 use super::Solidcore;
 

@@ -86,9 +86,9 @@ pub fn complete_periodic_seams_noted(
     ),
     PeriodicSeamError,
 > {
+    use std::collections::{BTreeMap, BTreeSet};
     use tanitcore_convert::brep::{to_kernel_enclosing_first, to_record};
     use tanitcore_record::brep::Loop;
-    use std::collections::{BTreeMap, BTreeSet};
 
     let mut targets = Vec::new();
     for (i, face) in record.faces.iter().enumerate() {

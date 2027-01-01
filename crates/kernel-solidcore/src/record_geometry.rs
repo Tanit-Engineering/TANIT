@@ -1,10 +1,10 @@
 //! solidcore's evaluation of the record ([`ExactCurve`], [`ExactSurface`]) behind kernel-api's
 //! read-only eval traits ([`tanit_kernel_api::eval`]).
+use tanit_kernel_api::eval::{self as api, EvalRefused};
 use tanitcore_ops::eval_curve::ExactCurve;
 use tanitcore_ops::eval_surface::{Domain, ExactSurface, Form, FormFrame, MAX_PARTIAL_ORDER};
 use tanitcore_record::Vec3;
 use tanitcore_record::brep::{Curve, Surface};
-use tanit_kernel_api::eval::{self as api, EvalRefused};
 
 /// The record evaluator the router hands out.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -108,9 +108,9 @@ impl api::SurfaceEval for SurfaceRef<'_> {
 #[cfg(test)]
 mod tests {
     use super::RecordGeometry;
+    use tanit_kernel_api::eval::{RecordEval as _, SurfaceEval as _, SurfaceForm};
     use tanitcore_record::Vec3;
     use tanitcore_record::brep::{Frame, Surface};
-    use tanit_kernel_api::eval::{RecordEval as _, SurfaceEval as _, SurfaceForm};
 
     #[test]
     fn a_surface_reads_back_its_record_form() {

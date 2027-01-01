@@ -166,8 +166,8 @@ fn at_the_limit_the_tube_is_refused_or_builds_sound() {
 #[ignore = "timing data for the PR, not a check"]
 #[allow(clippy::print_stderr)]
 fn the_ridges_decision_cost() {
-    use tanitcore::query::tangent_edge::tube_regularity;
     use std::time::Instant;
+    use tanitcore::query::tangent_edge::tube_regularity;
     let mut k = Kernel::default();
     let mut part = washer(&mut k);
     let ridge = part

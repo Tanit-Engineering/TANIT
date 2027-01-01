@@ -9,13 +9,13 @@
 //! - a first step of half the arc was accepted on the embedded error estimate, which
 //!   read 3.1e-5 where the step was off by 3.5e-3 (-5.1e-4 relative at 1e-4).
 #![allow(clippy::unwrap_used, clippy::indexing_slicing)]
+use std::f64::consts::PI;
 use tanitcore::mass::integrator::properties::face_area;
 use tanitcore::math::{Point3, Vec3};
 use tanitcore::primitive::api_primitives::create_box;
 use tanitcore::sweep::api_brep::{non_manifold_rotational_sweep, SweepSelection};
 use tanitcore::topology::brep::p1::faces;
 use tanitcore::Kernel;
-use std::f64::consts::PI;
 
 /// The four edges of `boolean.api_brep`'s `rotational_sweep_face0`'s face (box 5, its first
 /// face) swept 90 degrees round the z axis through the origin. (The face itself, turned in

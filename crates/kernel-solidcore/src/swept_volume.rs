@@ -2,8 +2,8 @@
 //! it), built by tanitcore-ops (`tanitcore_ops::swept_volume`): the interface's motion handed to
 //! it, its refusals made the kernel's own error.
 
-use tanitcore_ops::swept_volume::Motion;
 use tanit_kernel_api::sweep::SolidMotion;
+use tanitcore_ops::swept_volume::Motion;
 
 use crate::body::Body;
 use crate::{KernelError, Result};

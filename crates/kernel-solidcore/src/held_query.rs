@@ -7,9 +7,9 @@
 //! kernel that gives no topology is not asked (its ids are never guessed), and the record
 //! answers. A kernel that panics answers nothing (logged), as a query with no answer.
 
-use tanitcore_record::Vec3;
 use tanit_kernel_api::HeldQueries;
 use tanit_kernel_api::query::{AxialExtent, OutlineStretch, QueryRefused};
+use tanitcore_record::Vec3;
 
 use crate::topology::Numbering;
 

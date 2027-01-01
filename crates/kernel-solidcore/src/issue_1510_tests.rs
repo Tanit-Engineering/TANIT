@@ -2,8 +2,8 @@
 //! and together are the body.
 
 use cad_geom::det::DetMath;
-use tanitcore_record::{Plane, Vec3};
 use tanit_geom::prelude::*;
+use tanitcore_record::{Plane, Vec3};
 
 use crate::{Body, BoolOp, build::box_solid, build::cylinder, ops::boolean, ops::split_by_plane};
 

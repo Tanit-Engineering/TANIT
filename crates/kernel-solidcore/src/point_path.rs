@@ -13,11 +13,11 @@
 
 use cad_geom::affine::{PARALLEL_ANGLE, directions_parallel};
 use cad_geom::det::DetMath;
-use tanitcore_record::brep;
-use tanitcore_record::{MAX_BEZIER_DEGREE, Plane, Region2, Vec3};
 use tanit_geom::bspline::{HPoint, segment};
 use tanit_geom::catmull_rom;
 use tanit_geom::prelude::*;
+use tanitcore_record::brep;
+use tanitcore_record::{MAX_BEZIER_DEGREE, Plane, Region2, Vec3};
 
 use crate::body::Body;
 use crate::{KernelError, PathSeg, Result, SweepOptions};

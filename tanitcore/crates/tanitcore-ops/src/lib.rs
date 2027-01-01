@@ -306,10 +306,10 @@ pub use offset::shell;
 pub use offset::thicken;
 pub use offset::thicken_closed;
 pub use order::Order;
-pub use tanitcore::mesh_reduce::ReducedMesh;
 pub use step_assembly::placed_bodies;
 pub use step_assembly::PlacedBody;
 pub use tangent::ChainAngles;
+pub use tanitcore::mesh_reduce::ReducedMesh;
 
 /// Reduce a mesh under the current cooperative cancellation context.
 pub fn reduce_mesh(

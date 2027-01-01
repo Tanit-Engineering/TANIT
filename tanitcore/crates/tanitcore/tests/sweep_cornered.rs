@@ -6,6 +6,7 @@
 
 #![allow(clippy::unwrap_used, clippy::indexing_slicing)] // test helpers
 
+use std::f64::consts::{FRAC_PI_2, FRAC_PI_3, PI, TAU};
 use tanitcore::curve::arc::ArcDefinition;
 use tanitcore::curve::curve::Curve;
 use tanitcore::curve::ellipse::Ellipse;
@@ -21,7 +22,6 @@ use tanitcore::topology::brep::p1 as bp1;
 use tanitcore::topology::brep::validation::{check_brep, CheckLevel};
 use tanitcore::topology::{edge, vertex, NamingScheme};
 use tanitcore::{Brep, Kernel};
-use std::f64::consts::{FRAC_PI_2, FRAC_PI_3, PI, TAU};
 
 const A: f64 = 3.0;
 const L1: f64 = 20.0;

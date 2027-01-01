@@ -31,6 +31,7 @@ use tanitcore::math::det;
 
 #[path = "support/volume_leak.rs"]
 mod volume_leak;
+use std::f64::consts::PI;
 use tanitcore::blend::fillet_executive::api::fillet_edges;
 use tanitcore::blend::fillet_executive::session::FilletSession;
 use tanitcore::blend::fillet_solver::p1::FilletSurfaceGeneratorType;
@@ -45,7 +46,6 @@ use tanitcore::sweep::api_brep::create_linear_sweep;
 use tanitcore::topology::brep::p2::is_manifold_solid;
 use tanitcore::topology::brep::validation::{check_brep, CheckLevel};
 use tanitcore::topology::{Brep, EdgeId};
-use std::f64::consts::PI;
 
 const RADIUS: f64 = 0.5;
 /// A point on the R2 corner arc at x > 0.

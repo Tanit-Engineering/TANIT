@@ -386,8 +386,7 @@ impl Device {
     }
     fn open_device(preferred: u32, minimum: u32, tiled_final: bool) -> Result<Self> {
         let policy = crate::env::policy()?;
-        let (adapter, _) =
-            tanit_viewport_gpu::select::pick_path(policy, |_| true).ok_or("no Vulkan or Metal device satisfies TANIT_GPU policy")?;
+        let (adapter, _) = tanit_viewport_gpu::select::pick_path(policy, |_| true).ok_or("no Vulkan or Metal device satisfies TANIT_GPU policy")?;
         let mut limits = wgpu::Limits::downlevel_defaults();
         limits.max_storage_buffers_per_shader_stage = preferred.min(adapter.limits().max_storage_buffers_per_shader_stage).max(minimum);
         if tiled_final {

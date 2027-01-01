@@ -641,10 +641,10 @@ fn a_record_wholly_inside_out_reads_as_given() {
 /// accuracy 1e-6, every face's material side as in the record read the right way round.
 #[test]
 fn a_parts_inside_out_cavity_reads_as_a_cavity() {
+    use std::io::Write as _;
     use tanitcore::topology::brep_data_write::{AttributeTable, DATABASE_VERSION};
     use tanitcore::topology::database_io::DatabaseWriter;
     use tanitcore::topology::part_file::{read_part_from_file, PartEnv};
-    use std::io::Write as _;
     let mut k = Kernel::default();
     let cube = [(Point3::new(5.0, 5.0, 5.0), 10.0)];
     let (mut data, faces) = cavities_data(&mut k, 20.0, &cube);

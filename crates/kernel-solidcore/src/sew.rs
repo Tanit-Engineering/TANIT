@@ -18,11 +18,11 @@ use std::sync::Arc;
 use tanit_geom::prelude::*;
 
 use crate::face_flux::face_flux;
+use tanit_geom::Ring;
 use tanitcore_ops::eval_surface::ExactSurface;
 use tanitcore_ops::pcurve;
 use tanitcore_record::Vec3;
 use tanitcore_record::brep::{self as b, Curve2};
-use tanit_geom::Ring;
 
 use crate::body::Body;
 use crate::{KernelError, Result, guard};

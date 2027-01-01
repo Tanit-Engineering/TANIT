@@ -1338,8 +1338,8 @@ mod tests {
     /// even when the kernel proves the torus support. Only ring tori are promoted on export.
     #[test]
     fn a_horn_torus_keeps_its_spline_face() {
-        use tanitcore_ops::sweep::{Curve, revolve};
         use std::f64::consts::{FRAC_PI_2, TAU};
+        use tanitcore_ops::sweep::{Curve, revolve};
 
         tanitcore_ops::session::set_thread_fixes(tanitcore::kernel::UpstreamFixes::NAMES.iter().copied()).unwrap();
         let profile = [Curve::Arc { center: [5.0, 0.0, 0.0], axis: [0.0, -1.0, 0.0], reference: [1.0, 0.0, 0.0], radius: 5.0, start: 0.0, end: TAU }];

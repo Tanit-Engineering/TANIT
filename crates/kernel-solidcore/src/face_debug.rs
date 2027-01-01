@@ -4,10 +4,10 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use tanitcore_record::brep::blend::BlendDefinition;
-use tanitcore_record::brep::{Brep, Curve, Loop, Shell, Surface};
 use tanit_kernel_api::HeldSurface;
 pub use tanit_kernel_api::face_debug::{BlendKind, CurveKind, FaceDebug, FaceKind, SplineNet};
+use tanitcore_record::brep::blend::BlendDefinition;
+use tanitcore_record::brep::{Brep, Curve, Loop, Shell, Surface};
 
 use crate::Body;
 

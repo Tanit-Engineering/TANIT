@@ -20,6 +20,7 @@
     clippy::indexing_slicing
 )] // test helpers
 
+use std::f64::consts::PI;
 use tanitcore::blend::fillet_executive::api::fillet_edges;
 use tanitcore::boolean::api_brep::boolean_difference;
 use tanitcore::geom::attribute::{AttributeStore, ObjectKey};
@@ -33,7 +34,6 @@ use tanitcore::topology::brep::p2::is_manifold_solid;
 use tanitcore::topology::brep::validation::{check_brep, CheckLevel};
 use tanitcore::topology::EdgeId;
 use tanitcore::{Brep, Kernel};
-use std::f64::consts::PI;
 
 const H: f64 = 12.0;
 const BIG: f64 = 3.0;

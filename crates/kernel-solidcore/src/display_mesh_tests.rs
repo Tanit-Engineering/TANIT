@@ -6,8 +6,8 @@ use std::collections::HashMap;
 use std::f64::consts::{FRAC_PI_2, PI, TAU};
 use tanit_geom::prelude::*;
 
-use tanitcore_record::{Loop2, Plane, Region2, Seg2, Vec2, Vec3};
 use tanit_geom::{Mesh, UnitVec3};
+use tanitcore_record::{Loop2, Plane, Region2, Seg2, Vec2, Vec3};
 
 use super::{Body, DISPLAY_ANGLE};
 use crate::{FaceSurface, extrude, face_surface};

@@ -11,8 +11,8 @@ extern crate tanit_kernel_solidcore as tanit_kernel;
 
 use std::time::Instant;
 
-use tanitcore_record::{Loop2, Plane, Region2, Vec2, Vec3};
 use tanit_kernel::{Body, BoolOp, exact, measure_mass, step_export, step_import};
+use tanitcore_record::{Loop2, Plane, Region2, Vec2, Vec3};
 
 const RUNS: usize = 3;
 

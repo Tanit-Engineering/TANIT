@@ -6,8 +6,8 @@
 
 use std::f64::consts::PI;
 
-use tanitcore_record::{Loop2, Plane, Seg2, Vec2, Vec3};
 use tanit_geom::prelude::*;
+use tanitcore_record::{Loop2, Plane, Seg2, Vec2, Vec3};
 
 use crate::{KernelError, PathSeg, loft, loft_along_centerline, measure};
 

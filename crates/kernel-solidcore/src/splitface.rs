@@ -21,13 +21,13 @@ use cad_geom::det::DetMath;
 use std::f64::consts::TAU;
 use tanit_geom::prelude::*;
 
+use tanit_geom::Aabb3;
+use tanit_geom::bspline::HPoint;
 use tanitcore_ops::eval_curve::ExactCurve;
 use tanitcore_ops::eval_surface::ExactSurface;
 use tanitcore_ops::eval_surface::Starts;
 use tanitcore_record::brep::{self, Frame, Surface};
 use tanitcore_record::{Plane, Seg2, Vec2, Vec3};
-use tanit_geom::Aabb3;
-use tanit_geom::bspline::HPoint;
 
 use crate::body::Body;
 use crate::history::{EdgeOrigin, FaceOrigin, History};
@@ -1831,8 +1831,8 @@ mod tests {
     /// (both forward and reversed outlines must cut the same 4 mm recess instead of filling it).
     #[test]
     fn offset_face_keeps_split_pocket_regardless_of_spline_outline_direction() {
-        use tanitcore_record::{Loop2, Region2};
         use std::f64::consts::TAU;
+        use tanitcore_record::{Loop2, Region2};
 
         // Unit checks for `on_split_line` across joined/merged recorded split lines.
         let l1 = vec![Vec3::new(0.0, 0.0, 0.0), Vec3::new(5.0, 0.0, 0.0)];

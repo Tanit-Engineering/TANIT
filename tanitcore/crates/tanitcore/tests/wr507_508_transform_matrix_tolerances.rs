@@ -6,6 +6,7 @@
 //! kernel context and the other bodies keep theirs.
 #![allow(clippy::unwrap_used)] // test helpers
 
+use std::f64::consts::PI;
 use tanitcore::geom::attribute::{AttributeStore, ObjectKey};
 use tanitcore::mass::integrator::properties::{brep_volume, PropertyAttributes};
 use tanitcore::math::Point3;
@@ -14,7 +15,6 @@ use tanitcore::topology::brep::mirror::transform_matrix;
 use tanitcore::topology::brep::p1;
 use tanitcore::topology::{edge, vertex};
 use tanitcore::Kernel;
-use std::f64::consts::PI;
 
 /// WR-507 (tangency-labs/smlib#49): a 10 x 20 x 30 box at (1, 2, 3) whose first edge and
 /// its two vertices are given 1e-3, far above the box's own tolerance. As given, mirrored

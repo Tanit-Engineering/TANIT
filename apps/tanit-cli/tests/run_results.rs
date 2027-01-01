@@ -364,8 +364,7 @@ fn unknown_pending_concepts_preserve_the_open_design_and_output_files() {
         let mut experimental = doc::Document::new("Experimental");
         experimental.format = doc::format::format_string(version);
         experimental.format_pending.push("experimental-card".into());
-        for (extension, bytes) in
-            [("json", io::write_design(&experimental).unwrap()), ("tanit", io::write_design_container(&experimental).unwrap())]
+        for (extension, bytes) in [("json", io::write_design(&experimental).unwrap()), ("tanit", io::write_design_container(&experimental).unwrap())]
         {
             let source = dir.0.join(format!("experimental-{version}.{extension}"));
             std::fs::write(&source, &bytes).unwrap();
@@ -961,12 +960,7 @@ fn render_preserves_typed_raster_and_legacy_runtime_controls() {
         let script = render_setup_script(&dir, job.clone());
         let out = dir.0.join("raster.png");
         let mut command = cli();
-        command
-            .arg("render")
-            .arg(&script)
-            .args(["--setup", "Portable setup", "--out"])
-            .arg(&out)
-            .env("TANIT_GPU", "must-not-be-read-for-raster");
+        command.arg("render").arg(&script).args(["--setup", "Portable setup", "--out"]).arg(&out).env("TANIT_GPU", "must-not-be-read-for-raster");
         if job.is_null() {
             command.arg("--transparent");
         }

@@ -476,11 +476,9 @@ fn either_reader_names_the_program_and_its_up_axis() {
         let header = if description.is_empty() { header } else { header.replacen(described, &format!("{described}'{description}',"), 1) };
         files.push(("step", header, want));
     }
-    for (system, want) in [
-        ("TANIT", ("TANIT", Some(("z", "TANIT")))),
-        ("SolidWorks", ("SolidWorks", Some(("y", "SolidWorks")))),
-        ("ExampleCAD", ("ExampleCAD", None)),
-    ] {
+    for (system, want) in
+        [("TANIT", ("TANIT", Some(("z", "TANIT")))), ("SolidWorks", ("SolidWorks", Some(("y", "SolidWorks")))), ("ExampleCAD", ("ExampleCAD", None))]
+    {
         files.push(("igs", iges.replacen(native, &format!("10H{system},19H"), 1), want));
     }
     for (k, (ext, contents, (system, up))) in files.into_iter().enumerate() {
@@ -707,8 +705,7 @@ fn the_writer_option_is_refused_where_it_does_not_apply() {
     let (dir, _) = file("step-writer-refused", "unused", b"");
     let mut s = Session::default();
     run(&mut s, "solid.box", json!({"length": 10, "width": 20, "height": 30}));
-    for (name, writer) in
-        [("a.stl", "cadmpeg"), ("a.3mf", "tanit"), ("a.usda", "cadmpeg"), ("a.3dm", "cadmpeg"), ("a.step", "other"), ("a.igs", "")]
+    for (name, writer) in [("a.stl", "cadmpeg"), ("a.3mf", "tanit"), ("a.usda", "cadmpeg"), ("a.3dm", "cadmpeg"), ("a.step", "other"), ("a.igs", "")]
     {
         let path = dir.join(name).to_string_lossy().to_string();
         let e = s.execute("file.export", &json!({"path": path, "writer": writer})).expect_err(name).to_string();

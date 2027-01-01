@@ -5728,8 +5728,8 @@ fn posts_with_rounded_tops() -> Body {
 /// from the axis along them, and through its point outward on the diagonal.
 #[test]
 fn a_box_whose_posts_have_rounded_tops_shells() {
-    use tanitcore::query::api_queries::{point_distance, vertex_distance, vertex_on_edge};
     use std::f64::consts::FRAC_1_SQRT_2;
+    use tanitcore::query::api_queries::{point_distance, vertex_distance, vertex_on_edge};
     all_fixes();
     let (a, c) = (41.0, 23.5);
     // ops computes no square root, so sqrt(16 - t^2) is written out
@@ -9187,10 +9187,10 @@ mod drafts {
     use super::{all_fixes, block, face, order, rel, top, volume, ABC};
     use crate::offset::{draft, draft_with, mark_moved, moved_faces};
     use crate::{make_box, make_cone, make_cylinder, Contract, Error, Order};
+    use std::f64::consts::PI;
     use tanitcore::geom::attribute::{ids, Attribute, Behavior};
     use tanitcore::math::det;
     use tanitcore::EntityRef;
-    use std::f64::consts::PI;
 
     const Z: [f64; 3] = [0.0, 0.0, 1.0];
 
@@ -13554,8 +13554,7 @@ fn cube_with_fillet_punctured_by_chamfered_hole_shells_closed_and_open() {
 #[allow(clippy::disallowed_methods)] // closed-form oracle, not ops geometry
 fn a_circle_to_rectangle_loft_shells_open_at_both_ends() {
     use tanitcore_record::brep::Brep as Record;
-    session::set_thread_fixes(crate::test_corpus::tanit_fixes::tanit_fix_names())
-        .unwrap();
+    session::set_thread_fixes(crate::test_corpus::tanit_fixes::tanit_fix_names()).unwrap();
     let record: Record = serde_json::from_str(include_str!(
         "../../tests/data/issue_3495_circle_to_rectangle_loft.record.json"
     ))
@@ -13616,8 +13615,7 @@ fn a_circle_to_rectangle_loft_shells_open_at_both_ends() {
 #[allow(clippy::disallowed_methods)] // closed-form oracle, not ops geometry
 fn a_circle_to_long_rectangle_loft_sheet_thickens_into_a_solid() {
     use tanitcore_record::brep::Brep as Record;
-    session::set_thread_fixes(crate::test_corpus::tanit_fixes::tanit_fix_names())
-        .unwrap();
+    session::set_thread_fixes(crate::test_corpus::tanit_fixes::tanit_fix_names()).unwrap();
     let record: Record = serde_json::from_str(include_str!(
         "../../tests/data/issue_29124_circle_to_long_rectangle_loft.record.json"
     ))

@@ -11,9 +11,9 @@
 //! normal, as the record does. The assembly and its plain edits are kernel-api's
 //! ([`tanit_kernel_api::assembly`]); finishing it is solidcore's, here.
 
+use tanit_kernel_services::brep::form;
 use tanitcore_ops::pcurve::{EdgeUse, pcurves_within};
 use tanitcore_record::brep::{Brep, Curve, Curve2, Edge, Face, Frame, Loop, Natural, OrientedEdge, OrientedFace, Region, Shell, Surface, VERSION};
-use tanit_kernel_services::brep::form;
 
 use crate::body::Body;
 use crate::history::{EdgeOrigin, FaceProv};

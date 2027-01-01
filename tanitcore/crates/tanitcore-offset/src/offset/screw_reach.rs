@@ -24,12 +24,12 @@ use crate::surface::procedural_sweep::{
 use crate::surface::surface::{Surface, SurfaceKind};
 use crate::topology::topology_traverser::face_edges;
 use crate::topology::{Brep, FaceId};
-use tanitcore_kernel::blend::fillet_section::interval::box3::{boxed, dot, norm, subtract, Box3};
-use tanitcore_kernel::blend::fillet_section::interval::Ivl;
 use std::{
     collections::{BTreeMap, BTreeSet},
     f64::consts::TAU,
 };
+use tanitcore_kernel::blend::fillet_section::interval::box3::{boxed, dot, norm, subtract, Box3};
+use tanitcore_kernel::blend::fillet_section::interval::Ivl;
 
 const ORDER_LOST: &str = "offset::screw_reach::section_order";
 

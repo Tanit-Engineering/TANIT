@@ -18,6 +18,7 @@
     clippy::indexing_slicing
 )] // test helpers
 
+use std::f64::consts::PI;
 use tanitcore::curve::curve::Curve;
 use tanitcore::curve::ellipse::Ellipse;
 use tanitcore::geom::attribute::AttributeStore;
@@ -27,7 +28,6 @@ use tanitcore::mass::integrator::properties::{brep_volume, PropertyAttributes};
 use tanitcore::sweep::api_brep::create_rotational_sweep;
 use tanitcore::topology::brep::validation::{check_brep, CheckLevel};
 use tanitcore::{Kernel, Point3, Vec3};
-use std::f64::consts::PI;
 
 /// The fork's capi case: the circle of radius 5 about (0, 0, 20) in the plane z = 20,
 /// from (5, 0, 20), revolved a quarter turn about the line through (5, 0, 20) along Y

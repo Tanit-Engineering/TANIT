@@ -15,6 +15,7 @@
     clippy::indexing_slicing
 )] // test helpers
 
+use std::f64::consts::PI;
 use tanitcore::curve::curve::Curve;
 use tanitcore::curve::ellipse::Ellipse;
 use tanitcore::geom::attribute::{AttributeStore, ObjectKey};
@@ -23,7 +24,6 @@ use tanitcore::mass::integrator::properties::{brep_volume, PropertyAttributes};
 use tanitcore::math::det;
 use tanitcore::sweep::api_brep::create_rotational_sweep;
 use tanitcore::{Kernel, Point3, Vec3};
-use std::f64::consts::PI;
 
 /// The circle's reference directions: it starts at (10, 0, 0), (5, 0, 5) and the origin.
 const REFS: [Vec3; 3] = [

@@ -7,8 +7,8 @@ use tanitcore::math::det;
 mod query_tess_sms;
 
 use query_tess_sms::{parse, ParsedSurface};
-use tanitcore::nurbs::math::NOW;
 use std::fmt::Write;
+use tanitcore::nurbs::math::NOW;
 
 fn bits(actual: f64, expected: f64) {
     assert_eq!(actual.to_bits(), expected.to_bits());

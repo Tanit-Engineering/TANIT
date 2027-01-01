@@ -617,9 +617,9 @@ fn woven_grid(k: &mut Kernel, n: u32, w: f64) -> Brep {
 /// z = 0: its sides are planes, its top a cubic B-spline that waves between 1.4 and 2.6
 /// high, so it runs over the grid's strips of height 1 and dips into those of height 2.
 fn diagonal_wavy_strip(k: &mut Kernel, n: u32, w: f64) -> Brep {
+    use std::f64::consts::{FRAC_1_SQRT_2, SQRT_2};
     use tanitcore::primitive::api_curves::create_curve;
     use tanitcore::sweep::api_brep::create_linear_sweep;
-    use std::f64::consts::{FRAC_1_SQRT_2, SQRT_2};
     let length = 2.0 * w * f64::from(n) * SQRT_2;
     let at =
         |s: f64, z: f64| Point3::new(FRAC_1_SQRT_2 * s + 0.5 * w, FRAC_1_SQRT_2 * s - 0.5 * w, z);

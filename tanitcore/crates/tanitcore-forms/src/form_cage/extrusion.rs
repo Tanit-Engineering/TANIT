@@ -1,8 +1,8 @@
 //! Stable quad extrusion with explicit cap controls and oriented side faces.
 
 use super::{bad, finite, CageGeometry, MAX_FACES, MAX_POINTS};
-use tanitcore_kernel::{Result, Vec3};
 use std::collections::{BTreeMap, BTreeSet};
+use tanitcore_kernel::{Result, Vec3};
 
 /// The appended wall face and its directed source and cap edges.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]

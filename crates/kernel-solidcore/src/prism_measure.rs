@@ -2,11 +2,11 @@
 //! record. These are not mesh measurements or certificates of construction history.
 use crate::prism_curve::{Run, segment};
 use cad_geom::det::DetMath;
+use tanit_geom::Ring;
+use tanit_geom::prelude::*;
 use tanitcore_ops::eval_curve::ExactCurve;
 use tanitcore_record::brep::{Brep, Curve, Loop, Shell, Surface};
 use tanitcore_record::{Plane, Seg2, Vec2, Vec3};
-use tanit_geom::Ring;
-use tanit_geom::prelude::*;
 
 fn v3(p: [f64; 3]) -> Vec3 {
     Vec3::new(p[0], p[1], p[2])

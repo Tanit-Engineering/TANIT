@@ -1,8 +1,8 @@
 //! Rational Bézier pieces: evaluation, halving, hulls, normal cones, and the
 //! tests that part two pieces or prove their pair loop-free.
 
-use tanitcore::math::det;
 use std::cell::OnceCell;
+use tanitcore::math::det;
 
 /// Outward coordinate interval bounds `[x_lo..x_hi, y_lo..y_hi, z_lo..z_hi]`.
 pub type Bounds3 = [(f64, f64); 3];

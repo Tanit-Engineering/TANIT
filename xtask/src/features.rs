@@ -30,8 +30,7 @@ const AREAS: &[(&str, &str)] = &[
 ];
 
 pub fn run(root: &Path) -> Result<(), String> {
-    let out =
-        crate::cargo().args(["run", "-q", "--release", "-p", "tanit-cli", "--", "commands"]).output().map_err(|e| format!("tanit-cli: {e}"))?;
+    let out = crate::cargo().args(["run", "-q", "--release", "-p", "tanit-cli", "--", "commands"]).output().map_err(|e| format!("tanit-cli: {e}"))?;
     if !out.status.success() {
         return Err(format!("tanit-cli commands failed:\n{}", String::from_utf8_lossy(&out.stderr)));
     }

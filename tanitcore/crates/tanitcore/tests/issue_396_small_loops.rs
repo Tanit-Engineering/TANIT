@@ -15,6 +15,7 @@
     clippy::panic,
     clippy::indexing_slicing
 )] // test helpers
+use std::f64::consts::PI;
 use tanitcore::boolean::api_brep::{boolean_difference, boolean_union};
 use tanitcore::geom::attribute::{AttributeStore, ObjectKey};
 use tanitcore::geom::axis2_placement::Axis2Placement;
@@ -26,7 +27,6 @@ use tanitcore::surface::plane::Plane;
 use tanitcore::surface::sphere::Sphere;
 use tanitcore::surface::surface::p2::{SurfaceIntersection, TsectCurveType};
 use tanitcore::topology::brep::validation::{check_brep, CheckLevel};
-use std::f64::consts::PI;
 
 const TOL: f64 = 1e-6;
 

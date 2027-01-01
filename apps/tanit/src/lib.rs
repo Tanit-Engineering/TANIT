@@ -2175,12 +2175,7 @@ pub fn run() -> eframe::Result {
     // The software renderer: safe mode, TANIT_RENDERER, or the `cpu` backend in Graphics,
     // which no pending Preferences choice then overrides.
     let mut cpu_renderer = safe_mode
-        || startup::cpu_renderer_env(
-            std::env::var(startup::RENDERER_ENV)
-                .or_else(|_| std::env::var(startup::LEGACY_RENDERER_ENV))
-                .ok()
-                .as_deref()
-        )
+        || startup::cpu_renderer_env(std::env::var(startup::RENDERER_ENV).or_else(|_| std::env::var(startup::LEGACY_RENDERER_ENV)).ok().as_deref())
         || startup::cpu_renderer_env(backend_preference().as_deref());
     // Persist the one-start guard before any adapter, device or depth-format probe.
     // Recovery launches and explicit overrides must not consume a pending UI choice.

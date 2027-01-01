@@ -2256,8 +2256,8 @@ fn circle_loop_fillets_and_chamfers() {
 
 #[test]
 fn trimmed_revolved_faces_measure_exactly() {
-    use tanitcore_record::Seg2;
     use std::f64::consts::FRAC_PI_2;
+    use tanitcore_record::Seg2;
     // A slot with concave ends sketched on the plane x = 12.5, cut 4 deep into a revolved shaft
     // of radius 12.5 (the cut faces' triangulation spans wide angles unless refined).
     let segs = vec![
@@ -2312,8 +2312,8 @@ fn shell_with_cylindrical_faces() {
 
 #[test]
 fn draft_of_a_round_ended_pocket() {
-    use tanitcore_record::Seg2;
     use std::f64::consts::FRAC_PI_2;
+    use tanitcore_record::Seg2;
     let block = box_solid(Vec3::ZERO, Vec3::new(80.0, 60.0, 25.0)).unwrap();
     let segs = vec![
         Seg2::Line { a: Vec2::new(25.0, 20.0), b: Vec2::new(55.0, 20.0) },
@@ -5338,8 +5338,8 @@ fn a_free_form_span_that_bows_out_of_plane_between_samples_has_no_plane() {
 
 #[test]
 fn offset_face_refusal_names_known_limits_and_smaller_distance_advice() {
-    use tanitcore_ops::{Error, OffsetRefusal};
     use tanit_smlib::Error as SmError;
+    use tanitcore_ops::{Error, OffsetRefusal};
     let refusal = |why| SmError::Refused(Error::OffsetRefused { face: Some(2), why });
     let cases = [
         (OffsetRefusal::Collapses { distance: -5.0, radius: 4.0 }, "less than 4 mm"),
@@ -5653,8 +5653,8 @@ fn cylinder_cut_into_nearly_axial_extruded_wall_passes_decoded_check() {
 /// engine tests, from a real draft.)
 #[test]
 fn a_refusal_to_move_faces_keeps_its_cause() {
-    use tanitcore_ops::error::{OffsetRefusal as Why, Unsoundness};
     use tanit_kernel_api::OffsetCause as Cause;
+    use tanitcore_ops::error::{OffsetRefusal as Why, Unsoundness};
     let refused = |why| tanit_smlib::Error::Refused(tanitcore_ops::Error::OffsetRefused { face: Some(4), why });
     let cause = |why| call_error(&refused(why)).offset;
     assert_eq!(cause(Why::FaceCloses { largest: 1.0 }), Some(Cause::FaceCloses));

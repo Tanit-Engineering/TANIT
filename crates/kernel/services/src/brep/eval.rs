@@ -15,9 +15,9 @@ use crate::plan_glue::uv::{self, Domain};
 use crate::plan_glue::{EvalCurve, EvalSurface, MAX_EVAL_KNOTS, MAX_EVAL_POINTS};
 use cad_geom::det::DetMath;
 use cad_values::Vec3;
-use tanitcore_record::brep::MAX_SPLINE_DEGREE;
 use std::f64::consts::{FRAC_PI_2, TAU};
 use tanit_math::prelude::*;
+use tanitcore_record::brep::MAX_SPLINE_DEGREE;
 
 /// Why a record's point could not be had: the record is malformed or out of bounds (`Invalid`),
 /// the evaluation failed or the geometry is not supported (`Failed`), or it would exceed its caps

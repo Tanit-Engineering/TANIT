@@ -567,8 +567,8 @@ mod tests {
     #[allow(clippy::disallowed_methods)] // closed-form oracle, not ops geometry
     fn rounded_box_outline(size: f64, r: f64) {
         use crate::blend::{blend, Blend, Corners};
-        use tanitcore_record::Vec2;
         use std::f64::consts::PI;
+        use tanitcore_record::Vec2;
 
         // 6 planes, 12 rounds and 8 ball corners, each corner a patch on the sphere of radius r
         // about a corner of the inner box, of edge size - 2r.

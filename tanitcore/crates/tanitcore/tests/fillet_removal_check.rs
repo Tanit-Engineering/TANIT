@@ -12,6 +12,7 @@
     clippy::indexing_slicing
 )] // test helpers
 
+use std::f64::consts::PI;
 use tanitcore::blend::fillet_executive::api::fillet_edges;
 use tanitcore::blend::fillet_removal::{delete_fillet_face, delete_fillet_faces};
 use tanitcore::boolean::api_brep::{boolean_intersection, boolean_union};
@@ -30,7 +31,6 @@ use tanitcore::topology::brep::validation::{check_brep, CheckLevel};
 use tanitcore::topology::face::p2 as face2;
 use tanitcore::topology::{edge, vertex, Brep, FaceId};
 use tanitcore::{Kernel, Transform};
-use std::f64::consts::PI;
 
 #[test]
 fn removing_a_four_sided_round_leaves_a_clean_brep() {

@@ -18,6 +18,8 @@
     clippy::indexing_slicing
 )] // test helpers
 
+use std::path::{Path, PathBuf};
+use std::time::Instant;
 use tanitcore::curve::curve::Curve;
 use tanitcore::geom::attribute::AttributeStore;
 use tanitcore::math::{Point3, Vec3};
@@ -29,8 +31,6 @@ use tanitcore::topology::brep::validation::{check_brep, CheckLevel};
 use tanitcore::topology::database_io::FileType;
 use tanitcore::topology::topology::NotifyRecords;
 use tanitcore::{Brep, Kernel};
-use std::path::{Path, PathBuf};
-use std::time::Instant;
 
 /// Reads `bytes` as an ASCII `.smb` and names it by arena identities, as the difftest
 /// reader does; `None` when the reader refuses it.

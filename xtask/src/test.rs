@@ -112,10 +112,8 @@ pub fn run(cargo_args: &[&str], test_args: &[&str], side: Vec<(String, Command)>
 /// ui-egui test that drives a progressive render. libtest knows no test groups, so without this
 /// they run with every test thread at once, beside the other binaries on the GPU (#9040). Each
 /// entry is the binary's id, the libtest filter, and whether the filter names one test exactly.
-const GPU_PATH: [(&str, &str, bool); 2] = [
-    ("tanit-gpu", "path::", false),
-    ("tanit-ui-egui", "render_workspace::tests::progressive_image_controls_route_to_the_registered_host", true),
-];
+const GPU_PATH: [(&str, &str, bool); 2] =
+    [("tanit-gpu", "path::", false), ("tanit-ui-egui", "render_workspace::tests::progressive_image_controls_route_to_the_registered_host", true)];
 
 /// The test arguments a caller may pass and still have the `gpu-path` tests run apart: flags that
 /// take no value and select no tests by name.

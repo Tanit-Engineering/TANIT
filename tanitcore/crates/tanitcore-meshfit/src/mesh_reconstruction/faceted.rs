@@ -3,9 +3,9 @@
 //!
 //! Deviations: no upstream counterpart. No recursion; all walks are source-count bounded.
 
-use tanitcore_kernel::math::det;
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Write as _;
+use tanitcore_kernel::math::det;
 
 use tanitcore_kernel::curve::curve::Curve;
 use tanitcore_kernel::curve::line::Line;

@@ -575,11 +575,12 @@ fn layout_file_budgets_are_separate_from_manifest_and_count_distinct_files() {
     m["runtime"]["ui"]["panels"] = json!(panels);
     let mut bytes = serde_json::to_vec(&panel["layout"]).unwrap();
     bytes.resize(craft_plugin::ui::MAX_LAYOUT_FILE_BYTES, b' ');
-    let parse = |m: &Value| {
-        craft_plugin::parse_manifest_with_layouts(&serde_json::to_vec(m).unwrap(), "sample", "TANIT", env!("CARGO_PKG_VERSION"), |_| {
-            Ok(bytes.clone())
-        })
-    };
+    let parse =
+        |m: &Value| {
+            craft_plugin::parse_manifest_with_layouts(&serde_json::to_vec(m).unwrap(), "sample", "TANIT", env!("CARGO_PKG_VERSION"), |_| {
+                Ok(bytes.clone())
+            })
+        };
     let error = parse(&m).unwrap_err().to_string();
     assert!(error.contains("layouts/4.json") && error.contains("1 MiB"), "{error}");
     m["runtime"]["ui"]["panels"].as_array_mut().unwrap().pop();

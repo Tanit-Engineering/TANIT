@@ -4,11 +4,11 @@
 //! surface itself, never against the mesher alone.
 
 use cad_geom::det::DetMath;
+use tanit_geom::prelude::*;
 use tanitcore_ops::eval_curve::ExactCurve;
 use tanitcore_ops::eval_surface::ExactSurface;
 use tanitcore_record::brep::{self as b};
 use tanitcore_record::{Loop2, Plane, Region2, Vec2, Vec3};
-use tanit_geom::prelude::*;
 
 use super::{PATCH_ANGLE_TOL_DEG, PatchReport, PatchSpec, face_tolerance, patch_edges_report};
 use crate::body::Body;
@@ -509,12 +509,12 @@ fn a_corner_of_three_rounds_patched_g3_holds_the_curvature_change_a_g2_patch_doe
 /// kernel's surface evaluator.
 mod linkage {
     use cad_geom::det::DetMath;
-    use tanitcore_ops::eval_surface::ExactSurface;
-    use tanitcore_record::Vec3;
-    use tanitcore_record::brep::{Frame, Surface};
     use tanit_geom::linkage::surface_jet;
     use tanit_geom::prelude::*;
     use tanit_kernel_services::brep::form;
+    use tanitcore_ops::eval_surface::ExactSurface;
+    use tanitcore_record::Vec3;
+    use tanitcore_record::brep::{Frame, Surface};
 
     fn frame() -> Frame {
         Frame { origin: [1.0, -2.0, 0.5], x_axis: [1.0, 0.0, 0.0], y_axis: [0.0, 1.0, 0.0] }

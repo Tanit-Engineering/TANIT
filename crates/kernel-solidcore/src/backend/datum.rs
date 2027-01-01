@@ -2,12 +2,12 @@
 //! module moves the record's values to ops and back; it computes nothing itself. A refusal stays
 //! typed ([`DatumRefused::Refused`]).
 
-use tanitcore_ops::datum as od;
-use tanitcore_record::brep::{Brep, Curve, Frame};
-use tanitcore_record::{Plane, Vec3};
 use tanit_geom::prelude::*;
 use tanit_kernel_api::datum::{DatumRefused, Datums, Line};
 use tanit_kernel_api::face_surface::FaceSurface;
+use tanitcore_ops::datum as od;
+use tanitcore_record::brep::{Brep, Curve, Frame};
+use tanitcore_record::{Plane, Vec3};
 
 use super::Solidcore;
 

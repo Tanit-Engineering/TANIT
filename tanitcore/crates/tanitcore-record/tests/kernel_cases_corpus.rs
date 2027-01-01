@@ -517,7 +517,8 @@ fn regression_manifest_names_only_case_files() {
         .iter()
         .map(|p| root.join(p))
         .collect();
-    let pins = |not: Value| serde_json::json!({"tanit": "c1", "solidcore": "c2", "not_expressible": not});
+    let pins =
+        |not: Value| serde_json::json!({"tanit": "c1", "solidcore": "c2", "not_expressible": not});
     let valid = pins(
         serde_json::json!([{"case": "a/two", "why": ["x"]}, {"case": "ladder/tier/one", "why": []}]),
     );

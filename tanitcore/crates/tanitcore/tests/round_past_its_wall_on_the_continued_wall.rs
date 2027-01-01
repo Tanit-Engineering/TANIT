@@ -22,6 +22,7 @@
     clippy::indexing_slicing
 )]
 
+use std::f64::consts::PI;
 use tanitcore::blend::fillet_executive::api::{fillet_edges, fillet_edges_rolling_past};
 use tanitcore::blend::fillet_executive::NoRoomReason;
 use tanitcore::boolean::api_brep::{boolean_difference, boolean_intersection};
@@ -40,7 +41,6 @@ use tanitcore::topology::brep::p2::is_manifold_solid;
 use tanitcore::topology::brep::validation::{check_brep, CheckLevel};
 use tanitcore::topology::{edge, face, vertex, EdgeId, FaceId};
 use tanitcore::{Brep, Kernel, SolidError};
-use std::f64::consts::PI;
 
 /// The plate's length across the round, its thickness, and its length along the edge.
 const L: f64 = 100.0;

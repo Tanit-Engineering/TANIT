@@ -4,10 +4,10 @@
 //! every other edge kept by a point at its middle).
 use super::Body;
 use crate::{KernelError, Result, guard};
+use std::sync::Arc;
 use tanitcore_ops::eval_curve::ExactCurve;
 use tanitcore_record::Vec3;
 use tanitcore_record::brep::{self};
-use std::sync::Arc;
 
 /// Points along edge `e` of `body` (ends and three inside), on the curve the body's kernel gives
 /// ([`Body::edge_curve`]: the record's, for a body solidcore holds).

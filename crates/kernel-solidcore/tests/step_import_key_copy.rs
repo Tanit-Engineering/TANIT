@@ -8,8 +8,8 @@ extern crate tanit_kernel_solidcore as tanit_kernel;
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
 
-use tanitcore_record::Vec3;
 use tanit_kernel::{ExportBody, ImportStore, StepHeader, StepReading, box_solid, step_export_bodies, step_import, step_import_shared_with_workers};
+use tanitcore_record::Vec3;
 
 /// A box exported with `time_stamp` in its header, then `pad` bytes of unreferenced points in
 /// its data section: a large file with one solid to convert.

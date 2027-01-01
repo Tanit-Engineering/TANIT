@@ -27,6 +27,7 @@
     clippy::cast_precision_loss
 )] // test helpers
 
+use std::f64::consts::PI;
 use tanitcore::blend::blend_corner::BlendCornerEvent;
 use tanitcore::blend::fillet_executive::session::FilletSession;
 use tanitcore::blend::fillet_solver::p1::FilletSurfaceGeneratorType;
@@ -45,7 +46,6 @@ use tanitcore::topology::brep::p5::{stitch_and_orient, StitchAndOrientOptions};
 use tanitcore::topology::brep::validation::{check_brep, CheckLevel};
 use tanitcore::topology::face::p2 as face2;
 use tanitcore::topology::{edge, Brep, EdgeId, FaceId};
-use std::f64::consts::PI;
 
 /// Every opt-in fix on.
 fn kernel() -> Kernel {

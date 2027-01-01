@@ -22,9 +22,9 @@
 //! those of an arc or a spline against it (#12512); a station's control points then go straight
 //! between the sections' and its weights with them, so the weights need not agree either.
 
-use tanitcore_record::{Plane, Seg2, Vec3};
 use tanit_geom::bspline::{CurveN, HPoint};
 use tanit_geom::prelude::*;
+use tanitcore_record::{Plane, Seg2, Vec3};
 
 use crate::sweep_path::RailFit;
 use crate::{KernelError, Result};

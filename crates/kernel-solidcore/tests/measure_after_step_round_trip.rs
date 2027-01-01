@@ -9,8 +9,8 @@ use cad_geom::det::DetMath;
 
 extern crate tanit_kernel_solidcore as tanit_kernel;
 
-use tanitcore_record::Vec3;
 use tanit_kernel::{BoolOp, boolean, cylinder, measure_mass, step_export, step_import};
+use tanitcore_record::Vec3;
 
 #[test]
 fn a_tube_measures_the_same_after_a_step_round_trip() {

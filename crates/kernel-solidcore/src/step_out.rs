@@ -127,9 +127,9 @@ pub fn step_export_bodies_with_pmi(
 mod tests {
     use super::*;
     use cad_geom::det::DetMath;
+    use tanit_geom::prelude::*;
     use tanitcore_record::Vec3;
     use tanitcore_step::p21;
-    use tanit_geom::prelude::*;
 
     #[test]
     fn exported_face_ids_find_the_same_faces_after_import() {
@@ -308,8 +308,8 @@ mod tests {
     /// closed, validate, and round-trip cleanly.
     #[test]
     fn equal_diameter_perpendicular_intersecting_holes_step_export() {
-        use tanitcore_record::{Loop2, Plane, Region2, Vec2};
         use std::f64::consts::PI;
+        use tanitcore_record::{Loop2, Plane, Region2, Vec2};
 
         let r = 5.0_f64;
         let side = 40.0_f64;

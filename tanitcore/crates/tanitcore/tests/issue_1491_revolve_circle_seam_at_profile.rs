@@ -12,6 +12,7 @@
     clippy::indexing_slicing
 )] // test helpers
 
+use std::f64::consts::PI;
 use tanitcore::boolean::api_brep::boolean_union;
 use tanitcore::curve::curve::Curve;
 use tanitcore::curve::ellipse::Ellipse;
@@ -25,7 +26,6 @@ use tanitcore::surface::surface::SurfaceKind;
 use tanitcore::sweep::api_brep::create_rotational_sweep;
 use tanitcore::topology::vertex::point;
 use tanitcore::{Brep, Kernel, Point3, Vec3};
-use std::f64::consts::PI;
 
 fn volume(k: &Kernel, b: &mut Brep) -> f64 {
     let store = AttributeStore::default();

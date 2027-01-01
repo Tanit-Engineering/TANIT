@@ -304,9 +304,7 @@ fn tanit_s_stencils_read_the_bend_within_their_truncation() {
         let bend = (d2 - t * t.dot(d2)) * (1.0 / (sigma * sigma));
         worst = worst.max(bend.distance(f.bend));
     }
-    println!(
-        "RES stencil: TANIT's bend differs from the closed form by at most {worst:e} (h {h})"
-    );
+    println!("RES stencil: TANIT's bend differs from the closed form by at most {worst:e} (h {h})");
     // the one-sided second-derivative stencil's truncation, O(h^3), is about 1e-9 here
     assert!(worst <= 1e-8, "{worst}");
 }

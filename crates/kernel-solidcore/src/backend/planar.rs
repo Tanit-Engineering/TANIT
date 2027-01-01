@@ -1,9 +1,9 @@
 //! solidcore's planar helpers ([`Planar`]): each the tanitcore-ops call this crate's callers made
 //! before the interface existed, its refusal's words kept whole.
 
+use tanit_kernel_api::planar::{Planar, PlanarRefused};
 use tanitcore_ops::{constraint, footprint, joint_turn, section_corners, sketch_arc};
 use tanitcore_record::{Loop2, Plane, Vec2, Vec3};
-use tanit_kernel_api::planar::{Planar, PlanarRefused};
 
 use super::Solidcore;
 

@@ -2,8 +2,8 @@
 //! A boolean whose intersection loop lies wholly inside such a face is exact.
 use crate::*;
 use cad_geom::det::DetMath;
-use tanitcore_record::{Loop2, Plane, Region2, Vec2, Vec3};
 use std::f64::consts::PI;
+use tanitcore_record::{Loop2, Plane, Region2, Vec2, Vec3};
 
 const R: f64 = 4.5;
 

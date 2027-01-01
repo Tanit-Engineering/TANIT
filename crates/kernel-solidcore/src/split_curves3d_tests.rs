@@ -3,10 +3,10 @@
 //! area against its closed form.
 use crate::*;
 use cad_geom::det::DetMath;
-use tanitcore_record::{Plane, Seg2, Vec2, Vec3};
 use std::f64::consts::{FRAC_PI_2, PI, TAU};
 use tanit_geom::bspline::HPoint;
 use tanit_geom::prelude::*;
+use tanitcore_record::{Plane, Seg2, Vec2, Vec3};
 
 const R: f64 = 29.0;
 const LENGTH: f64 = 30.0;

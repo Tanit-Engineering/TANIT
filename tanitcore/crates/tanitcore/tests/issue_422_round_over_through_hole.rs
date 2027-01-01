@@ -84,9 +84,9 @@ fn issue_422_round_clear_of_the_hole_is_kept() {
 /// integrator converged to 1e-12.
 #[test]
 fn issue_422_round_into_the_hole_is_a_cliff_overflow() {
+    use std::f64::consts::PI;
     use tanitcore::geom::attribute::{AttributeStore, ObjectKey};
     use tanitcore::mass::integrator::properties::{brep_volume, PropertyAttributes};
-    use std::f64::consts::PI;
     let (mut b, result) = round(4.0);
     result.unwrap();
     assert!(is_manifold_solid(&b).unwrap());

@@ -8,10 +8,10 @@ use cad_geom::det::DetMath;
 
 extern crate tanit_kernel_solidcore as tanit_kernel;
 
-use tanitcore_record::{Loop2, Plane, Region2, Seg2, Vec2, Vec3};
 use std::f64::consts::PI;
 use tanit_geom::prelude::*;
 use tanit_kernel::{Body, BoolOp, boolean, chamfer, cylinder, extrude, tangent_chain};
+use tanitcore_record::{Loop2, Plane, Region2, Seg2, Vec2, Vec3};
 
 fn holder() -> Body {
     let segs = vec![

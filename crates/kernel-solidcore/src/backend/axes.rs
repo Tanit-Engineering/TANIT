@@ -1,13 +1,13 @@
 //! solidcore's faces about an axis and surfaces carried on ([`SurfaceAxes`]): the calls of this
 //! crate's surface-kind module, with tanitcore-ops' axis values moved to kernel-api's.
 
-use tanitcore_ops::axial_section as ops;
-use tanitcore_record::brep::Surface;
-use tanitcore_record::{Plane, Vec3};
 use tanit_geom::Aabb3;
 use tanit_kernel_api::FaceExact;
 use tanit_kernel_api::axes::{AxialPiece, AxisSpread, CommonAxis, SurfaceAxes};
 use tanit_kernel_api::face_surface::FaceSurface;
+use tanitcore_ops::axial_section as ops;
+use tanitcore_record::brep::Surface;
+use tanitcore_record::{Plane, Vec3};
 
 use super::Solidcore;
 use crate::Result;

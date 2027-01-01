@@ -1,7 +1,7 @@
 use crate::services::tess::EvaluateMesh as _;
 use cad_geom::det::DetMath;
-use tanitcore_record::{Loop2, Plane, Region2, Vec2, Vec3};
 use tanit_geom::prelude::*;
+use tanitcore_record::{Loop2, Plane, Region2, Vec2, Vec3};
 
 use super::*;
 use crate::{BoolOp, boolean, box_solid, cylinder, extrude, fillet, measure, revolve, sphere, step_export, torus};
@@ -1924,8 +1924,8 @@ fn shelled_three_quarter_tube_round_trips() {
 /// which SMLib does not take for a torus: the part came in as a mesh of its faces.
 #[test]
 fn half_tube_a_hair_off_its_torus_imports_as_a_solid() {
-    use tanitcore_record::Seg2;
     use std::f64::consts::PI;
+    use tanitcore_record::Seg2;
     let (major, minor) = (10.75, 1.25);
     let d = Loop2 {
         segs: vec![
@@ -4732,8 +4732,8 @@ fn glued_halves_export_as_whole_faces() {
 /// Read back, the part has its exact volume.
 #[test]
 fn rounded_slot_exports_cylinders() {
-    use tanitcore_record::Seg2;
     use std::f64::consts::{FRAC_PI_2, PI};
+    use tanitcore_record::Seg2;
     let outer = Loop2 {
         segs: vec![
             Seg2::Line { a: Vec2::new(10.0, -10.0), b: Vec2::new(50.0, -10.0) },
@@ -4767,8 +4767,8 @@ fn rounded_slot_exports_cylinders() {
 /// by its surfaces saw a 60 mm part as 130 mm long), and the part reads back whole.
 #[test]
 fn ramp_cut_slot_exports_sheets_bounded_by_their_faces() {
-    use tanitcore_record::Seg2;
     use std::f64::consts::{FRAC_PI_2, PI};
+    use tanitcore_record::Seg2;
     let outer = Loop2 {
         segs: vec![
             Seg2::Line { a: Vec2::new(10.0, -10.0), b: Vec2::new(50.0, -10.0) },

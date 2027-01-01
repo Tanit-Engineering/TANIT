@@ -31,10 +31,6 @@ pub use tanitcore_ops::mid_sheet;
 pub use tanitcore_ops::morph;
 pub use tanitcore_record::step::p21;
 
-pub use tanitcore_ops::ray_spline;
-pub use tanitcore_ops::ray_tensor;
-/// Bounded ray proofs against a record's faces (forms picking).
-pub use tanitcore_tess::ray;
 /// The record's geometry evaluated: curve and surface evaluation, exact NURBS forms, normal sections.
 pub use tanit_kernel_services::brep;
 pub use tanit_kernel_services::form_cage;
@@ -44,11 +40,18 @@ pub use tanit_kernel_services::form_match;
 pub use tanit_kernel_services::form_subdivision;
 pub use tanit_kernel_services::forms_view_queries;
 pub use tanit_kernel_services::ordered_solve;
+pub use tanitcore_ops::ray_spline;
+pub use tanitcore_ops::ray_tensor;
+/// Bounded ray proofs against a record's faces (forms picking).
+pub use tanitcore_tess::ray;
 
 pub use crate::placement::Rigid;
 
 /// The display plan and meshes (`tanitcore-tess`).
 pub mod tess {
+    /// The plan evaluator's glue: a plan's mesh ([`EvaluateMesh`]) and the evaluator's partials
+    /// (the kernel services' `plan_glue`).
+    pub use tanit_kernel_services::plan_glue::{EvaluateMesh, partials};
     pub use tanitcore_tess::EvalCurve;
     pub use tanitcore_tess::EvalSurface;
     pub use tanitcore_tess::FacePlan;
@@ -59,7 +62,4 @@ pub mod tess {
     pub use tanitcore_tess::mesh;
     pub use tanitcore_tess::plan;
     pub use tanitcore_tess::simplify;
-    /// The plan evaluator's glue: a plan's mesh ([`EvaluateMesh`]) and the evaluator's partials
-    /// (the kernel services' `plan_glue`).
-    pub use tanit_kernel_services::plan_glue::{EvaluateMesh, partials};
 }

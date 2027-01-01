@@ -1,0 +1,2 @@
+assets/garage/garage_workshop_TANIT.glb
+assets/garage/hangar_747_yard.glb

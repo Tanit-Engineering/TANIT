@@ -18,6 +18,7 @@ mod tanit_fixes;
 mod common;
 
 use common::{all_fixes, built, edge_at, kernel_copy, volume};
+use std::io::Read as _;
 use tanitcore::blend::fillet_executive::api::fillet_edges;
 use tanitcore::kernel::Kernel;
 use tanitcore::surface::procedural_blend::BlendRef;
@@ -28,7 +29,6 @@ use tanitcore_ops::{
     Corners, EdgeOverflow,
 };
 use tanitcore_record::brep::Brep as Record;
-use std::io::Read as _;
 
 const WALL: [f64; 3] = [20.0, 20.0, -19.0];
 const LEDGE: [f64; 3] = [23.0, 20.0, -45.0];

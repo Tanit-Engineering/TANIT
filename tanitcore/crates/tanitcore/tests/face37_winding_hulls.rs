@@ -13,6 +13,7 @@
     clippy::indexing_slicing
 )] // test helpers
 
+use std::path::{Path, PathBuf};
 use tanitcore::curve::curve::Curve;
 use tanitcore::geom::attribute::AttributeStore;
 use tanitcore::math::{Point3, Vec3};
@@ -26,7 +27,6 @@ use tanitcore::topology::face::p4::assert_test_face37;
 use tanitcore::topology::topology::NotifyRecords;
 use tanitcore::topology::EdgeuseId;
 use tanitcore::{Brep, Kernel};
-use std::path::{Path, PathBuf};
 
 /// Reads `bytes` as an ASCII `.smb` and names it by arena identities, as the difftest
 /// reader does; `None` when the reader refuses it.
