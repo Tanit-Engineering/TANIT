@@ -15,8 +15,21 @@ Thank you for your interest in contributing to **TANIT**! TANIT is a clean-room 
 
 ## 2. Setting Up Your Environment
 
+### Quick Start (Clone & Run)
+
+To clone and run TANIT immediately:
+```bash
+git clone https://github.com/tanit-cad/tanit.git
+cd TANIT
+cargo run --package tanit
+```
+
 ### Build & Test Commands
 
+- **Run Desktop App:**
+  ```bash
+  cargo run --package tanit
+  ```
 - **Build Desktop App:**
   ```bash
   cargo build --package tanit
