@@ -28,6 +28,7 @@ macro_rules! planned {
 }
 
 pub mod also_export;
+pub mod animation;
 pub(crate) mod annotation;
 pub(crate) mod annotation_check;
 pub(crate) mod annotation_mode;
@@ -980,6 +981,7 @@ fn gather_command_specs() -> Vec<&'static CommandSpec> {
     v.extend(browser::COMMANDS.iter());
     v.extend(remove_history::COMMANDS.iter());
     v.extend(notes::COMMANDS.iter());
+    v.extend(animation::COMMANDS.iter());
     v.extend(bend_notes::COMMANDS.iter());
     v.extend(annotation::COMMANDS.iter());
     v.extend(annotation_check::COMMANDS.iter());

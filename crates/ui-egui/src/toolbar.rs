@@ -2418,11 +2418,11 @@ fn ribbon_contents(app: &mut SolveApp, ui: &mut egui::Ui, shape: RibbonShape) ->
             && !drawing
             && !is_data
             && !is_sim
-            && (is_animation
-                || matches!(
-                    active_env,
-                    tanit_engine::doc::project_model::EnvironmentKind::Pcb | tanit_engine::doc::project_model::EnvironmentKind::Cam
-                ));
+            && !is_animation
+            && matches!(
+                active_env,
+                tanit_engine::doc::project_model::EnvironmentKind::Pcb | tanit_engine::doc::project_model::EnvironmentKind::Cam
+            );
         let plugin_workspace = app.plugin_workspaces.active_label();
         let switcher = app_bar::Switcher {
             name: if let Some((name, _)) = plugin_workspace.as_ref() {
@@ -2533,6 +2533,11 @@ fn ribbon_contents(app: &mut SolveApp, ui: &mut egui::Ui, shape: RibbonShape) ->
         if is_data_mode {
             let panel_rect = Rect::from_min_max(pos2(ribbon_left, top), r.max);
             crate::data_workspace::ribbon(app, ui, panel_rect);
+            return tab_click;
+        }
+        if is_animation {
+            let panel_rect = Rect::from_min_max(pos2(ribbon_left, top), r.max);
+            crate::animation::ribbon(app, ui, panel_rect);
             return tab_click;
         }
         let mut drop: Option<(String, &'static str, Option<String>)> = None;

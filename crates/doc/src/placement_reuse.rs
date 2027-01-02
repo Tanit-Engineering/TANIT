@@ -1368,6 +1368,8 @@ fn same_geometry_inputs(a: &Document, b: &Document) -> bool {
         // The names of deleted features only label error messages.
         deleted_feature_names: _,
         spreadsheet: _,
+        // Animation data is strictly non-destructive and never feeds geometry evaluation.
+        animations: _,
         project: _,
     } = a;
     (Arc::ptr_eq(render, &b.render) || *render == b.render)

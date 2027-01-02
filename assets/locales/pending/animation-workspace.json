@@ -1,0 +1,33 @@
+{
+  "en": {
+    "cmd.animation.camera_path.create": "Create Camera Path",
+    "cmd.animation.camera_path.delete": "Delete Camera Path",
+    "cmd.animation.camera_path.from_edge": "Camera Path from Edge",
+    "cmd.animation.camera_path.from_sketch": "Camera Path from Sketch",
+    "cmd.animation.camera_path.update": "Update Camera Path",
+    "cmd.animation.explosion.create": "Create Explosion",
+    "cmd.animation.explosion.delete": "Delete Explosion",
+    "cmd.animation.explosion.update": "Update Explosion",
+    "cmd.animation.export": "Export Animation Video",
+    "cmd.animation.keyframe.copy_paste": "Copy/Paste Keyframe",
+    "cmd.animation.keyframe.delete": "Delete Keyframe",
+    "cmd.animation.keyframe.interp": "Set Keyframe Interpolation",
+    "cmd.animation.keyframe.move": "Move Keyframe",
+    "cmd.animation.keyframe.set": "Set Keyframe",
+    "cmd.animation.list": "List Animations",
+    "cmd.animation.marker.add": "Add Timeline Marker",
+    "cmd.animation.marker.delete": "Delete Timeline Marker",
+    "cmd.animation.preset.apply": "Apply Animation Preset",
+    "cmd.animation.script.run": "Run Animation Script",
+    "cmd.animation.sequence.create": "New Animation",
+    "cmd.animation.sequence.delete": "Delete Animation",
+    "cmd.animation.sequence.duplicate": "Duplicate Animation",
+    "cmd.animation.sequence.rename": "Rename Animation",
+    "cmd.animation.sequence.select": "Select Animation",
+    "cmd.animation.sequence.update": "Update Animation Settings",
+    "cmd.animation.track.add": "Add Animation Track",
+    "cmd.animation.track.delete": "Delete Animation Track",
+    "cmd.animation.track.duplicate": "Duplicate Animation Track",
+    "cmd.animation.track.update": "Update Animation Track"
+  }
+}

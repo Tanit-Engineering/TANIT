@@ -24,6 +24,7 @@ pub mod agent_chat;
 pub mod agent_cursor;
 pub mod agent_label;
 pub mod ai_connect;
+pub mod animation;
 pub mod tanit_cursor;
 pub use tanit_ui_kit::app_bar;
 pub(crate) mod assemble_collision;
@@ -1036,6 +1037,7 @@ pub struct SolveApp {
     pub(crate) insert_remeasure: Option<dialogs_insert_drawing::Remeasure>,
     pub viewport: viewport::ViewportState,
     pub render_workspace: render_workspace::State,
+    pub animation: animation::AnimationUiState,
     pub drawing_workspace: drawing_workspace::State,
     pub tool: Option<tools::Tool>,
     pub(crate) ink_color: Option<[u8; 3]>,
@@ -1531,6 +1533,7 @@ impl SolveApp {
             viewport_status_fixture: Default::default(),
             forms_prototype: Default::default(),
             data_workspace_state: None,
+            animation: Default::default(),
             project: tanit_engine::doc::project_model::Project::default(),
             #[cfg(target_arch = "wasm32")]
             browser_form_check: None,
@@ -6378,7 +6381,9 @@ impl SolveApp {
         // Populate expression completions before dialogs/editors draw only when a focused box is
         // actively receiving identifier-editing input (#24011).
         params_dialog::publish_if_typing(self, ui.ctx());
+        animation::tick(self, ui.ctx());
         self.universal_workspace_ui(ui);
+        animation::show_panels(self, ui);
         semantic_content::finalize(self, ui.ctx());
         browser::editors(self, ui);
         if render_workspace::active(self) {

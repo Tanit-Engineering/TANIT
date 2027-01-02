@@ -7393,6 +7393,9 @@ pub struct Document {
     /// Named image intent and immutable embedded HDR sources. Active jobs and device state are not saved.
     #[serde(default, skip_serializing_if = "crate::render_settings::RenderSettings::is_empty")]
     pub render: std::sync::Arc<crate::render_settings::RenderSettings>,
+    /// Native CAD animation sequences, camera paths, explosions, tracks, and keyframes.
+    #[serde(default, skip_serializing_if = "crate::animation::AnimationDocument::is_empty")]
+    pub animations: crate::animation::AnimationDocument,
     #[serde(default = "default_format")]
     pub format: String,
     /// The changes of `format` this design has while they are pending (no release has fixed
@@ -8110,6 +8113,7 @@ impl Document {
             newer_file: None,
             container_generator: None,
             render: Default::default(),
+            animations: Default::default(),
             format: default_format(),
             format_pending: crate::format::pending_names(),
             name: name.into(),

@@ -9,6 +9,8 @@
 
 pub mod agent_setup;
 pub mod agent_tools;
+pub mod animation;
+pub mod animation_export;
 pub mod apps;
 pub mod batch_failing;
 pub mod batch_params;
@@ -8445,6 +8447,7 @@ fn same_but_features(a: &Document, b: &Document) -> bool {
         // The names of deleted features change only with the features.
         deleted_feature_names: _,
         spreadsheet: _,
+        animations: _,
         project: _,
     } = a;
     *plugin_data == b.plugin_data
